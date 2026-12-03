@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Blacklist Checker - Check if Your Domain or IP is Blacklisted',
-  description: 'Free email blacklist checker. Check if your domain or IP address is listed on major spam blacklists (Spamhaus, Barracuda, SpamCop). Protect your sender reputation. Try 3 times for free.',
-  keywords: ['blacklist checker', 'spam blacklist', 'dnsbl lookup', 'ip blacklist check', 'domain blacklist', 'email reputation', 'spamhaus check'],
+  description: 'Free email blacklist checker. Check if your domain or IP address is listed on major spam blacklists (Barracuda, SpamCop). Protect your sender reputation. Try 3 times for free.',
+  keywords: ['blacklist checker', 'spam blacklist', 'dnsbl lookup', 'ip blacklist check', 'domain blacklist', 'email reputation'],
   openGraph: {
     title: 'Blacklist Checker - Sugesto',
     description: 'Check if your domain or IP is listed on spam blacklists. Protect your email reputation.',

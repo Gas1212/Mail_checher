@@ -202,7 +202,7 @@ export default function ContentGeneratorPage() {
         headers['Authorization'] = `Bearer ${token}`;
       }
 
-      const response = await fetch('https://gas1911.serv00.net/api/content-generator/generate/', {
+      const response = await fetch('https://api.sugesto.xyz/api/content-generator/generate/', {
         method: 'POST',
         headers,
         body: JSON.stringify({

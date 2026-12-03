@@ -155,7 +155,7 @@ export default function ToolsPage() {
     },
     {
       name: 'Text to Speech',
-      description: 'AI-powered TTS in Arabic, English, French and German via HuggingFace MMS',
+      description: 'AI-powered TTS in Arabic, English, French and German',
       icon: Volume2,
       href: '/tools/text-to-speech',
       color: 'text-purple-600',

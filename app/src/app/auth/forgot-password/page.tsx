@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to send reset email');
+        throw new Error(data.error || data.detail || 'Failed to send reset email');
       }
 
       setSuccess(true);
@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
               </div>
               <h2 className="text-2xl font-bold text-gray-900 mb-2">Check your email</h2>
               <p className="text-gray-600 mb-6">
-                We sent a password reset link to <strong>{email}</strong>
+                If an account exists for <strong>{email}</strong>, we sent a password reset link.
               </p>
               <p className="text-sm text-gray-500 mb-6">
                 Didn&apos;t receive the email? Check your spam folder or try again.

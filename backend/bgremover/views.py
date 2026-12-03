@@ -9,11 +9,12 @@ from rest_framework.throttling import AnonRateThrottle
 
 
 class BGRemoverThrottle(AnonRateThrottle):
+    scope = 'bgremover'  # own counter, not shared with the other tools
     rate = '5/min'
 
 
 HF_MODEL = 'briaai/RMBG-1.4'
-HF_API_URL = f'https://api-inference.huggingface.co/models/{HF_MODEL}'
+HF_API_URL = f'https://router.huggingface.co/hf-inference/models/{HF_MODEL}'
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5 MB
 

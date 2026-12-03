@@ -49,7 +49,7 @@ export default function EmailCheckerPage() {
 
     try {
       // Call real API
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/emails/validate/`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/emails/check/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -64,18 +64,17 @@ export default function EmailCheckerPage() {
       const data = await response.json();
 
       // Map API response to ValidationResult
+      const isValid = data.is_valid_syntax && data.is_valid_dns && !data.is_disposable;
       const validationResult: ValidationResult = {
         email,
-        isValid: data.is_valid || false,
+        isValid,
         checks: {
-          syntax: data.syntax_valid || false,
-          domain: data.domain_valid || false,
-          mx: data.mx_valid || false,
-          disposable: !data.is_disposable || false,
+          syntax: data.is_valid_syntax,
+          domain: data.is_valid_dns,
+          mx: data.mx_records.length > 0,
+          disposable: !data.is_disposable,
         },
-        message: data.is_valid
-          ? 'Email is valid and deliverable'
-          : data.reason || 'Email has validation issues',
+        message: data.validation_message,
       };
 
       setResult(validationResult);

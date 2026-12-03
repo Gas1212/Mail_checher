@@ -89,7 +89,25 @@ export default function BlacklistCheckerPage() {
         throw new Error(data.error || 'Blacklist check failed');
       }
 
-      setResult(data);
+      if (!data.total_checked) {
+        throw new Error(data.recommendation || 'Blacklist check failed');
+      }
+
+      setResult({
+        ...data,
+        stats: {
+          total_checked: data.total_checked,
+          listed_count: data.listed_count,
+          clean_count: data.clean_count,
+        },
+        results: data.results.map((r: { blacklist: string; host: string; type: string; is_listed: boolean }) => ({
+          name: r.blacklist,
+          host: r.host,
+          type: r.type,
+          listed: r.is_listed,
+          checked: true,
+        })),
+      });
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -304,7 +322,7 @@ export default function BlacklistCheckerPage() {
                 <AlertTriangle className="w-5 h-5 text-blue-600 mt-0.5" />
                 <div className="text-sm text-blue-800">
                   <p className="font-medium mb-1">Free Tool - No Credits Required</p>
-                  <p className="text-blue-700">Being listed on blacklists can severely impact email deliverability. We check 7 major blacklist providers including Spamhaus, Spamcop, and SORBS.</p>
+                  <p className="text-blue-700">Being listed on blacklists can severely impact email deliverability. We check several blacklist providers, including Spamcop and Barracuda.</p>
                 </div>
               </div>
             </CardContent>

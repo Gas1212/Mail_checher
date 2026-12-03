@@ -95,3 +95,8 @@ SESSION_SUMMARY.md
 DEPLOYMENT_GUIDE.md
 HYBRID_SYSTEM_SETUP.md
 .env.txt
+
+# Local artefacts
+*.tsbuildinfo
+*.sql
+*.sql.gz

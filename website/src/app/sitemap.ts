@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 const BASE_URL = 'https://sugesto.xyz'
-const BLOG_API = 'https://gas1911.serv00.net'
+const BLOG_API = 'https://api.sugesto.xyz'
 
 async function getBlogSlugs(): Promise<string[]> {
   try {

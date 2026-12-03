@@ -25,21 +25,10 @@ export default function BlacklistCheckerPage() {
   const [targetType, setTargetType] = useState<'domain' | 'ip'>('domain');
   const [result, setResult] = useState<BlacklistResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('blacklist-checker');
-
-  // Common blacklists to check
-  const blacklists = [
-    'Spamhaus ZEN',
-    'Barracuda',
-    'SpamCop',
-    'SORBS',
-    'UCEPROTECT',
-    'Spamrats',
-    'Invaluement',
-    'PSBL',
-  ];
 
   const checkBlacklist = async () => {
     // Check if user has exceeded limit
@@ -54,33 +43,33 @@ export default function BlacklistCheckerPage() {
 
     setIsChecking(true);
     setResult(null);
+    setError('');
 
-    // Simulate blacklist check (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Simulate random blacklist results
-    const listedBlacklists: string[] = [];
-    const cleanBlacklists: string[] = [];
-
-    // Randomly determine if listed (10% chance for demo)
-    blacklists.forEach(blacklist => {
-      if (Math.random() < 0.1) {
-        listedBlacklists.push(blacklist);
-      } else {
-        cleanBlacklists.push(blacklist);
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/emails/check-blacklist/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(targetType === 'ip' ? { ip: target.trim() } : { domain: target.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.total_checked) {
+        throw new Error(data.error || data.recommendation || 'Blacklist check failed. Please try again.');
       }
-    });
 
-    const checkResult: BlacklistResult = {
-      target: target.trim(),
-      isListed: listedBlacklists.length > 0,
-      totalChecked: blacklists.length,
-      listedOn: listedBlacklists,
-      cleanOn: cleanBlacklists,
-    };
-
-    setResult(checkResult);
-    setIsChecking(false);
+      const lists: { blacklist: string; is_listed: boolean }[] = data.results;
+      setResult({
+        target: target.trim(),
+        isListed: data.listed_count > 0,
+        totalChecked: data.total_checked,
+        listedOn: lists.filter(l => l.is_listed).map(l => l.blacklist),
+        cleanOn: lists.filter(l => !l.is_listed).map(l => l.blacklist),
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsChecking(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -182,7 +171,7 @@ export default function BlacklistCheckerPage() {
                   {isChecking ? (
                     <>
                       <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                      Checking {blacklists.length} Blacklists...
+                      Checking Blacklists...
                     </>
                   ) : hasExceededLimit ? (
                     'Free Trial Limit Reached'
@@ -209,6 +198,12 @@ export default function BlacklistCheckerPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
             <Card className="mb-8 border-2 border-gray-200">
               <CardContent>

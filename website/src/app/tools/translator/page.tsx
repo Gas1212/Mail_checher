@@ -86,7 +86,7 @@ export default function TranslatorPage() {
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full mb-4">
               <Languages className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-600">Helsinki-NLP opus-mt · 12 Languages</span>
+              <span className="text-sm font-medium text-blue-600">AI translation · 11 Languages</span>
             </div>
             <h1 className="text-4xl font-bold text-gray-900 mb-3">Multilingual Translator</h1>
             <p className="text-gray-500 text-lg">Translate text instantly with AI — free, no registration</p>
@@ -191,21 +191,21 @@ export default function TranslatorPage() {
         sections={[
           {
             h2: "How the AI Translator Works",
-            content: "Our translator is powered by Helsinki-NLP's opus-mt family of neural machine translation models, served via the HuggingFace Inference API. These are Marian NMT (Neural Machine Translation) models — compact, fast transformer-based models trained on OPUS, the world's largest collection of freely available parallel corpora covering millions of aligned sentence pairs across hundreds of language pairs.\n\nEach language pair uses a dedicated model (e.g. opus-mt-en-fr for English→French, opus-mt-ar-en for Arabic→English). When no direct model exists for a pair, the translator automatically pivots through English — translating source→English first, then English→target. This pivot approach covers rare language combinations while maintaining quality, since English is the most represented language in available training data.\n\nTranslation runs entirely server-side: your text is sent to the Django backend, which calls the appropriate HuggingFace model and returns the result. No text is stored after the response is delivered.",
+            content: "Our translator uses a large language model (OpenAI's open-weight gpt-oss), served by Groq. The model reads the whole text before translating, so it can take the context of each sentence into account.\n\nThe same model handles every language pair directly, without going through English as an intermediate language. Line breaks are kept.\n\nYour text is sent to our server, which forwards it to Groq for translation and returns the result. We do not save your text on our servers; Groq processes it under its own privacy policy.",
           },
           {
             h2: "Supported Languages and Translation Quality",
-            content: "The translator currently supports 12 languages: Arabic, English, French, German, Spanish, Italian, Portuguese, Russian, Chinese, Turkish, and Dutch. These languages were selected based on global speaker counts and the availability of high-quality opus-mt models for each pair.\n\nTranslation quality varies by language pair and text type. European language pairs (English↔French, English↔German, English↔Spanish) benefit from the largest training corpora and consistently produce high-quality output for general text. Arabic translation is more complex due to the language's rich morphology, root-pattern word formation, and right-to-left script — the tool displays Arabic output automatically in RTL direction.\n\nThe 1,000-character limit per request balances translation quality and API response time. For longer texts, splitting at paragraph or sentence boundaries produces better results than cutting mid-sentence, as the models process each request independently without cross-request context.",
+            content: "The translator currently supports 11 languages: Arabic, English, French, German, Spanish, Italian, Portuguese, Russian, Chinese, Turkish, and Dutch. These languages were selected based on global speaker counts.\n\nTranslation quality varies by language pair and text type. European language pairs (English↔French, English↔German, English↔Spanish) benefit from the largest training corpora and consistently produce high-quality output for general text. Arabic translation is more complex due to the language's rich morphology, root-pattern word formation, and right-to-left script — the tool displays Arabic output automatically in RTL direction.\n\nThe 1,000-character limit per request balances translation quality and API response time. For longer texts, splitting at paragraph or sentence boundaries produces better results than cutting mid-sentence, as the models process each request independently without cross-request context.",
           },
           {
             h2: "Neural Machine Translation vs Traditional Approaches",
-            content: "Traditional rule-based and phrase-based statistical machine translation (SMT) systems required extensive manual linguistic knowledge and large phrase tables. Neural Machine Translation (NMT), introduced with the attention mechanism and Transformer architecture, fundamentally changed translation quality by learning representations directly from parallel text.\n\nThe Marian NMT framework used by Helsinki-NLP models implements the Transformer architecture with optimizations for speed and memory efficiency, making these models suitable for API deployment at scale. Unlike very large models such as Google's 1.2T-parameter PaLM or GPT-4 which handle translation as one of thousands of tasks, opus-mt models are specialized for translation, typically 74M–300M parameters, trained on billions of sentence pairs for specific language pairs.\n\nThis specialization means opus-mt models often outperform general-purpose LLMs on translation benchmarks for supported languages, while being significantly faster and cheaper to run — enabling free access without per-character pricing.",
+            content: "Traditional rule-based and phrase-based statistical machine translation (SMT) systems required extensive manual linguistic knowledge and large phrase tables. Neural Machine Translation (NMT), and especially the Transformer architecture, changed translation quality by learning directly from text.\n\nLarge language models use the same Transformer architecture, trained on text in many languages. They translate by following an instruction, which lets a single model cover many language pairs and adapt to the context of the text.\n\nLike any AI system, they can make mistakes or choose the wrong tone. Review important translations before using them.",
           },
         ]}
         faqs={[
           {
             q: "Which languages can I translate between?",
-            a: "The translator supports 12 languages: Arabic, English, French, German, Spanish, Italian, Portuguese, Russian, Chinese, Turkish, and Dutch. You can translate between any combination of these languages. When no direct translation model exists for a language pair, the system automatically routes through English as an intermediate language to complete the translation.",
+            a: "The translator supports 11 languages: Arabic, English, French, German, Spanish, Italian, Portuguese, Russian, Chinese, Turkish, and Dutch. You can translate between any combination of these languages.",
           },
           {
             q: "How accurate is the AI translation?",
@@ -221,7 +221,7 @@ export default function TranslatorPage() {
           },
           {
             q: "Is my text kept private?",
-            a: "Text sent for translation is processed in real time and is not stored after the response is returned. The translation request passes through our backend server to the HuggingFace API and the result is returned to your browser. No translation history is saved on our servers.",
+            a: "Your text is sent to our server, then to Groq, the provider that runs the AI model, and the result is returned to your browser. We do not save translation history on our servers. Groq processes the text under its own privacy policy, so avoid submitting confidential information.",
           },
         ]}
       />

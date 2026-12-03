@@ -117,7 +117,12 @@ export default function SPFGeneratorPage() {
         throw new Error(data.error || 'SPF generation failed');
       }
 
-      setResult(data);
+      const { policy: policyText, ...mechanisms } = data.explanation;
+      setResult({
+        ...data,
+        explanation: { mechanisms, policy: policyText },
+        installation_steps: Object.values(data.instructions),
+      });
     } catch (err: any) {
       setError(err.message);
     } finally {

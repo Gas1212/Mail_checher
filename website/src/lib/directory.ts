@@ -1,4 +1,4 @@
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://gas1911.serv00.net/api'
+const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api'
 
 export interface Review {
   id: number

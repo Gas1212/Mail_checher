@@ -9,6 +9,7 @@ from rest_framework.throttling import AnonRateThrottle
 
 
 class UpscalerThrottle(AnonRateThrottle):
+    scope = 'upscaler'  # own counter, not shared with the other tools
     rate = '10/min'
 
 

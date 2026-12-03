@@ -30,6 +30,7 @@ export default function SitemapFinderPage() {
   const [domain, setDomain] = useState('');
   const [result, setResult] = useState<FinderResult | null>(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('sitemap-finder');
@@ -47,48 +48,42 @@ export default function SitemapFinderPage() {
 
     setIsSearching(true);
     setResult(null);
+    setError('');
 
-    // Simulate sitemap search (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Clean domain
-    const cleanDomain = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
-    const baseUrl = `https://${cleanDomain}`;
-
-    // Common sitemap locations
-    const commonLocations = [
-      '/sitemap.xml',
-      '/sitemap_index.xml',
-      '/sitemap1.xml',
-      '/sitemaps/sitemap.xml',
-      '/site-map.xml',
-    ];
-
-    const sitemaps: SitemapInfo[] = [];
-
-    // Simulate finding sitemaps (randomly find 1-3)
-    commonLocations.forEach((location, index) => {
-      const found = index < 2 || Math.random() > 0.5; // Always find first 2, random for others
-
-      if (found) {
-        sitemaps.push({
-          url: `${baseUrl}${location}`,
-          status: 'found',
-          urlCount: Math.floor(Math.random() * 1000) + 50,
-          lastModified: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-          fileSize: `${(Math.random() * 500 + 50).toFixed(1)} KB`,
-        });
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo/find-sitemap/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domain: domain.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Sitemap search failed. Please try again.');
       }
-    });
 
-    const finderResult: FinderResult = {
-      domain: cleanDomain,
-      sitemapsFound: sitemaps,
-      totalSitemaps: sitemaps.length,
-    };
+      type ApiSitemap = { url: string; type?: string; url_count?: number; size_bytes?: number; last_modified?: string };
+      // No valid XML type = an HTML page answering 200, not a sitemap
+      const sitemaps: SitemapInfo[] = (data.sitemaps as ApiSitemap[])
+        .filter(s => s.type === 'urlset' || s.type === 'sitemap_index')
+        .map(s => ({
+          url: s.url,
+          status: 'found' as const,
+          urlCount: s.url_count,
+          lastModified: s.last_modified ? new Date(s.last_modified).toLocaleDateString('en-CA') : undefined,
+          fileSize: s.size_bytes !== undefined ? `${(s.size_bytes / 1024).toFixed(1)} KB` : undefined,
+        }));
 
-    setResult(finderResult);
-    setIsSearching(false);
+      setResult({
+        domain: data.domain.replace(/^https?:\/\//, ''),
+        sitemapsFound: sitemaps,
+        totalSitemaps: sitemaps.length,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsSearching(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -183,6 +178,12 @@ export default function SitemapFinderPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
             <Card className="mb-8 border-2 border-gray-200">
               <CardContent>
@@ -248,15 +249,15 @@ export default function SitemapFinderPage() {
                             <div className="grid grid-cols-3 gap-4 mt-3 pt-3 border-t border-green-200">
                               <div>
                                 <p className="text-xs text-gray-600 mb-1">URLs</p>
-                                <p className="text-sm font-medium text-gray-900">{sitemap.urlCount}</p>
+                                <p className="text-sm font-medium text-gray-900">{sitemap.urlCount ?? '—'}</p>
                               </div>
                               <div>
                                 <p className="text-xs text-gray-600 mb-1">Size</p>
-                                <p className="text-sm font-medium text-gray-900">{sitemap.fileSize}</p>
+                                <p className="text-sm font-medium text-gray-900">{sitemap.fileSize ?? '—'}</p>
                               </div>
                               <div>
                                 <p className="text-xs text-gray-600 mb-1">Last Modified</p>
-                                <p className="text-sm font-medium text-gray-900">{sitemap.lastModified}</p>
+                                <p className="text-sm font-medium text-gray-900">{sitemap.lastModified ?? '—'}</p>
                               </div>
                             </div>
                           </div>

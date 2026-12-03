@@ -6,7 +6,7 @@ import Footer from '@/components/layout/Footer'
 import ToolContent from '@/components/tools/ToolContent'
 import { Download, Loader2, AlertCircle, Music, Video, ExternalLink } from 'lucide-react'
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://gas1911.serv00.net/api'
+const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api'
 
 interface VideoFormat {
   quality: string

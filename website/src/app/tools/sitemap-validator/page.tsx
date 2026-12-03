@@ -30,6 +30,7 @@ export default function SitemapValidatorPage() {
   const [sitemapUrl, setSitemapUrl] = useState('');
   const [result, setResult] = useState<SitemapResult | null>(null);
   const [isValidating, setIsValidating] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('sitemap-validator');
@@ -47,45 +48,36 @@ export default function SitemapValidatorPage() {
 
     setIsValidating(true);
     setResult(null);
+    setError('');
 
-    // Simulate validation (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Simulate validation results
-    const issues: ValidationIssue[] = [];
-    let score = 100;
-
-    // Random validation issues for demo
-    const possibleIssues = [
-      { type: 'warning' as const, message: 'Some URLs are missing lastmod dates', impact: 5 },
-      { type: 'warning' as const, message: 'Priority values should be between 0.0 and 1.0', impact: 3 },
-      { type: 'info' as const, message: 'Consider adding changefreq for better crawling', impact: 0 },
-      { type: 'error' as const, message: 'Found URLs returning 404 errors', impact: 15 },
-      { type: 'warning' as const, message: 'Sitemap exceeds recommended 50MB size limit', impact: 10 },
-    ];
-
-    // Randomly add some issues
-    possibleIssues.forEach(issue => {
-      if (Math.random() < 0.3) {
-        issues.push({ type: issue.type, message: issue.message });
-        score -= issue.impact;
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo/validate-sitemap/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sitemap_url: sitemapUrl.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Validation failed. Please try again.');
       }
-    });
 
-    const urlCount = Math.floor(Math.random() * 1000) + 100;
-    const fileSize = `${(Math.random() * 500 + 50).toFixed(1)} KB`;
-
-    const validationResult: SitemapResult = {
-      url: sitemapUrl.trim(),
-      isValid: issues.filter(i => i.type === 'error').length === 0,
-      urlCount,
-      fileSize,
-      issues,
-      score: Math.max(0, score),
-    };
-
-    setResult(validationResult);
-    setIsValidating(false);
+      setResult({
+        url: sitemapUrl.trim(),
+        isValid: data.is_valid,
+        urlCount: data.url_count,
+        fileSize: data.total_size_kb !== undefined ? `${data.total_size_kb} KB` : '—',
+        issues: [
+          ...data.errors.map((message: string) => ({ type: 'error' as const, message })),
+          ...data.warnings.map((message: string) => ({ type: 'warning' as const, message })),
+        ],
+        score: data.score ?? 0,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsValidating(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -192,6 +184,12 @@ export default function SitemapValidatorPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
             <Card className="mb-8 border-2 border-gray-200">
               <CardContent>

@@ -29,6 +29,7 @@ export default function MXLookupPage() {
   const [domain, setDomain] = useState('');
   const [result, setResult] = useState<LookupResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('mx-lookup');
@@ -46,31 +47,40 @@ export default function MXLookupPage() {
 
     setIsChecking(true);
     setResult(null);
+    setError('');
 
-    // Simulate MX lookup (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/emails/mx-lookup/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domain: domain.trim() }),
+      });
+      const data = await response.json();
+      // 404 = no MX record or unknown domain: a real result, not a failure
+      if (!response.ok && response.status !== 404) {
+        throw new Error(data.error || 'MX lookup failed. Please try again.');
+      }
 
-    // Clean domain input
-    const cleanDomain = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+      // An empty host is a "null MX": the domain explicitly accepts no email
+      const mxRecords: MXRecord[] = (data.mx_records || [])
+        .filter((r: { host: string }) => r.host)
+        .map((r: { priority: number; host: string }) => ({ priority: r.priority, exchange: r.host }));
 
-    // Simulate MX records (in production, this would be an actual DNS lookup)
-    const simulatedMXRecords: MXRecord[] = [
-      { priority: 10, exchange: `mail.${cleanDomain}` },
-      { priority: 20, exchange: `mail2.${cleanDomain}` },
-    ];
-
-    const lookupResult: LookupResult = {
-      domain: cleanDomain,
-      hasMX: true,
-      mxRecords: simulatedMXRecords,
-      hasValidDNS: true,
-      message: simulatedMXRecords.length > 0
-        ? `Found ${simulatedMXRecords.length} MX record${simulatedMXRecords.length > 1 ? 's' : ''} for ${cleanDomain}`
-        : `No MX records found for ${cleanDomain}`,
-    };
-
-    setResult(lookupResult);
-    setIsChecking(false);
+      setResult({
+        domain: data.domain,
+        hasMX: mxRecords.length > 0,
+        mxRecords,
+        hasValidDNS: data.error !== 'Domain does not exist',
+        message: mxRecords.length > 0
+          ? `Found ${mxRecords.length} MX record${mxRecords.length > 1 ? 's' : ''} for ${data.domain}`
+          : data.error || `No MX records found for ${data.domain}`,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsChecking(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -165,6 +175,12 @@ export default function MXLookupPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
             <Card className="mb-8 border-2 border-gray-200">
               <CardContent>
