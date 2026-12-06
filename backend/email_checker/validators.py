@@ -158,7 +158,7 @@ class EmailValidator:
         if is_valid_syntax and is_valid_dns:
             if is_disposable:
                 result['validation_message'] = "Valid email but from disposable domain"
-            elif is_valid_smtp:
+            elif result['is_valid_smtp']:
                 result['validation_message'] = "Email is valid and verified"
             else:
                 result['validation_message'] = "Email is syntactically valid with valid DNS"

@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface SPFResult {
   record: string;
@@ -133,29 +134,18 @@ export default function SPFGeneratorPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-2xl mb-6">
-              <Shield className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              SPF Record Generator
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Generate SPF (Sender Policy Framework) records for your domain. Protect against email spoofing and improve deliverability.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<Shield />} title="SPF Record Generator" subtitle={<>Generate SPF (Sender Policy Framework) records for your domain. Protect against email spoofing and improve deliverability.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -173,7 +163,7 @@ export default function SPFGeneratorPage() {
 
                 {/* Mechanisms */}
                 <div className="space-y-4">
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-sg-body">
                     Authorization Mechanisms
                   </label>
 
@@ -185,9 +175,9 @@ export default function SPFGeneratorPage() {
                       checked={includeA}
                       onChange={(e) => setIncludeA(e.target.checked)}
                       disabled={isGenerating || hasExceededLimit}
-                      className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                      className="w-4 h-4 text-sg-teal border-sg-line rounded focus:ring-sg-teal"
                     />
-                    <label htmlFor="includeA" className="text-sm text-gray-700">
+                    <label htmlFor="includeA" className="text-sm text-sg-body">
                       Include A record (domain&apos;s IP address)
                     </label>
                   </div>
@@ -200,9 +190,9 @@ export default function SPFGeneratorPage() {
                       checked={includeMX}
                       onChange={(e) => setIncludeMX(e.target.checked)}
                       disabled={isGenerating || hasExceededLimit}
-                      className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                      className="w-4 h-4 text-sg-teal border-sg-line rounded focus:ring-sg-teal"
                     />
-                    <label htmlFor="includeMX" className="text-sm text-gray-700">
+                    <label htmlFor="includeMX" className="text-sm text-sg-body">
                       Include MX records (mail servers)
                     </label>
                   </div>
@@ -211,7 +201,7 @@ export default function SPFGeneratorPage() {
                 {/* IPv4 Addresses */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-sg-body">
                       IPv4 Addresses (optional)
                     </label>
                     <Button
@@ -232,7 +222,7 @@ export default function SPFGeneratorPage() {
                         onChange={(e) => updateIP4(index, e.target.value)}
                         placeholder="192.168.1.1"
                         disabled={isGenerating || hasExceededLimit}
-                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent disabled:bg-gray-100"
+                        className="flex-1 px-4 py-2 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent disabled:bg-gray-100"
                       />
                       {ip4Addresses.length > 1 && (
                         <button
@@ -250,7 +240,7 @@ export default function SPFGeneratorPage() {
                 {/* Include Domains */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-sg-body">
                       Include Domains (e.g., email service providers)
                     </label>
                     <Button
@@ -271,7 +261,7 @@ export default function SPFGeneratorPage() {
                         onChange={(e) => updateInclude(index, e.target.value)}
                         placeholder="_spf.google.com"
                         disabled={isGenerating || hasExceededLimit}
-                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent disabled:bg-gray-100"
+                        className="flex-1 px-4 py-2 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent disabled:bg-gray-100"
                       />
                       {includeDomains.length > 1 && (
                         <button
@@ -288,21 +278,21 @@ export default function SPFGeneratorPage() {
 
                 {/* Policy */}
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-sg-body">
                     SPF Policy
                   </label>
                   <select
                     value={policy}
                     onChange={(e) => setPolicy(e.target.value)}
                     disabled={isGenerating || hasExceededLimit}
-                    className="w-full px-3 py-2.5 sm:px-4 text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent disabled:bg-gray-100 text-gray-900 bg-white min-h-[44px]"
+                    className="w-full px-3 py-2.5 sm:px-4 text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent disabled:bg-gray-100 text-sg-ink bg-white min-h-[44px]"
                   >
                     <option value="~all">~all (Soft Fail - Recommended)</option>
                     <option value="-all">-all (Hard Fail - Strict)</option>
                     <option value="?all">?all (Neutral)</option>
                     <option value="+all">+all (Pass All - Not Recommended)</option>
                   </select>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-sg-muted">
                     Soft fail (~all) is recommended for most domains
                   </p>
                 </div>
@@ -333,7 +323,7 @@ export default function SPFGeneratorPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -345,13 +335,13 @@ export default function SPFGeneratorPage() {
 
           {/* Results Section */}
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* SPF Record */}
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-lg font-semibold text-gray-900">
+                      <h3 className="text-lg font-semibold text-sg-ink">
                         Your SPF Record
                       </h3>
                       <Button
@@ -378,12 +368,12 @@ export default function SPFGeneratorPage() {
                   </div>
 
                   {/* Explanation */}
-                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                  <div className="p-4 bg-sg-teal-soft border border-sg-line rounded-lg">
                     <div className="flex items-start space-x-3">
-                      <Shield className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                      <Shield className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                       <div>
-                        <p className="font-medium text-blue-900 mb-1">What This Means:</p>
-                        <p className="text-blue-800">{result.explanation}</p>
+                        <p className="font-medium text-sg-ink mb-1">What This Means:</p>
+                        <p className="text-sg-ink">{result.explanation}</p>
                       </div>
                     </div>
                   </div>
@@ -403,9 +393,9 @@ export default function SPFGeneratorPage() {
                   )}
 
                   {/* Installation Instructions */}
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h4 className="font-semibold text-gray-900 mb-3">Installation Steps:</h4>
-                    <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700">
+                  <div className="p-4 bg-sg-soft rounded-lg">
+                    <h4 className="font-semibold text-sg-ink mb-3">Installation Steps:</h4>
+                    <ol className="list-decimal list-inside space-y-2 text-sm text-sg-body">
                       <li>Log in to your DNS provider (e.g., Cloudflare, GoDaddy, Namecheap)</li>
                       <li>Navigate to DNS management for {domain}</li>
                       <li>Add a new TXT record with the name &quot;@&quot; or your domain name</li>
@@ -421,20 +411,20 @@ export default function SPFGeneratorPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 About SPF Records
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
-                  <Shield className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <Shield className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>What is SPF?</strong> Sender Policy Framework is an email authentication protocol that helps prevent email spoofing</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Why Use SPF?</strong> Protects your domain from being used in phishing attacks and improves email deliverability</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <AlertCircle className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>DNS Lookup Limit:</strong> SPF records are limited to 10 DNS lookups. Use include wisely to avoid hitting this limit</p>
                 </div>
               </div>

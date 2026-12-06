@@ -26,39 +26,20 @@ def get_db():
     return db
 
 
-def save_validation(email, validation_result, ip_address=None):
-    """Save email validation to MongoDB"""
+def save_validation(validation_result):
+    """Save what the statistics need. The checked email and visitor IP are never stored."""
     _, _, collection = get_mongo_client()
 
     document = {
-        'email': email,
         'is_valid_syntax': validation_result['is_valid_syntax'],
         'is_valid_dns': validation_result['is_valid_dns'],
         'is_valid_smtp': validation_result['is_valid_smtp'],
         'is_disposable': validation_result['is_disposable'],
-        'mx_records': validation_result['mx_records'],
-        'validation_message': validation_result['validation_message'],
-        'ip_address': ip_address,
         'created_at': datetime.utcnow()
     }
 
-    result = collection.insert_one(document)
-    document['_id'] = str(result.inserted_id)
+    collection.insert_one(document)
     return document
-
-
-def get_validation_history(limit=50):
-    """Get validation history from MongoDB"""
-    _, _, collection = get_mongo_client()
-
-    validations = collection.find().sort('created_at', -1).limit(limit)
-
-    results = []
-    for doc in validations:
-        doc['_id'] = str(doc['_id'])
-        results.append(doc)
-
-    return results
 
 
 def get_validation_stats():

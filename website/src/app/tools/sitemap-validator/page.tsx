@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface ValidationIssue {
   type: 'error' | 'warning' | 'info';
@@ -30,6 +31,7 @@ export default function SitemapValidatorPage() {
   const [sitemapUrl, setSitemapUrl] = useState('');
   const [result, setResult] = useState<SitemapResult | null>(null);
   const [isValidating, setIsValidating] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('sitemap-validator');
@@ -47,45 +49,36 @@ export default function SitemapValidatorPage() {
 
     setIsValidating(true);
     setResult(null);
+    setError('');
 
-    // Simulate validation (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Simulate validation results
-    const issues: ValidationIssue[] = [];
-    let score = 100;
-
-    // Random validation issues for demo
-    const possibleIssues = [
-      { type: 'warning' as const, message: 'Some URLs are missing lastmod dates', impact: 5 },
-      { type: 'warning' as const, message: 'Priority values should be between 0.0 and 1.0', impact: 3 },
-      { type: 'info' as const, message: 'Consider adding changefreq for better crawling', impact: 0 },
-      { type: 'error' as const, message: 'Found URLs returning 404 errors', impact: 15 },
-      { type: 'warning' as const, message: 'Sitemap exceeds recommended 50MB size limit', impact: 10 },
-    ];
-
-    // Randomly add some issues
-    possibleIssues.forEach(issue => {
-      if (Math.random() < 0.3) {
-        issues.push({ type: issue.type, message: issue.message });
-        score -= issue.impact;
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seo/validate-sitemap/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sitemap_url: sitemapUrl.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Validation failed. Please try again.');
       }
-    });
 
-    const urlCount = Math.floor(Math.random() * 1000) + 100;
-    const fileSize = `${(Math.random() * 500 + 50).toFixed(1)} KB`;
-
-    const validationResult: SitemapResult = {
-      url: sitemapUrl.trim(),
-      isValid: issues.filter(i => i.type === 'error').length === 0,
-      urlCount,
-      fileSize,
-      issues,
-      score: Math.max(0, score),
-    };
-
-    setResult(validationResult);
-    setIsValidating(false);
+      setResult({
+        url: sitemapUrl.trim(),
+        isValid: data.is_valid,
+        urlCount: data.url_count,
+        fileSize: data.total_size_kb !== undefined ? `${data.total_size_kb} KB` : '—',
+        issues: [
+          ...data.errors.map((message: string) => ({ type: 'error' as const, message })),
+          ...data.warnings.map((message: string) => ({ type: 'warning' as const, message })),
+        ],
+        score: data.score ?? 0,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsValidating(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -117,29 +110,18 @@ export default function SitemapValidatorPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-2xl mb-6">
-              <CheckCircle className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Sitemap Validator
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Validate your XML sitemap for errors and SEO best practices. Ensure search engines can properly crawl your website.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<CheckCircle />} title="Sitemap Validator" subtitle={<>Validate your XML sitemap for errors and SEO best practices. Ensure search engines can properly crawl your website.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -181,7 +163,7 @@ export default function SitemapValidatorPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -192,17 +174,23 @@ export default function SitemapValidatorPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Overall Status */}
-                  <div className="flex items-center justify-between pb-6 border-b border-gray-200">
+                  <div className="flex items-center justify-between pb-6 border-b border-sg-line">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      <h3 className="text-lg font-semibold text-sg-ink mb-1">
                         Validation Results
                       </h3>
-                      <p className="text-gray-600 text-sm truncate max-w-md">{result.url}</p>
+                      <p className="text-sg-muted text-sm truncate max-w-md">{result.url}</p>
                     </div>
                     <div>
                       {result.isValid ? (
@@ -226,30 +214,30 @@ export default function SitemapValidatorPage() {
                       <div className={`text-4xl font-bold ${getScoreColor(result.score)} mb-1`}>
                         {result.score}
                       </div>
-                      <div className="text-sm text-gray-600">SEO Score</div>
+                      <div className="text-sm text-sg-muted">SEO Score</div>
                     </div>
 
                     {/* URL Count */}
-                    <div className="bg-blue-50 p-6 rounded-lg text-center">
-                      <div className="text-4xl font-bold text-blue-600 mb-1">
+                    <div className="bg-sg-teal-soft p-6 rounded-lg text-center">
+                      <div className="text-4xl font-bold text-sg-teal mb-1">
                         {result.urlCount}
                       </div>
-                      <div className="text-sm text-gray-600">Total URLs</div>
+                      <div className="text-sm text-sg-muted">Total URLs</div>
                     </div>
 
                     {/* File Size */}
-                    <div className="bg-purple-50 p-6 rounded-lg text-center">
-                      <div className="text-4xl font-bold text-purple-600 mb-1">
+                    <div className="bg-sg-teal-soft p-6 rounded-lg text-center">
+                      <div className="text-4xl font-bold text-sg-teal mb-1">
                         {result.fileSize}
                       </div>
-                      <div className="text-sm text-gray-600">File Size</div>
+                      <div className="text-sm text-sg-muted">File Size</div>
                     </div>
                   </div>
 
                   {/* Issues */}
                   {result.issues.length > 0 ? (
                     <div className="space-y-3">
-                      <h4 className="font-semibold text-gray-900">
+                      <h4 className="font-semibold text-sg-ink">
                         Found {result.issues.length} Issue{result.issues.length > 1 ? 's' : ''}:
                       </h4>
                       <div className="space-y-2">
@@ -261,7 +249,7 @@ export default function SitemapValidatorPage() {
                                 ? 'bg-red-50 border-red-200'
                                 : issue.type === 'warning'
                                 ? 'bg-yellow-50 border-yellow-200'
-                                : 'bg-blue-50 border-blue-200'
+                                : 'bg-sg-teal-soft border-sg-line'
                             }`}
                           >
                             <div className="flex items-start space-x-3">
@@ -270,14 +258,14 @@ export default function SitemapValidatorPage() {
                                   ? 'bg-red-100'
                                   : issue.type === 'warning'
                                   ? 'bg-yellow-100'
-                                  : 'bg-blue-100'
+                                  : 'bg-sg-teal-soft'
                               }`}>
                                 {issue.type === 'error' ? (
                                   <X className={`w-4 h-4 text-red-600`} />
                                 ) : issue.type === 'warning' ? (
                                   <AlertCircle className={`w-4 h-4 text-yellow-600`} />
                                 ) : (
-                                  <AlertCircle className={`w-4 h-4 text-blue-600`} />
+                                  <AlertCircle className={`w-4 h-4 text-sg-teal`} />
                                 )}
                               </div>
                               <div className="flex-1">
@@ -286,7 +274,7 @@ export default function SitemapValidatorPage() {
                                     ? 'text-red-900'
                                     : issue.type === 'warning'
                                     ? 'text-yellow-900'
-                                    : 'text-blue-900'
+                                    : 'text-sg-ink'
                                 }`}>
                                   {issue.type.charAt(0).toUpperCase() + issue.type.slice(1)}
                                 </p>
@@ -295,7 +283,7 @@ export default function SitemapValidatorPage() {
                                     ? 'text-red-700'
                                     : issue.type === 'warning'
                                     ? 'text-yellow-700'
-                                    : 'text-blue-700'
+                                    : 'text-sg-teal'
                                 }`}>
                                   {issue.message}
                                 </p>
@@ -320,9 +308,9 @@ export default function SitemapValidatorPage() {
                   )}
 
                   {/* Score Interpretation */}
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <h4 className="font-semibold text-gray-900 mb-2">Score Interpretation:</h4>
-                    <div className="space-y-1 text-sm text-gray-700">
+                  <div className="p-4 bg-sg-soft rounded-lg">
+                    <h4 className="font-semibold text-sg-ink mb-2">Score Interpretation:</h4>
+                    <div className="space-y-1 text-sm text-sg-body">
                       <p><strong>90-100:</strong> Excellent - Your sitemap is optimized</p>
                       <p><strong>70-89:</strong> Good - Minor improvements recommended</p>
                       <p><strong>Below 70:</strong> Needs attention - Several issues to fix</p>
@@ -336,10 +324,10 @@ export default function SitemapValidatorPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 XML Sitemap Best Practices
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
                   <FileText className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <p><strong>Valid XML Format:</strong> Ensure your sitemap follows proper XML syntax and schema</p>

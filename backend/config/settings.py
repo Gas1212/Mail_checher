@@ -48,10 +48,14 @@ INSTALLED_APPS = [
     'stt',
     'bgremover',
     'upscaler',
+    'marketing_ai',
 ]
 
 # HuggingFace API token
 HF_API_TOKEN = config('HF_API_TOKEN', default='')
+
+# Groq API (contenu, traduction, transcription)
+GROQ_API_KEY = config('GROQ_API_KEY', default='')
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -192,6 +196,13 @@ EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='noreply@sugesto.xyz')
 CONTACT_EMAIL = config('CONTACT_EMAIL', default='contact@sugesto.xyz')
+EMAIL_TIMEOUT = 20
+APP_URL = config('APP_URL', default='https://app.sugesto.xyz')
+
+# Dodo Payments (Pro plan). The key prefix (dodo_test_ / dodo_live_) selects the environment.
+DODO_API_KEY = config('DODO_API_KEY', default='')
+DODO_WEBHOOK_SECRET = config('DODO_WEBHOOK_SECRET', default='')
+DODO_PRODUCT_ID = config('DODO_PRODUCT_ID', default='pdt_0NtNLydQVPgpg0cw5pAoS')
 
 # Wagtail Configuration
 WAGTAILADMIN_BASE_URL = config('WAGTAILADMIN_BASE_URL', default='http://localhost:8000')

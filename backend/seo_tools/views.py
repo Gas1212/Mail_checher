@@ -8,6 +8,7 @@ from urllib.parse import urljoin, urlparse
 from datetime import datetime
 import re
 from bs4 import BeautifulSoup
+from .safe_fetch import safe_request
 
 
 class SitemapToolsViewSet(viewsets.ViewSet):
@@ -42,7 +43,7 @@ class SitemapToolsViewSet(viewsets.ViewSet):
             if sitemap_url:
                 start_time = time.time()
                 try:
-                    response = requests.get(sitemap_url, timeout=10, headers={
+                    response = safe_request('GET', sitemap_url, timeout=10, headers={
                         'User-Agent': 'Mozilla/5.0 (compatible; SitemapValidator/1.0)'
                     })
                     response.raise_for_status()
@@ -221,7 +222,7 @@ class SitemapToolsViewSet(viewsets.ViewSet):
             # Check robots.txt first
             try:
                 robots_url = urljoin(base_url, '/robots.txt')
-                response = requests.get(robots_url, timeout=5, headers={
+                response = safe_request('GET', robots_url, timeout=5, headers={
                     'User-Agent': 'Mozilla/5.0 (compatible; SitemapFinder/1.0)'
                 })
 
@@ -233,7 +234,7 @@ class SitemapToolsViewSet(viewsets.ViewSet):
                             if sitemap_url not in [s['url'] for s in sitemaps_found]:
                                 # Check if sitemap exists
                                 try:
-                                    sitemap_response = requests.head(sitemap_url, timeout=5, headers={
+                                    sitemap_response = safe_request('HEAD', sitemap_url, timeout=5, headers={
                                         'User-Agent': 'Mozilla/5.0 (compatible; SitemapFinder/1.0)'
                                     })
                                     if sitemap_response.status_code == 200:
@@ -257,9 +258,9 @@ class SitemapToolsViewSet(viewsets.ViewSet):
                     continue
 
                 try:
-                    response = requests.head(sitemap_url, timeout=5, headers={
+                    response = safe_request('HEAD', sitemap_url, timeout=5, headers={
                         'User-Agent': 'Mozilla/5.0 (compatible; SitemapFinder/1.0)'
-                    }, allow_redirects=True)
+                    })
 
                     if response.status_code == 200:
                         sitemaps_found.append({
@@ -274,7 +275,7 @@ class SitemapToolsViewSet(viewsets.ViewSet):
             # Get details for each sitemap found
             for sitemap in sitemaps_found:
                 try:
-                    response = requests.get(sitemap['url'], timeout=10, headers={
+                    response = safe_request('GET', sitemap['url'], timeout=10, headers={
                         'User-Agent': 'Mozilla/5.0 (compatible; SitemapFinder/1.0)'
                     })
 

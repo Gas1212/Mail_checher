@@ -5,8 +5,9 @@ import { Volume2, Download, Loader2, RefreshCw, Mic, Play, Square } from 'lucide
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ToolContent from '@/components/tools/ToolContent'
+import ToolHero from '@/components/tools/ToolHero'
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'https://gas1911.serv00.net/api'
+const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api'
 const MAX_CHARS = 500
 
 const LANGUAGES = [
@@ -108,26 +109,18 @@ export default function TextToSpeechPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-indigo-50 pt-20 pb-8">
+      <main className="min-h-screen bg-sg-bg pt-20 pb-8">
         <div className="max-w-2xl mx-auto px-4">
 
           {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 shadow-lg mb-4">
-              <Volume2 className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Text to Speech</h1>
-            <p className="text-gray-500 text-sm">
-              Powered by <span className="font-medium text-purple-600">Microsoft Neural Voices</span> · Arabic · English · French · German
-            </p>
-          </div>
+          <ToolHero bare icon={<Volume2 />} title="Text to Speech" subtitle={<>Powered by <span className="font-medium text-sg-teal">Microsoft Neural Voices</span> · Arabic · English · French · German</>} />
 
           {/* Card */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-5">
+          <div className="bg-white rounded-2xl shadow-sm border border-sg-line p-6 space-y-5">
 
             {/* Language selector */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Language</label>
+              <label className="block text-sm font-medium text-sg-body mb-2">Language</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {LANGUAGES.map(l => (
                   <button
@@ -135,8 +128,8 @@ export default function TextToSpeechPage() {
                     onClick={() => handleLangChange(l)}
                     className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border-2 transition-all text-sm font-medium
                       ${lang.id === l.id
-                        ? 'border-purple-500 bg-purple-50 text-purple-700'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-purple-300 hover:bg-purple-50'
+                        ? 'border-sg-teal bg-sg-teal-soft text-sg-teal'
+                        : 'border-sg-line bg-white text-sg-muted hover:border-sg-line hover:bg-sg-teal-soft'
                       }`}
                   >
                     <span className="text-2xl">{l.flag}</span>
@@ -148,7 +141,7 @@ export default function TextToSpeechPage() {
 
             {/* Text area */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Text to convert</label>
+              <label className="block text-sm font-medium text-sg-body mb-2">Text to convert</label>
               <textarea
                 value={text}
                 onChange={e => setText(e.target.value)}
@@ -156,8 +149,8 @@ export default function TextToSpeechPage() {
                 dir={currentLang.dir}
                 rows={5}
                 maxLength={MAX_CHARS}
-                className={`w-full border rounded-xl px-4 py-3 text-sm text-gray-900 bg-white resize-none focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all placeholder:text-gray-400
-                  ${charsLeft < 50 ? 'border-orange-300' : 'border-gray-200'}
+                className={`w-full border rounded-xl px-4 py-3 text-sm text-sg-ink bg-white resize-none focus:outline-none focus:ring-2 focus:ring-sg-teal transition-all placeholder:text-gray-400
+                  ${charsLeft < 50 ? 'border-orange-300' : 'border-sg-line'}
                   ${currentLang.dir === 'rtl' ? 'text-right font-arabic leading-loose' : ''}`}
               />
               <div className="flex justify-between items-center mt-1 text-xs text-gray-400">
@@ -171,8 +164,8 @@ export default function TextToSpeechPage() {
               onClick={generate}
               disabled={!canGenerate}
               className="w-full py-3 rounded-xl font-semibold text-white transition-all
-                bg-gradient-to-r from-purple-500 to-indigo-600
-                hover:from-purple-600 hover:to-indigo-700
+                bg-sg-teal
+                hover:bg-sg-teal-dark
                 disabled:opacity-50 disabled:cursor-not-allowed
                 flex items-center justify-center gap-2 shadow-md"
             >
@@ -208,7 +201,7 @@ export default function TextToSpeechPage() {
 
             {/* Audio player */}
             {status === 'done' && audioSrc && (
-              <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-5 border border-purple-100">
+              <div className="bg-sg-teal-soft rounded-xl p-5 border border-sg-line">
                 <audio
                   ref={audioRef}
                   src={audioSrc}
@@ -219,13 +212,13 @@ export default function TextToSpeechPage() {
                   {/* Play/pause */}
                   <button
                     onClick={togglePlay}
-                    className="w-12 h-12 flex items-center justify-center rounded-full bg-purple-600 text-white shadow-md hover:bg-purple-700 transition shrink-0"
+                    className="w-12 h-12 flex items-center justify-center rounded-full bg-sg-teal text-white shadow-md hover:bg-sg-teal-dark transition shrink-0"
                   >
                     {isPlaying ? <Square className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
                   </button>
 
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-700">Audio generated</p>
+                    <p className="text-sm font-medium text-sg-body">Audio generated</p>
                     <p className="text-xs text-gray-400">{lang.flag} {lang.label} · {audioFormat.toUpperCase()}</p>
                     {/* Native browser audio bar */}
                     <audio
@@ -240,7 +233,7 @@ export default function TextToSpeechPage() {
                   <button
                     onClick={downloadAudio}
                     title="Download audio"
-                    className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-purple-200 text-purple-600 hover:bg-purple-100 transition shrink-0"
+                    className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-sg-line text-sg-teal hover:bg-sg-teal-soft transition shrink-0"
                   >
                     <Download className="w-5 h-5" />
                   </button>
@@ -254,22 +247,22 @@ export default function TextToSpeechPage() {
             {[
               { icon: '✍️', title: 'Choose language', desc: 'Arabic, English, French or German' },
               { icon: '🤖', title: 'AI generates audio', desc: 'Microsoft Neural voices (edge-tts)' },
-              { icon: '🔊', title: 'Play & download', desc: 'Listen instantly, save as WAV' },
+              { icon: '🔊', title: 'Play & download', desc: 'Listen instantly, save as MP3' },
             ].map((s, i) => (
-              <div key={i} className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+              <div key={i} className="bg-white rounded-xl p-4 shadow-sm border border-sg-line">
                 <div className="text-3xl mb-2">{s.icon}</div>
                 <p className="font-semibold text-gray-800">{s.title}</p>
-                <p className="text-gray-500 text-xs mt-1">{s.desc}</p>
+                <p className="text-sg-muted text-xs mt-1">{s.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Voice-to-text note */}
-          <div className="mt-6 bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex items-start gap-3">
-            <Mic className="w-5 h-5 text-indigo-500 mt-0.5 shrink-0" />
+          <div className="mt-6 bg-sg-teal-soft border border-sg-line rounded-xl p-4 flex items-start gap-3">
+            <Mic className="w-5 h-5 text-sg-teal mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-indigo-800">Voice to Text coming soon</p>
-              <p className="text-xs text-indigo-600 mt-0.5">
+              <p className="text-sm font-medium text-sg-ink">Voice to Text coming soon</p>
+              <p className="text-xs text-sg-teal mt-0.5">
                 Speech recognition (Arabic / EN / FR / DE) powered by OpenAI Whisper — in development.
               </p>
             </div>
@@ -281,12 +274,12 @@ export default function TextToSpeechPage() {
         schemaId="tts-faq"
         sections={[
           {
-            h2: "AI Text-to-Speech: How MMS-TTS Works",
-            content: "Our Text-to-Speech tool is powered by Meta's Massively Multilingual Speech (MMS) project, specifically the mms-tts family of models published on HuggingFace. The MMS project trained lightweight VITS (Variational Inference with adversarial learning for end-to-end Text-to-Speech synthesis) models for over 1,100 languages, making high-quality TTS accessible in languages that were previously underserved by commercial TTS systems.\n\nVITS is an end-to-end TTS model that generates speech directly from text without intermediate mel-spectrogram prediction, resulting in natural-sounding synthesis with appropriate prosody, rhythm, and intonation. The MMS-TTS models are approximately 80MB per language, making them efficient for API deployment while maintaining high audio quality.\n\nEach language uses a dedicated model: mms-tts-ara for Arabic, mms-tts-eng for English, mms-tts-deu for German, and mms-tts-fra for French. These models are served via the HuggingFace Inference API, which handles model loading, scaling, and serving — your text is sent to the API and raw WAV audio is returned, which your browser plays immediately without any intermediate file storage.",
+            h2: "AI Text-to-Speech: How It Works",
+            content: "Our Text-to-Speech tool uses Microsoft's neural voices, the same online voices used by the Read Aloud feature of the Edge browser. Neural voices generate speech with natural rhythm and intonation instead of joining recorded fragments.\n\nEach language uses a dedicated voice. Your text is sent to our server, which forwards it to Microsoft's speech service and returns the audio to your browser. We do not save your text or the audio on our servers; Microsoft processes the text under its own privacy policy.",
           },
           {
             h2: "Multilingual TTS: Arabic, English, French and German",
-            content: "Supporting Arabic text-to-speech is one of the most technically challenging aspects of multilingual TTS. Arabic uses a right-to-left script, has complex morphology with root-pattern word formation, and features phonemes that don't exist in most other languages — including pharyngeal and uvular consonants. The MMS-TTS Arabic model (mms-tts-ara) was trained on native Arabic speech data, capturing these phonological features accurately without relying on romanization or transliteration.\n\nFor European languages — English, French, and German — the models handle language-specific phonetics effectively: French nasal vowels and liaison rules, German compound words and consonant clusters, and English's notoriously non-phonetic spelling. These are the languages where TTS technology has historically been most mature, and the MMS models perform comparably to commercial alternatives.\n\nThe tool accepts up to 500 characters per request. For longer texts, breaking content into natural sentence boundaries (paragraph by paragraph) produces better audio quality than cutting mid-sentence. The character limit balances audio quality, generation speed, and API rate limits for fair use across all users.",
+            content: "Supporting Arabic text-to-speech is one of the most technically challenging aspects of multilingual TTS. Arabic uses a right-to-left script, has complex morphology with root-pattern word formation, and features phonemes that don't exist in most other languages — including pharyngeal and uvular consonants.\n\nFor European languages — English, French, and German — the models handle language-specific phonetics effectively: French nasal vowels and liaison rules, German compound words and consonant clusters, and English's notoriously non-phonetic spelling. These are the languages where TTS technology has historically been most mature.\n\nThe tool accepts up to 500 characters per request. For longer texts, breaking content into natural sentence boundaries (paragraph by paragraph) produces better audio quality than cutting mid-sentence. The character limit balances audio quality, generation speed, and API rate limits for fair use across all users.",
           },
           {
             h2: "Use Cases for AI-Generated Speech",
@@ -296,7 +289,7 @@ export default function TextToSpeechPage() {
         faqs={[
           {
             q: "Which languages does the text-to-speech tool support?",
-            a: "The tool currently supports four languages: Arabic (العربية), English, French (Français), and German (Deutsch). Each language uses a dedicated facebook/mms-tts model: mms-tts-ara, mms-tts-eng, mms-tts-fra, and mms-tts-deu respectively. Arabic is displayed right-to-left automatically in the text input. Additional languages may be added in future updates as the MMS model family covers 1,100+ languages.",
+            a: "The tool currently supports four languages: Arabic (العربية), English, French (Français), and German (Deutsch). Each language uses a dedicated neural voice.",
           },
           {
             q: "What is the maximum text length for TTS generation?",
@@ -304,15 +297,15 @@ export default function TextToSpeechPage() {
           },
           {
             q: "What audio format does the generated speech use?",
-            a: "Generated audio is returned in WAV format (Waveform Audio File Format), which is uncompressed and provides the highest audio quality without encoding artifacts. WAV files are universally compatible with all browsers, media players, and video editing software. You can download the generated WAV file directly using the download button and import it into any audio or video project.",
+            a: "Generated audio is returned in MP3 format, which plays in all modern browsers, media players and editing software. If you need WAV, you can convert the file with a free audio editor such as Audacity.",
           },
           {
             q: "Why does audio generation sometimes take longer?",
-            a: "Generation speed depends on two factors: model loading time and inference time. HuggingFace models have a warm-up period when they haven't been used recently — the first request after inactivity may take 20-30 seconds as the model loads into memory. Subsequent requests are much faster (typically 2-5 seconds). If you receive a 'model loading' message, wait the indicated time and retry. Longer texts also take slightly more time to synthesize than shorter ones.",
+            a: "Generation usually takes a few seconds and depends mostly on the length of the text: longer texts take more time. The speech service can occasionally be busy. If a request fails, wait a moment and try again.",
           },
           {
             q: "Can I use the generated audio commercially?",
-            a: "The MMS-TTS models are released by Meta under CC-BY-NC 4.0 license (Attribution-NonCommercial), which permits personal, educational, and research use but not commercial use without separate licensing. For commercial applications requiring TTS in these languages, consider commercial TTS services that offer explicit commercial licensing. Always verify licensing requirements for your specific use case before using AI-generated content commercially.",
+            a: "The voices are provided by Microsoft, and their use is subject to Microsoft's terms. Check those terms before using the audio commercially.",
           },
         ]}
       />

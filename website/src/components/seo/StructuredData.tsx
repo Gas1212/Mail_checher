@@ -25,7 +25,7 @@ export default function StructuredData({ type = 'website', data = {} }: Structur
           ],
           contactPoint: {
             '@type': 'ContactPoint',
-            email: 'support@sugesto.xyz',
+            email: 'contact@sugesto.xyz',
             contactType: 'Customer Support',
             availableLanguage: ['en'],
           },

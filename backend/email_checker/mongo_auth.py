@@ -6,19 +6,27 @@ All user data stored in MongoDB
 from .db import get_db
 from datetime import datetime, timedelta
 import hashlib
+import secrets
 import uuid
 import jwt
 from decouple import config
+from django.contrib.auth.hashers import check_password, make_password
+
+
+def _sha256(password: str) -> str:
+    return hashlib.sha256(password.encode()).hexdigest()
 
 
 def hash_password(password: str) -> str:
-    """Hash password using SHA256"""
-    return hashlib.sha256(password.encode()).hexdigest()
+    """Salted, slow hash (PBKDF2). The inner SHA256 let the old hashes be protected without the passwords."""
+    return make_password(_sha256(password))
 
 
 def verify_password(password: str, hashed: str) -> bool:
     """Verify password against hash"""
-    return hash_password(password) == hashed
+    if '$' not in hashed:  # old unsalted SHA256
+        return secrets.compare_digest(_sha256(password), hashed)
+    return check_password(_sha256(password), hashed)
 
 
 def generate_tokens(user_id: str) -> dict:
@@ -57,6 +65,10 @@ def verify_token(token: str) -> dict:
         raise Exception('Token has expired')
     except jwt.InvalidTokenError:
         raise Exception('Invalid token')
+
+
+# Monthly credits per plan
+PLAN_CREDITS = {'free': 100, 'pro': 10000}
 
 
 class MongoUserManager:
@@ -222,6 +234,42 @@ class MongoUserManager:
         )
         return self.get_user_by_id(user_id)
 
+    def create_reset_token(self, email: str):
+        """Return a one-hour reset token, or None (unknown account, or one sent less than 2 minutes ago)"""
+        token = secrets.token_urlsafe(32)
+        now = datetime.utcnow()
+        result = self.users.update_one(
+            {
+                'email': email,
+                'is_active': {'$ne': False},
+                '$or': [
+                    {'reset_sent_at': {'$exists': False}},
+                    {'reset_sent_at': {'$lt': now - timedelta(minutes=2)}},
+                ],
+            },
+            {'$set': {
+                'reset_token_hash': hashlib.sha256(token.encode()).hexdigest(),
+                'reset_expires_at': now + timedelta(hours=1),
+                'reset_sent_at': now,
+            }}
+        )
+        return token if result.modified_count else None
+
+    def reset_password(self, token: str, password: str) -> bool:
+        """Set a new password. The token is removed in the same operation, so it works only once."""
+        result = self.users.update_one(
+            {
+                'reset_token_hash': hashlib.sha256(token.encode()).hexdigest(),
+                'reset_expires_at': {'$gt': datetime.utcnow()},
+                'is_active': {'$ne': False},
+            },
+            {
+                '$set': {'password': hash_password(password)},
+                '$unset': {'reset_token_hash': '', 'reset_expires_at': '', 'reset_sent_at': ''},
+            }
+        )
+        return result.modified_count == 1
+
     def get_user_profile(self, user_id: str) -> dict:
         """Get user profile"""
         return self.profiles.find_one({'user_id': user_id})
@@ -262,13 +310,34 @@ class MongoUserManager:
             }
         )
 
+    def downgrade_to_free(self, user_id: str):
+        """Back to the free plan: free monthly credits at most"""
+        profile = self.get_user_profile(user_id) or {}
+        self.profiles.update_one(
+            {'user_id': user_id},
+            {
+                '$set': {
+                    'plan_type': 'free',
+                    'credits_remaining': min(profile.get('credits_remaining', 0), PLAN_CREDITS['free']),
+                    'updated_at': datetime.utcnow(),
+                },
+                '$unset': {'pro_until': ''},
+            }
+        )
+
     def reset_monthly_credits(self, user_id: str):
-        """Reset credits to 100 at the beginning of each month"""
+        """Reset credits at the beginning of each month, to the amount of the user's plan"""
         now = datetime.utcnow()
         profile = self.get_user_profile(user_id)
 
         if not profile:
             return
+
+        # Cancelled subscription whose paid period has ended
+        if (profile.get('plan_type') == 'pro' and profile.get('subscription_status') == 'cancelled'
+                and profile.get('pro_until') and profile['pro_until'] <= now):
+            self.downgrade_to_free(user_id)
+            profile = self.get_user_profile(user_id)
 
         # Get last reset date
         last_reset = profile.get('last_credit_reset', profile.get('created_at', now))
@@ -279,7 +348,7 @@ class MongoUserManager:
                 {'user_id': user_id},
                 {
                     '$set': {
-                        'credits_remaining': 100,
+                        'credits_remaining': PLAN_CREDITS.get(profile.get('plan_type'), PLAN_CREDITS['free']),
                         'credits_used': 0,
                         'checks_this_month': 0,
                         'last_credit_reset': now,

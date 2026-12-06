@@ -22,6 +22,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
+import { AppShell } from '@/components/layout/Sidebar';
 
 interface Sitemap {
   url: string;
@@ -105,13 +106,13 @@ export default function SitemapFinder() {
     switch (type) {
       case 'sitemap_index':
         return (
-          <span className="px-2 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-800">
+          <span className="px-2 py-1 text-xs font-medium rounded-full bg-sg-teal-soft text-sg-ink">
             Sitemap Index
           </span>
         );
       case 'urlset':
         return (
-          <span className="px-2 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-800">
+          <span className="px-2 py-1 text-xs font-medium rounded-full bg-sg-teal-soft text-sg-ink">
             URL Set
           </span>
         );
@@ -131,162 +132,13 @@ export default function SitemapFinder() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-        {/* Logo */}
-        <div className="p-6 border-b border-gray-200">
-          <Link href="/">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
-          </Link>
-        </div>
-
-        {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
-          <Link
-            href={getAppUrl("/dashboard")}
-            className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-          >
-            <LayoutDashboard className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
-
-          {/* Email Validation Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Validation
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/email-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Single Checker</span>
-              </Link>
-              <Link
-                href="/tools/bulk-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Bulk Checker</span>
-              </Link>
-              <Link
-                href="/tools/mx-lookup"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Server className="w-5 h-5" />
-                <span>MX Lookup</span>
-              </Link>
-              <Link
-                href="/tools/role-detector"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>Role Detector</span>
-              </Link>
-              <Link
-                href="/tools/list-cleaner"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>List Cleaner</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Email Security Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Security
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/spf-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>SPF Generator</span>
-              </Link>
-              <Link
-                href="/tools/blacklist-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <AlertTriangle className="w-5 h-5" />
-                <span>Blacklist Checker</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* SEO Tools Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              SEO Tools
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/sitemap-validator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <CheckCircle className="w-5 h-5" />
-                <span>Sitemap Validator</span>
-              </Link>
-              <Link
-                href="/tools/sitemap-finder"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-600"
-              >
-                <Search className="w-5 h-5" />
-                <span>Sitemap Finder</span>
-              </Link>
-            </div>
-          </div>
-
-
-          {/* Marketing Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Marketing
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/content-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>AI Content Generator</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Settings */}
-          <div className="pt-2 border-t border-gray-200">
-            <Link
-              href={getAppUrl("/dashboard/settings")}
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-            >
-              <Settings className="w-5 h-5" />
-              <span>Settings</span>
-            </Link>
-          </div>
-        </nav>
-
-        {/* Logout */}
-        <div className="p-4 border-t border-gray-200 flex-shrink-0">
-          <button className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-red-600 hover:bg-red-50 w-full">
-            <LogOut className="w-5 h-5" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </aside>
-
+    <AppShell>
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <div className="max-w-6xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Sitemap Finder</h1>
-            <p className="text-gray-600">Find and analyze sitemaps for any domain</p>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-sg-ink sm:text-[36px] mb-2">Sitemap Finder</h1>
+            <p className="text-sg-muted">Find and analyze sitemaps for any domain</p>
           </div>
 
           <Card className="mb-6">
@@ -296,7 +148,7 @@ export default function SitemapFinder() {
             <CardContent>
               <form onSubmit={handleFind} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-sg-body mb-2">
                     Domain
                   </label>
                   <Input
@@ -307,7 +159,7 @@ export default function SitemapFinder() {
                     required
                     className="w-full"
                   />
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-sg-muted">
                     Enter a domain name. We&apos;ll check robots.txt and common sitemap locations.
                   </p>
                 </div>
@@ -338,8 +190,8 @@ export default function SitemapFinder() {
                       </>
                     ) : (
                       <>
-                        <Search className="w-6 h-6 text-gray-600 mr-2" />
-                        <span className="text-gray-900">No Sitemaps Found</span>
+                        <Search className="w-6 h-6 text-sg-muted mr-2" />
+                        <span className="text-sg-ink">No Sitemaps Found</span>
                       </>
                     )}
                   </CardTitle>
@@ -347,18 +199,18 @@ export default function SitemapFinder() {
                 <CardContent>
                   <div className="space-y-3">
                     <div className="flex items-center text-sm">
-                      <Globe className="w-4 h-4 mr-2 text-gray-500" />
-                      <span className="text-gray-600">Domain:</span>
-                      <span className="ml-2 font-medium text-gray-900">{result.domain}</span>
+                      <Globe className="w-4 h-4 mr-2 text-sg-muted" />
+                      <span className="text-sg-muted">Domain:</span>
+                      <span className="ml-2 font-medium text-sg-ink">{result.domain}</span>
                     </div>
                     {result.sitemap_count !== undefined && (
                       <div className="flex items-center text-sm">
-                        <FileCode className="w-4 h-4 mr-2 text-gray-500" />
-                        <span className="text-gray-600">Sitemaps Found:</span>
-                        <span className="ml-2 font-medium text-gray-900">{result.sitemap_count}</span>
+                        <FileCode className="w-4 h-4 mr-2 text-sg-muted" />
+                        <span className="text-sg-muted">Sitemaps Found:</span>
+                        <span className="ml-2 font-medium text-sg-ink">{result.sitemap_count}</span>
                       </div>
                     )}
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-sg-muted">
                       Checked: {new Date(result.checked_at).toLocaleString()}
                     </div>
                   </div>
@@ -373,19 +225,19 @@ export default function SitemapFinder() {
                   <CardContent>
                     <div className="space-y-4">
                       {result.sitemaps.map((sitemap, index) => (
-                        <div key={index} className="border border-gray-200 rounded-lg p-4">
+                        <div key={index} className="border border-sg-line rounded-lg p-4">
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex-1">
                               <a
                                 href={sitemap.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-sm font-medium text-indigo-600 hover:text-indigo-800 flex items-center"
+                                className="text-sm font-medium text-sg-teal hover:text-sg-teal-dark flex items-center"
                               >
                                 {sitemap.url}
                                 <ExternalLink className="w-3 h-3 ml-1" />
                               </a>
-                              <p className="text-xs text-gray-500 mt-1">
+                              <p className="text-xs text-sg-muted mt-1">
                                 Found in: {sitemap.source}
                               </p>
                             </div>
@@ -398,32 +250,32 @@ export default function SitemapFinder() {
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                             {sitemap.url_count !== undefined && (
                               <div>
-                                <span className="text-gray-500">URLs:</span>
-                                <span className="ml-1 font-medium text-gray-900">
+                                <span className="text-sg-muted">URLs:</span>
+                                <span className="ml-1 font-medium text-sg-ink">
                                   {sitemap.url_count}
                                 </span>
                               </div>
                             )}
                             {sitemap.sitemap_count !== undefined && (
                               <div>
-                                <span className="text-gray-500">Sitemaps:</span>
-                                <span className="ml-1 font-medium text-gray-900">
+                                <span className="text-sg-muted">Sitemaps:</span>
+                                <span className="ml-1 font-medium text-sg-ink">
                                   {sitemap.sitemap_count}
                                 </span>
                               </div>
                             )}
                             {sitemap.size_mb !== undefined && (
                               <div>
-                                <span className="text-gray-500">Size:</span>
-                                <span className="ml-1 font-medium text-gray-900">
+                                <span className="text-sg-muted">Size:</span>
+                                <span className="ml-1 font-medium text-sg-ink">
                                   {sitemap.size_mb} MB
                                 </span>
                               </div>
                             )}
                             {sitemap.status_code !== undefined && (
                               <div>
-                                <span className="text-gray-500">Status:</span>
-                                <span className="ml-1 font-medium text-gray-900">
+                                <span className="text-sg-muted">Status:</span>
+                                <span className="ml-1 font-medium text-sg-ink">
                                   {sitemap.status_code}
                                 </span>
                               </div>
@@ -431,7 +283,7 @@ export default function SitemapFinder() {
                           </div>
 
                           {sitemap.last_modified && (
-                            <div className="mt-2 text-xs text-gray-500">
+                            <div className="mt-2 text-xs text-sg-muted">
                               Last modified: {sitemap.last_modified}
                             </div>
                           )}
@@ -475,7 +327,7 @@ export default function SitemapFinder() {
                 <CardContent>
                   <ul className="space-y-2">
                     {result.recommendations.map((rec, index) => (
-                      <li key={index} className="text-sm text-gray-600 flex items-start">
+                      <li key={index} className="text-sm text-sg-muted flex items-start">
                         <span className="mr-2">•</span>
                         <span>{rec}</span>
                       </li>
@@ -487,6 +339,6 @@ export default function SitemapFinder() {
           )}
         </div>
       </main>
-    </div>
+    </AppShell>
   );
 }

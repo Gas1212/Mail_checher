@@ -25,6 +25,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
+import { AppShell } from '@/components/layout/Sidebar';
 
 interface SPFResult {
   spf_record: string;
@@ -117,7 +118,12 @@ export default function SPFGeneratorPage() {
         throw new Error(data.error || 'SPF generation failed');
       }
 
-      setResult(data);
+      const { policy: policyText, ...mechanisms } = data.explanation;
+      setResult({
+        ...data,
+        explanation: { mechanisms, policy: policyText },
+        installation_steps: Object.values(data.instructions),
+      });
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -142,187 +148,30 @@ export default function SPFGeneratorPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sg-teal mx-auto"></div>
+          <p className="mt-4 text-sg-muted">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-        <div className="p-6 border-b border-gray-200">
-          <Link href="/">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
-          </Link>
-        </div>
-
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
-              <User className="w-5 h-5 text-indigo-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900 truncate">
-                {user?.first_name || user?.email}
-              </p>
-              <p className="text-xs text-gray-500 truncate">Free Plan</p>
-            </div>
-          </div>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
-          <Link href={getAppUrl("/dashboard")} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100">
-            <LayoutDashboard className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
-
-          {/* Email Validation Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Validation
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/email-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Single Checker</span>
-              </Link>
-              <Link
-                href="/tools/bulk-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Bulk Checker</span>
-              </Link>
-              <Link
-                href="/tools/mx-lookup"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Server className="w-5 h-5" />
-                <span>MX Lookup</span>
-              </Link>
-              <Link
-                href="/tools/role-detector"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>Role Detector</span>
-              </Link>
-              <Link
-                href="/tools/list-cleaner"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>List Cleaner</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Email Security Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Security
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/spf-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-600"
-              >
-                <Shield className="w-5 h-5" />
-                <span>SPF Generator</span>
-              </Link>
-              <Link
-                href="/tools/blacklist-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <AlertTriangle className="w-5 h-5" />
-                <span>Blacklist Checker</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* SEO Tools Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              SEO Tools
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/sitemap-validator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <CheckCircle className="w-5 h-5" />
-                <span>Sitemap Validator</span>
-              </Link>
-              <Link
-                href="/tools/sitemap-finder"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Search className="w-5 h-5" />
-                <span>Sitemap Finder</span>
-              </Link>
-            </div>
-          </div>
-
-
-          {/* Marketing Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Marketing
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/content-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>AI Content Generator</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Settings */}
-          <div className="pt-2 border-t border-gray-200">
-            <Link
-              href={getAppUrl("/dashboard/settings")}
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-            >
-              <Settings className="w-5 h-5" />
-              <span>Settings</span>
-            </Link>
-          </div>
-        </nav>
-
-        <div className="p-4 border-t border-gray-200 flex-shrink-0">
-          <button onClick={handleLogout} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-red-600 hover:bg-red-50 w-full">
-            <LogOut className="w-5 h-5" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </aside>
-
+    <AppShell user={user} onLogout={handleLogout}>
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">SPF Record Generator</h1>
-            <p className="text-gray-600 mt-1">Create SPF records to authenticate your email sending sources</p>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-sg-ink sm:text-[36px]">SPF Record Generator</h1>
+            <p className="text-sg-muted mt-1">Create SPF records to authenticate your email sending sources</p>
           </div>
 
-          <Card className="mb-6 bg-blue-50 border-blue-200">
+          <Card className="mb-6 bg-sg-teal-soft border-sg-line">
             <CardContent className="p-4">
               <div className="flex items-start space-x-3">
-                <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
-                <div className="text-sm text-blue-800">
+                <AlertCircle className="w-5 h-5 text-sg-teal mt-0.5" />
+                <div className="text-sm text-sg-ink">
                   <p className="font-medium mb-1">Free Tool - No Credits Required</p>
-                  <p className="text-blue-700">SPF (Sender Policy Framework) helps prevent email spoofing by defining which mail servers are authorized to send email for your domain.</p>
+                  <p className="text-sg-teal">SPF (Sender Policy Framework) helps prevent email spoofing by defining which mail servers are authorized to send email for your domain.</p>
                 </div>
               </div>
             </CardContent>
@@ -344,16 +193,16 @@ export default function SPFGeneratorPage() {
                 />
 
                 <div className="space-y-3">
-                  <label className="block text-sm font-medium text-gray-700">Mechanisms</label>
+                  <label className="block text-sm font-medium text-sg-body">Mechanisms</label>
 
                   <div className="flex items-center space-x-3">
                     <input
                       type="checkbox"
                       checked={includeA}
                       onChange={(e) => setIncludeA(e.target.checked)}
-                      className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                      className="w-4 h-4 text-sg-teal border-sg-line rounded focus:ring-sg-teal"
                     />
-                    <label className="text-sm text-gray-700">Include A record (domain IP address)</label>
+                    <label className="text-sm text-sg-body">Include A record (domain IP address)</label>
                   </div>
 
                   <div className="flex items-center space-x-3">
@@ -361,16 +210,16 @@ export default function SPFGeneratorPage() {
                       type="checkbox"
                       checked={includeMX}
                       onChange={(e) => setIncludeMX(e.target.checked)}
-                      className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                      className="w-4 h-4 text-sg-teal border-sg-line rounded focus:ring-sg-teal"
                     />
-                    <label className="text-sm text-gray-700">Include MX records (mail server IPs)</label>
+                    <label className="text-sm text-sg-body">Include MX records (mail server IPs)</label>
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700">IPv4 Addresses</label>
-                    <button type="button" onClick={addIP4} className="text-sm text-indigo-600 hover:text-indigo-700 flex items-center">
+                    <label className="text-sm font-medium text-sg-body">IPv4 Addresses</label>
+                    <button type="button" onClick={addIP4} className="text-sm text-sg-teal hover:text-sg-teal-dark flex items-center">
                       <Plus className="w-4 h-4 mr-1" />
                       Add IP
                     </button>
@@ -382,7 +231,7 @@ export default function SPFGeneratorPage() {
                         value={ip}
                         onChange={(e) => updateIP4(index, e.target.value)}
                         placeholder="192.168.1.1"
-                        className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="flex-1 px-4 py-2.5 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent"
                       />
                       {ip4Addresses.length > 1 && (
                         <button type="button" onClick={() => removeIP4(index)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
@@ -396,7 +245,7 @@ export default function SPFGeneratorPage() {
                 {ip6Addresses.length > 0 && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-sm font-medium text-gray-700">IPv6 Addresses</label>
+                      <label className="text-sm font-medium text-sg-body">IPv6 Addresses</label>
                     </div>
                     {ip6Addresses.map((ip, index) => (
                       <div key={index} className="flex space-x-2">
@@ -405,7 +254,7 @@ export default function SPFGeneratorPage() {
                           value={ip}
                           onChange={(e) => updateIP6(index, e.target.value)}
                           placeholder="2001:0db8:85a3::8a2e:0370:7334"
-                          className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                          className="flex-1 px-4 py-2.5 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent"
                         />
                         <button type="button" onClick={() => removeIP6(index)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
                           <X className="w-5 h-5" />
@@ -414,15 +263,15 @@ export default function SPFGeneratorPage() {
                     ))}
                   </div>
                 )}
-                <button type="button" onClick={addIP6} className="text-sm text-indigo-600 hover:text-indigo-700 flex items-center">
+                <button type="button" onClick={addIP6} className="text-sm text-sg-teal hover:text-sg-teal-dark flex items-center">
                   <Plus className="w-4 h-4 mr-1" />
                   Add IPv6 Address
                 </button>
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium text-gray-700">Include Domains (e.g., _spf.google.com)</label>
-                    <button type="button" onClick={addInclude} className="text-sm text-indigo-600 hover:text-indigo-700 flex items-center">
+                    <label className="text-sm font-medium text-sg-body">Include Domains (e.g., _spf.google.com)</label>
+                    <button type="button" onClick={addInclude} className="text-sm text-sg-teal hover:text-sg-teal-dark flex items-center">
                       <Plus className="w-4 h-4 mr-1" />
                       Add Domain
                     </button>
@@ -434,7 +283,7 @@ export default function SPFGeneratorPage() {
                         value={domain}
                         onChange={(e) => updateInclude(index, e.target.value)}
                         placeholder="_spf.google.com"
-                        className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                        className="flex-1 px-4 py-2.5 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent"
                       />
                       {includeDomains.length > 1 && (
                         <button type="button" onClick={() => removeInclude(index)} className="p-2 text-red-600 hover:bg-red-50 rounded-lg">
@@ -446,18 +295,18 @@ export default function SPFGeneratorPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Policy</label>
+                  <label className="block text-sm font-medium text-sg-body mb-2">Policy</label>
                   <select
                     value={policy}
                     onChange={(e) => setPolicy(e.target.value)}
-                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-2.5 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent"
                   >
                     <option value="~all">~all (Soft Fail - Recommended)</option>
                     <option value="-all">-all (Hard Fail - Strict)</option>
                     <option value="?all">?all (Neutral - Testing)</option>
                     <option value="+all">+all (Pass All - Not Recommended)</option>
                   </select>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-sg-muted">
                     ~all is recommended for most domains. It marks unauthorized emails as spam instead of rejecting them.
                   </p>
                 </div>
@@ -484,7 +333,7 @@ export default function SPFGeneratorPage() {
                     <CardTitle>Generated SPF Record</CardTitle>
                     <button
                       onClick={() => copyToClipboard(result.spf_record)}
-                      className="flex items-center space-x-2 px-3 py-1.5 text-sm text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                      className="flex items-center space-x-2 px-3 py-1.5 text-sm text-sg-teal hover:bg-sg-teal-soft rounded-lg transition-colors"
                     >
                       {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                       <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -492,7 +341,7 @@ export default function SPFGeneratorPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="p-4 bg-gray-50 rounded-lg font-mono text-sm break-all">
+                  <div className="p-4 bg-sg-soft rounded-lg font-mono text-sm break-all">
                     {result.spf_record}
                   </div>
                 </CardContent>
@@ -525,18 +374,18 @@ export default function SPFGeneratorPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="p-4 bg-blue-50 rounded-lg">
-                      <p className="text-sm font-medium text-blue-900 mb-2">DNS Record Format:</p>
-                      <pre className="text-sm text-blue-800 font-mono overflow-x-auto">
+                    <div className="p-4 bg-sg-teal-soft rounded-lg">
+                      <p className="text-sm font-medium text-sg-ink mb-2">DNS Record Format:</p>
+                      <pre className="text-sm text-sg-ink font-mono overflow-x-auto">
                         {result.dns_record}
                       </pre>
                     </div>
                     <div className="space-y-3">
-                      <p className="text-sm font-medium text-gray-700">Steps:</p>
+                      <p className="text-sm font-medium text-sg-body">Steps:</p>
                       <ol className="space-y-2">
                         {result.installation_steps && result.installation_steps.map((step, index) => (
-                          <li key={index} className="text-sm text-gray-600 flex items-start">
-                            <span className="font-medium mr-2 text-indigo-600">{index + 1}.</span>
+                          <li key={index} className="text-sm text-sg-muted flex items-start">
+                            <span className="font-medium mr-2 text-sg-teal">{index + 1}.</span>
                             <span>{step}</span>
                           </li>
                         ))}
@@ -553,19 +402,19 @@ export default function SPFGeneratorPage() {
                 <CardContent>
                   <div className="space-y-4">
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Mechanisms:</p>
+                      <p className="text-sm font-medium text-sg-body mb-2">Mechanisms:</p>
                       <div className="space-y-2">
                         {result.explanation?.mechanisms && Object.entries(result.explanation.mechanisms).map(([key, value]) => (
                           <div key={key} className="flex items-start space-x-2 text-sm">
-                            <code className="px-2 py-0.5 bg-gray-100 rounded text-indigo-600">{key}</code>
-                            <span className="text-gray-600">{value}</span>
+                            <code className="px-2 py-0.5 bg-gray-100 rounded text-sg-teal">{key}</code>
+                            <span className="text-sg-muted">{value}</span>
                           </div>
                         ))}
                       </div>
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-700 mb-2">Policy:</p>
-                      <p className="text-sm text-gray-600">{result.explanation.policy}</p>
+                      <p className="text-sm font-medium text-sg-body mb-2">Policy:</p>
+                      <p className="text-sm text-sg-muted">{result.explanation.policy}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -574,6 +423,6 @@ export default function SPFGeneratorPage() {
           )}
         </div>
       </main>
-    </div>
+    </AppShell>
   );
 }

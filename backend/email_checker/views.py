@@ -4,19 +4,9 @@ from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
 from .serializers import EmailCheckRequestSerializer
 from .validators import EmailValidator
-from .db import save_validation, get_validation_history, get_validation_stats
+from .db import save_validation, get_validation_stats
 import dns.resolver
 from datetime import datetime
-
-
-def get_client_ip(request):
-    """Get client IP address from request"""
-    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(',')[0]
-    else:
-        ip = request.META.get('REMOTE_ADDR')
-    return ip
 
 
 class EmailValidationViewSet(viewsets.ViewSet):
@@ -46,42 +36,24 @@ class EmailValidationViewSet(viewsets.ViewSet):
         validator = EmailValidator()
         validation_result = validator.validate_email_complete(email, check_smtp)
 
-        # Save to MongoDB
-        email_validation = save_validation(
-            email=email,
-            validation_result=validation_result,
-            ip_address=get_client_ip(request)
-        )
+        # Save anonymous statistics (no email, no IP)
+        email_validation = save_validation(validation_result)
 
         response_data = {
-            'email': email_validation['email'],
+            'email': email,
             'is_valid_syntax': email_validation['is_valid_syntax'],
             'is_valid_dns': email_validation['is_valid_dns'],
             'is_valid_smtp': email_validation['is_valid_smtp'],
             'is_disposable': email_validation['is_disposable'],
-            'mx_records': email_validation['mx_records'],
-            'validation_message': email_validation['validation_message'],
+            'mx_records': validation_result['mx_records'],
+            'validation_message': validation_result['validation_message'],
             'created_at': email_validation['created_at'].isoformat(),
             'details': validation_result['details']
         }
 
         return Response(response_data, status=status.HTTP_200_OK)
 
-    @action(detail=False, methods=['get'], url_path='history')
-    def get_history(self, request):
-        """
-        Get validation history
-        GET /api/emails/history/?limit=10
-        """
-        limit = int(request.query_params.get('limit', 50))
-        validations = get_validation_history(limit)
-
-        # Format dates
-        for v in validations:
-            if 'created_at' in v and v['created_at']:
-                v['created_at'] = v['created_at'].isoformat()
-
-        return Response(validations, status=status.HTTP_200_OK)
+    # /history/ removed: it exposed checked emails and visitor IPs without authentication
 
     @action(detail=False, methods=['get'], url_path='stats')
     def get_stats(self, request):
@@ -555,12 +527,8 @@ class EmailValidationViewSet(viewsets.ViewSet):
 
         # Common blacklists to check
         blacklists = [
-            {'name': 'Spamhaus ZEN', 'host': 'zen.spamhaus.org', 'type': 'ip'},
-            {'name': 'Spamhaus DBL', 'host': 'dbl.spamhaus.org', 'type': 'domain'},
             {'name': 'Spamcop', 'host': 'bl.spamcop.net', 'type': 'ip'},
             {'name': 'Barracuda', 'host': 'b.barracudacentral.org', 'type': 'ip'},
-            {'name': 'SORBS', 'host': 'dnsbl.sorbs.net', 'type': 'ip'},
-            {'name': 'URIBL', 'host': 'multi.uribl.com', 'type': 'domain'},
             {'name': 'SURBL', 'host': 'multi.surbl.org', 'type': 'domain'},
         ]
 
@@ -580,7 +548,10 @@ class EmailValidationViewSet(viewsets.ViewSet):
                 is_listed = False
 
                 try:
-                    answers = dns.resolver.resolve(query, 'A')
+                    answers = [str(a) for a in dns.resolver.resolve(query, 'A')]
+                    # 127.0.0.1 / 127.255.255.x = query refused by the blacklist, not a listing
+                    if all(a == '127.0.0.1' or a.startswith('127.255.255.') for a in answers):
+                        continue
                     is_listed = True
                     listed_count += 1
                 except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
@@ -606,7 +577,10 @@ class EmailValidationViewSet(viewsets.ViewSet):
                 is_listed = False
 
                 try:
-                    answers = dns.resolver.resolve(query, 'A')
+                    answers = [str(a) for a in dns.resolver.resolve(query, 'A')]
+                    # 127.0.0.1 / 127.255.255.x = query refused by the blacklist, not a listing
+                    if all(a == '127.0.0.1' or a.startswith('127.255.255.') for a in answers):
+                        continue
                     is_listed = True
                     listed_count += 1
                 except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
@@ -631,10 +605,10 @@ class EmailValidationViewSet(viewsets.ViewSet):
             'total_checked': total_checked,
             'listed_count': listed_count,
             'clean_count': clean_count,
-            'is_clean': listed_count == 0,
+            'is_clean': total_checked > 0 and listed_count == 0,
             'results': results,
             'checked_at': datetime.utcnow().isoformat(),
-            'recommendation': 'Clean - Not listed on any blacklists' if listed_count == 0 else f'Warning - Listed on {listed_count} blacklist(s). Contact the blacklist operators to request removal.'
+            'recommendation': 'Could not reach any blacklist. Please try again later.' if total_checked == 0 else 'Clean - Not listed on any blacklists' if listed_count == 0 else f'Warning - Listed on {listed_count} blacklist(s). Contact the blacklist operators to request removal.'
         }, status=status.HTTP_200_OK)
 
 

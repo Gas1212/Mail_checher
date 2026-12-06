@@ -40,13 +40,13 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-white pt-24 pb-16">
+      <main className="min-h-screen bg-sg-bg pt-24 pb-16">
         <article className="max-w-3xl mx-auto px-4 sm:px-6">
           {/* Breadcrumb */}
-          <nav className="mb-8 text-sm text-gray-500">
-            <Link href="/blog" className="hover:text-indigo-600 transition-colors">Blog</Link>
+          <nav className="mb-8 text-sm text-sg-muted">
+            <Link href="/blog" className="hover:text-sg-teal-dark transition-colors">Blog</Link>
             <span className="mx-2">/</span>
-            <span className="text-gray-700">{article.title}</span>
+            <span className="text-sg-body">{article.title}</span>
           </nav>
 
           {/* Category */}
@@ -55,12 +55,12 @@ export default async function ArticlePage({ params }: Props) {
           </span>
 
           {/* Title */}
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-sg-ink mb-4 leading-tight">
             {article.title}
           </h1>
 
           {/* Meta */}
-          <div className="flex items-center gap-4 text-sm text-gray-500 mb-8">
+          <div className="flex items-center gap-4 text-sm text-sg-muted mb-8">
             <span>{article.author}</span>
             <span>·</span>
             <span>{article.readTime} min read</span>
@@ -85,10 +85,10 @@ export default async function ArticlePage({ params }: Props) {
           />
 
           {/* Back link */}
-          <div className="mt-12 pt-8 border-t border-gray-200">
+          <div className="mt-12 pt-8 border-t border-sg-line">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-medium transition-colors"
+              className="inline-flex items-center gap-2 text-sg-teal hover:text-sg-teal-dark font-medium transition-colors"
             >
               ← Back to Blog
             </Link>

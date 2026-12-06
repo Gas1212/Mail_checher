@@ -7,6 +7,7 @@ from rest_framework.throttling import AnonRateThrottle
 
 
 class TTSThrottle(AnonRateThrottle):
+    scope = 'tts'  # own counter, not shared with the other tools
     rate = '10/min'
 
 

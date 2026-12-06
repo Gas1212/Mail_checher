@@ -12,10 +12,10 @@ export default function Home() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-sg-soft">
       <div className="text-center">
-        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600 mb-4"></div>
-        <p className="text-gray-600">Redirecting to dashboard...</p>
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-sg-teal mb-4"></div>
+        <p className="text-sg-muted">Redirecting to dashboard...</p>
       </div>
     </div>
   );

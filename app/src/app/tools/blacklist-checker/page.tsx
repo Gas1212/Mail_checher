@@ -21,6 +21,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
+import { AppShell } from '@/components/layout/Sidebar';
 
 interface BlacklistResult {
   name: string;
@@ -89,7 +90,25 @@ export default function BlacklistCheckerPage() {
         throw new Error(data.error || 'Blacklist check failed');
       }
 
-      setResult(data);
+      if (!data.total_checked) {
+        throw new Error(data.recommendation || 'Blacklist check failed');
+      }
+
+      setResult({
+        ...data,
+        stats: {
+          total_checked: data.total_checked,
+          listed_count: data.listed_count,
+          clean_count: data.clean_count,
+        },
+        results: data.results.map((r: { blacklist: string; host: string; type: string; is_listed: boolean }) => ({
+          name: r.blacklist,
+          host: r.host,
+          type: r.type,
+          listed: r.is_listed,
+          checked: true,
+        })),
+      });
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -108,203 +127,30 @@ export default function BlacklistCheckerPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sg-teal mx-auto"></div>
+          <p className="mt-4 text-sg-muted">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-        <div className="p-6 border-b border-gray-200">
-          <Link href="/">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
-          </Link>
-        </div>
-
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
-              <User className="w-5 h-5 text-indigo-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900 truncate">
-                {user?.first_name || user?.email}
-              </p>
-              <p className="text-xs text-gray-500 truncate">Free Plan</p>
-            </div>
-          </div>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
-          <Link href={getAppUrl("/dashboard")} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100">
-            <LayoutDashboard className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
-
-          {/* Email Validation Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Validation
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/email-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Single Checker</span>
-              </Link>
-              <Link
-                href="/tools/bulk-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Bulk Checker</span>
-              </Link>
-              <Link
-                href="/tools/mx-lookup"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Server className="w-5 h-5" />
-                <span>MX Lookup</span>
-              </Link>
-              <Link
-                href="/tools/role-detector"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>Role Detector</span>
-              </Link>
-              <Link
-                href="/tools/list-cleaner"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>List Cleaner</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Email Security Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Security
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/spf-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>SPF Generator</span>
-              </Link>
-              <Link
-                href="/tools/blacklist-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-600"
-              >
-                <AlertTriangle className="w-5 h-5" />
-                <span>Blacklist Checker</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* SEO Tools Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              SEO Tools
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/sitemap-validator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <CheckCircle className="w-5 h-5" />
-                <span>Sitemap Validator</span>
-              </Link>
-              <Link
-                href="/tools/sitemap-finder"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Search className="w-5 h-5" />
-                <span>Sitemap Finder</span>
-              </Link>
-            </div>
-          </div>
-
-
-          {/* Marketing Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Marketing
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/content-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>AI Content Generator</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Marketing Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Marketing
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href={getAppUrl("/tools/content-generator")}
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>AI Content Generator</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Settings */}
-          <div className="pt-2 border-t border-gray-200">
-            <Link
-              href={getAppUrl("/dashboard/settings")}
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-            >
-              <Settings className="w-5 h-5" />
-              <span>Settings</span>
-            </Link>
-          </div>
-        </nav>
-
-        <div className="p-4 border-t border-gray-200 flex-shrink-0">
-          <button onClick={handleLogout} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-red-600 hover:bg-red-50 w-full">
-            <LogOut className="w-5 h-5" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </aside>
-
+    <AppShell user={user} onLogout={handleLogout}>
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Blacklist Checker</h1>
-            <p className="text-gray-600 mt-1">Check if your domain or IP is listed on spam blacklists</p>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-sg-ink sm:text-[36px]">Blacklist Checker</h1>
+            <p className="text-sg-muted mt-1">Check if your domain or IP is listed on spam blacklists</p>
           </div>
 
-          <Card className="mb-6 bg-blue-50 border-blue-200">
+          <Card className="mb-6 bg-sg-teal-soft border-sg-line">
             <CardContent className="p-4">
               <div className="flex items-start space-x-3">
-                <AlertTriangle className="w-5 h-5 text-blue-600 mt-0.5" />
-                <div className="text-sm text-blue-800">
+                <AlertTriangle className="w-5 h-5 text-sg-teal mt-0.5" />
+                <div className="text-sm text-sg-ink">
                   <p className="font-medium mb-1">Free Tool - No Credits Required</p>
-                  <p className="text-blue-700">Being listed on blacklists can severely impact email deliverability. We check 7 major blacklist providers including Spamhaus, Spamcop, and SORBS.</p>
+                  <p className="text-sg-teal">Being listed on blacklists can severely impact email deliverability. We check several blacklist providers, including Spamcop and Barracuda.</p>
                 </div>
               </div>
             </CardContent>
@@ -314,7 +160,7 @@ export default function BlacklistCheckerPage() {
             <button
               onClick={() => setCheckType('domain')}
               className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
-                checkType === 'domain' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                checkType === 'domain' ? 'bg-sg-teal text-white' : 'bg-white text-sg-body border border-sg-line hover:bg-sg-soft'
               }`}
             >
               Check Domain
@@ -322,7 +168,7 @@ export default function BlacklistCheckerPage() {
             <button
               onClick={() => setCheckType('ip')}
               className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
-                checkType === 'ip' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                checkType === 'ip' ? 'bg-sg-teal text-white' : 'bg-white text-sg-body border border-sg-line hover:bg-sg-soft'
               }`}
             >
               Check IP Address
@@ -377,9 +223,9 @@ export default function BlacklistCheckerPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="p-4 bg-gray-50 rounded-lg">
-                      <p className="text-sm text-gray-600 mb-1">Checked {checkType === 'domain' ? 'Domain' : 'IP Address'}</p>
-                      <p className="text-lg font-semibold text-gray-900">{result.domain || result.ip}</p>
+                    <div className="p-4 bg-sg-soft rounded-lg">
+                      <p className="text-sm text-sg-muted mb-1">Checked {checkType === 'domain' ? 'Domain' : 'IP Address'}</p>
+                      <p className="text-lg font-semibold text-sg-ink">{result.domain || result.ip}</p>
                     </div>
 
                     <div className={`p-4 rounded-lg border-2 ${
@@ -409,21 +255,21 @@ export default function BlacklistCheckerPage() {
                     </div>
 
                     <div className="grid grid-cols-3 gap-4">
-                      <div className="p-4 bg-blue-50 rounded-lg text-center">
-                        <p className="text-2xl font-bold text-blue-600">{result.stats.total_checked}</p>
-                        <p className="text-sm text-gray-600">Checked</p>
+                      <div className="p-4 bg-sg-teal-soft rounded-lg text-center">
+                        <p className="text-2xl font-bold text-sg-teal">{result.stats.total_checked}</p>
+                        <p className="text-sm text-sg-muted">Checked</p>
                       </div>
                       <div className="p-4 bg-red-50 rounded-lg text-center">
                         <p className="text-2xl font-bold text-red-600">{result.stats.listed_count}</p>
-                        <p className="text-sm text-gray-600">Listed</p>
+                        <p className="text-sm text-sg-muted">Listed</p>
                       </div>
                       <div className="p-4 bg-green-50 rounded-lg text-center">
                         <p className="text-2xl font-bold text-green-600">{result.stats.clean_count}</p>
-                        <p className="text-sm text-gray-600">Clean</p>
+                        <p className="text-sm text-sg-muted">Clean</p>
                       </div>
                     </div>
 
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-sg-muted">
                       Checked at: {new Date(result.checked_at).toLocaleString()}
                     </p>
                   </div>
@@ -438,16 +284,16 @@ export default function BlacklistCheckerPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-gray-200">
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Blacklist</th>
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Type</th>
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Status</th>
+                        <tr className="border-b border-sg-line">
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Blacklist</th>
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Type</th>
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Status</th>
                         </tr>
                       </thead>
                       <tbody>
                         {result.results.map((bl, index) => (
-                          <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
-                            <td className="px-4 py-3 text-sm font-medium text-gray-900">{bl.name}</td>
+                          <tr key={index} className="border-b border-sg-line hover:bg-sg-soft">
+                            <td className="px-4 py-3 text-sm font-medium text-sg-ink">{bl.name}</td>
                             <td className="px-4 py-3">
                               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 capitalize">
                                 {bl.type}
@@ -467,7 +313,7 @@ export default function BlacklistCheckerPage() {
                                   </span>
                                 )
                               ) : (
-                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-sg-muted">
                                   Error
                                 </span>
                               )}
@@ -498,6 +344,6 @@ export default function BlacklistCheckerPage() {
           )}
         </div>
       </main>
-    </div>
+    </AppShell>
   );
 }

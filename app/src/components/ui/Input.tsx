@@ -12,28 +12,30 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-sg-ink mb-2">
             {label}
           </label>
         )}
         <input
           ref={ref}
           className={cn(
-            'w-full px-4 py-2.5 rounded-lg border transition-all duration-200',
-            'focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent',
-            'disabled:opacity-50 disabled:cursor-not-allowed',
+            'w-full px-3.5 py-3 rounded-[10px] border-[1.5px] transition-[border-color,box-shadow] duration-150 ease-out-quad',
+            'text-sg-ink placeholder:text-sg-muted bg-white',
+            'text-base', // Force readable text size on mobile
+            'focus:outline-none focus:border-sg-teal focus:ring-[3px] focus:ring-sg-teal/20',
+            'disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-sg-bg',
             error
-              ? 'border-red-300 focus:ring-red-500'
-              : 'border-gray-300 hover:border-gray-400',
+              ? 'border-[#B42318] focus:border-[#B42318] focus:ring-[#B42318]/20'
+              : 'border-sg-line hover:border-[#B9BEB5]',
             className
           )}
           {...props}
         />
         {error && (
-          <p className="mt-1.5 text-sm text-red-600">{error}</p>
+          <p className="mt-1.5 text-sm text-[#B42318]">{error}</p>
         )}
         {helperText && !error && (
-          <p className="mt-1.5 text-sm text-gray-500">{helperText}</p>
+          <p className="mt-1.5 text-sm text-sg-muted">{helperText}</p>
         )}
       </div>
     );

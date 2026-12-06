@@ -1,112 +1,69 @@
 import Link from 'next/link';
-import { Github, Twitter, Linkedin } from 'lucide-react';
 import Logo from '@/components/ui/Logo';
 import { getAppUrl } from '@/lib/config';
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
-  const footerLinks = {
-    product: [
-      { href: '/#features', label: 'Features' },
+const columns = [
+  {
+    title: 'Product',
+    links: [
+      { href: '/tools', label: 'All tools' },
       { href: '/pricing', label: 'Pricing' },
-      { href: '/tools', label: 'All Tools' },
+      { href: getAppUrl('/auth/signin'), label: 'Sign in', external: true },
     ],
-    company: [
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '/blog', label: 'Blog' },
+      { href: '/directory', label: 'Directory' },
       { href: '/about', label: 'About' },
-      { href: '/contact', label: 'Contact' },
+      { href: '/contact', label: 'Contact us' },
     ],
-    legal: [
+  },
+  {
+    title: 'Legal',
+    links: [
       { href: '/privacy', label: 'Privacy Policy' },
       { href: '/terms', label: 'Terms of Service' },
+      { href: '/refund', label: 'Refund Policy' },
     ],
-  };
+  },
+];
 
-  const socialLinks = [
-    { href: '#', icon: Github, label: 'GitHub' },
-    { href: '#', icon: Twitter, label: 'Twitter' },
-    { href: '#', icon: Linkedin, label: 'LinkedIn' },
-  ];
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+  const linkClass = 'text-sg-teal transition-colors duration-150 hover:text-sg-teal-dark';
 
   return (
-    <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Column 1: Brand */}
-          <div>
-            <div className="mb-4">
-              <Logo size="md" showText={true} className="[&>span]:!text-white" />
-            </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Professional email validation and SEO tools for developers and businesses. Verify emails, validate sitemaps, check blacklists and more.
-            </p>
-          </div>
-
-          {/* Column 2: Product */}
-          <div>
-            <h3 className="font-semibold text-white mb-4">Product</h3>
-            <ul className="space-y-2 text-sm">
-              {footerLinks.product.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-indigo-400 transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Company */}
-          <div>
-            <h3 className="font-semibold text-white mb-4">Company</h3>
-            <ul className="space-y-2 text-sm">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-indigo-400 transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Legal */}
-          <div>
-            <h3 className="font-semibold text-white mb-4">Legal</h3>
-            <ul className="space-y-2 text-sm">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="hover:text-indigo-400 transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+    <footer className="border-t border-sg-line bg-sg-bg text-sm text-sg-ink">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto_auto_auto] md:gap-14">
+        <div className="col-span-2 md:col-span-1">
+          <Link href="/" aria-label="Sugesto home" className="inline-flex rounded-lg">
+            <Logo size="md" showText />
+          </Link>
+          <p className="mt-3 max-w-xs leading-relaxed text-sg-muted">Tools for email marketing, SEO and everyday files.</p>
+          <p className="mt-3 font-mono text-xs font-medium text-sg-muted">© {currentYear} Sugesto</p>
         </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-sm text-gray-400">
-            © {currentYear} Sugesto. All rights reserved.
-          </p>
-
-          <div className="flex space-x-6">
-            {socialLinks.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="text-gray-400 hover:text-indigo-400 transition-colors"
-                  aria-label={social.label}
-                >
-                  <Icon className="w-5 h-5" />
-                </a>
-              );
-            })}
+        {columns.map((col) => (
+          <div key={col.title}>
+            <h3 className="mb-3 font-semibold">{col.title}</h3>
+            <ul className="flex flex-col gap-2.5">
+              {col.links.map((l) => (
+                <li key={l.label}>
+                  {'external' in l && l.external ? (
+                    <a href={l.href} className={linkClass}>
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link href={l.href} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
       </div>
     </footer>
   );

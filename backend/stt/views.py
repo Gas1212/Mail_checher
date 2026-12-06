@@ -8,16 +8,14 @@ from rest_framework.throttling import AnonRateThrottle
 
 
 class STTThrottle(AnonRateThrottle):
+    scope = 'stt'  # own counter, not shared with the other tools
     rate = '5/min'
 
 
-HF_BASE = 'https://router.huggingface.co/hf-inference/models'
+GROQ_URL = 'https://api.groq.com/openai/v1/audio/transcriptions'
 
-# Models tried in order; fallback if first is unavailable
-HF_MODELS = [
-    'openai/whisper-large-v3-turbo',
-    'openai/whisper-large-v3',
-]
+# Models tried in order; fallback if the first one fails
+GROQ_MODELS = ['whisper-large-v3-turbo', 'whisper-large-v3']
 
 MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 
@@ -27,21 +25,14 @@ ALLOWED_TYPES = {
     'audio/x-m4a', 'video/webm', 'audio/x-flac',
 }
 
-# Normalize browser/OS MIME types to what HF router accepts
-CT_NORMALIZE = {
-    'audio/mp3':   'audio/mpeg',
-    'audio/wave':  'audio/wav',
-    'audio/x-wav': 'audio/wav',
-    'video/webm':  'audio/webm',
-    'audio/x-m4a': 'audio/m4a',
-    'audio/x-flac': 'audio/flac',
+# Groq detects the audio format from the file extension
+EXTENSIONS = {
+    'audio/mpeg': 'mp3', 'audio/mp3': 'mp3',
+    'audio/wav': 'wav', 'audio/wave': 'wav', 'audio/x-wav': 'wav',
+    'audio/ogg': 'ogg', 'audio/webm': 'webm', 'video/webm': 'webm',
+    'audio/flac': 'flac', 'audio/x-flac': 'flac',
+    'audio/mp4': 'm4a', 'audio/m4a': 'm4a', 'audio/x-m4a': 'm4a',
 }
-
-
-def _normalize_ct(ct: str) -> str:
-    """Strip codec params and normalize to HF-accepted MIME type."""
-    base = ct.split(';')[0].strip().lower()
-    return CT_NORMALIZE.get(base, base)
 
 
 @api_view(['POST'])
@@ -60,38 +51,32 @@ def transcribe(request):
     if base_ct not in ALLOWED_TYPES:
         return Response({'error': f'Unsupported audio format: {raw_ct}.'}, status=status.HTTP_400_BAD_REQUEST)
 
-    hf_ct = _normalize_ct(raw_ct)
-    token = settings.HF_API_TOKEN
-    if not token:
+    key = settings.GROQ_API_KEY
+    if not key:
         return Response({'error': 'Transcription service not configured.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
     audio_bytes = audio_file.read()
-    headers = {'Authorization': f'Bearer {token}', 'Content-Type': hf_ct}
+    filename = f'audio.{EXTENSIONS[base_ct]}'
 
-    last_err = ''
     try:
-        for model in HF_MODELS:
-            resp = requests.post(f'{HF_BASE}/{model}', headers=headers, data=audio_bytes, timeout=60)
-
+        for model in GROQ_MODELS:
+            resp = requests.post(
+                GROQ_URL,
+                headers={'Authorization': f'Bearer {key}'},
+                files={'file': (filename, audio_bytes, base_ct)},
+                data={'model': model, 'response_format': 'json'},
+                timeout=60,
+            )
             if resp.status_code == 200:
-                data = resp.json()
-                if 'text' in data:
-                    return Response({'text': data['text']})
-                return Response({'error': 'Unexpected response from transcription service.'}, status=status.HTTP_502_BAD_GATEWAY)
+                return Response({'text': resp.json().get('text', '').strip()})
 
-            if resp.status_code == 503:
-                return Response({'error': 'Model is loading, please retry in 20 seconds.', 'loading': True}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            print(f'STT: {model} -> {resp.status_code} {resp.text[:200]}')
+            if resp.status_code == 400:
+                return Response({'error': 'Transcription failed: the audio file could not be read.'}, status=status.HTTP_400_BAD_REQUEST)
 
-            err_body = resp.text[:300]
-            # "not supported by provider" → try next model
-            if resp.status_code == 400 and 'not supported' in err_body.lower():
-                last_err = err_body
-                continue
-
-            # Any other error (bad audio, etc.) → return immediately
-            return Response({'error': f'Transcription failed: {err_body}'}, status=status.HTTP_400_BAD_REQUEST)
-
-        return Response({'error': f'No Whisper model available. {last_err}'}, status=status.HTTP_502_BAD_GATEWAY)
+        if resp.status_code == 429:
+            return Response({'error': 'Transcription service is busy. Please try again later.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+        return Response({'error': 'Transcription failed. Please try again.'}, status=status.HTTP_502_BAD_GATEWAY)
 
     except requests.Timeout:
         return Response({'error': 'Transcription timed out. Please try a shorter audio file.'}, status=status.HTTP_504_GATEWAY_TIMEOUT)

@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { Mic, Upload, Copy, Check, FileAudio, Loader2 } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
+import ToolHero from '@/components/tools/ToolHero'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -71,20 +72,13 @@ export default function VoiceToTextPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-sg-bg">
       <Navbar />
 
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-3xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-full mb-4">
-              <Mic className="w-4 h-4 text-indigo-600" />
-              <span className="text-sm font-medium text-indigo-600">OpenAI Whisper Large V3 · Any Language</span>
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Voice to Text</h1>
-            <p className="text-gray-500 text-lg">Upload an audio file and get an accurate transcript instantly</p>
-          </div>
+          <ToolHero bare icon={<Mic />} title="Voice to Text" subtitle={<>Upload an audio file and get an accurate transcript instantly</>} />
 
           {/* Drop zone */}
           <div
@@ -92,7 +86,7 @@ export default function VoiceToTextPage() {
             onDrop={handleDrop}
             onDragOver={e => e.preventDefault()}
             onClick={() => inputRef.current?.click()}
-            className="border-2 border-dashed border-indigo-200 rounded-2xl p-10 text-center cursor-pointer hover:bg-indigo-50 transition mb-6 bg-white"
+            className="border-2 border-dashed border-sg-line rounded-2xl p-10 text-center cursor-pointer hover:bg-sg-teal-soft transition mb-6 bg-white"
           >
             <input
               ref={inputRef}
@@ -103,15 +97,15 @@ export default function VoiceToTextPage() {
             />
             {file ? (
               <div className="flex flex-col items-center gap-2">
-                <FileAudio className="w-12 h-12 text-indigo-500" />
+                <FileAudio className="w-12 h-12 text-sg-teal" />
                 <p className="font-semibold text-gray-800">{file.name}</p>
-                <p className="text-sm text-gray-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
-                <p className="text-xs text-indigo-500 mt-1">Click to change file</p>
+                <p className="text-sm text-sg-muted">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                <p className="text-xs text-sg-teal mt-1">Click to change file</p>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-3">
-                <Upload className="w-12 h-12 text-indigo-300" />
-                <p className="text-gray-600 font-medium">Drag & drop an audio file or click to browse</p>
+                <Upload className="w-12 h-12 text-sg-muted" />
+                <p className="text-sg-muted font-medium">Drag & drop an audio file or click to browse</p>
                 <p className="text-sm text-gray-400">MP3, WAV, OGG, FLAC, M4A, WebM · max {MAX_SIZE_MB} MB</p>
               </div>
             )}
@@ -122,7 +116,7 @@ export default function VoiceToTextPage() {
             <button
               onClick={handleTranscribe}
               disabled={!file || loading}
-              className="flex items-center gap-2 px-8 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
+              className="flex items-center gap-2 px-8 py-3 bg-sg-teal hover:bg-sg-teal-dark disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
             >
               {loading ? (
                 <>
@@ -147,10 +141,10 @@ export default function VoiceToTextPage() {
 
           {/* Transcript output */}
           {transcript && (
-            <div className="bg-white border border-gray-200 rounded-2xl shadow-sm">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-                <span className="font-semibold text-gray-700">Transcript</span>
-                <button onClick={handleCopy} className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 transition">
+            <div className="bg-white border border-sg-line rounded-2xl shadow-sm">
+              <div className="flex items-center justify-between px-4 py-3 border-b border-sg-line">
+                <span className="font-semibold text-sg-body">Transcript</span>
+                <button onClick={handleCopy} className="flex items-center gap-1 text-sm text-sg-muted hover:text-sg-body transition">
                   {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
                   {copied ? 'Copied!' : 'Copy'}
                 </button>
@@ -166,7 +160,7 @@ export default function VoiceToTextPage() {
         sections={[
           {
             h2: "How AI Speech-to-Text Works with Whisper",
-            content: "Our Voice to Text tool uses OpenAI's Whisper Large V3, one of the most capable open-source automatic speech recognition (ASR) models available. Whisper was trained by OpenAI on 680,000 hours of multilingual audio data collected from the internet, making it exceptionally robust to accents, background noise, technical jargon, and informal speech — conditions where earlier ASR systems struggled significantly.\n\nWhisper uses an encoder-decoder Transformer architecture. The audio is first converted to a log-Mel spectrogram (a frequency representation of sound over time), which the encoder processes to extract acoustic features. The decoder then autoregressively generates the transcript token by token, using attention to focus on the relevant audio segments for each word.\n\nWhen you upload a file, the audio bytes are sent directly to the HuggingFace Inference API running Whisper Large V3. The model transcribes the audio and returns the text. No audio data is stored after processing — the file is sent, transcribed, and the response returned to your browser.",
+            content: "Our Voice to Text tool uses OpenAI's Whisper Large V3, one of the most capable open-source automatic speech recognition (ASR) models available. Whisper was trained by OpenAI on 680,000 hours of multilingual audio data collected from the internet, making it exceptionally robust to accents, background noise, technical jargon, and informal speech — conditions where earlier ASR systems struggled significantly.\n\nWhisper uses an encoder-decoder Transformer architecture. The audio is first converted to a log-Mel spectrogram (a frequency representation of sound over time), which the encoder processes to extract acoustic features. The decoder then autoregressively generates the transcript token by token, using attention to focus on the relevant audio segments for each word.\n\nWhen you upload a file, the audio is sent to our server, then to Groq, which runs Whisper Large V3 Turbo. The model transcribes the audio and returns the text. We do not save your audio on our servers; Groq processes it under its own privacy policy.",
           },
           {
             h2: "Supported Audio Formats and Languages",

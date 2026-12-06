@@ -5,6 +5,7 @@ from rest_framework.throttling import AnonRateThrottle
 
 
 class DownloaderThrottle(AnonRateThrottle):
+    scope = 'downloader'  # own counter, not shared with the other tools
     rate = '5/min'
 
 

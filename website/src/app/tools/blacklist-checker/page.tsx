@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface BlacklistResult {
   target: string;
@@ -25,21 +26,10 @@ export default function BlacklistCheckerPage() {
   const [targetType, setTargetType] = useState<'domain' | 'ip'>('domain');
   const [result, setResult] = useState<BlacklistResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('blacklist-checker');
-
-  // Common blacklists to check
-  const blacklists = [
-    'Spamhaus ZEN',
-    'Barracuda',
-    'SpamCop',
-    'SORBS',
-    'UCEPROTECT',
-    'Spamrats',
-    'Invaluement',
-    'PSBL',
-  ];
 
   const checkBlacklist = async () => {
     // Check if user has exceeded limit
@@ -54,33 +44,33 @@ export default function BlacklistCheckerPage() {
 
     setIsChecking(true);
     setResult(null);
+    setError('');
 
-    // Simulate blacklist check (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Simulate random blacklist results
-    const listedBlacklists: string[] = [];
-    const cleanBlacklists: string[] = [];
-
-    // Randomly determine if listed (10% chance for demo)
-    blacklists.forEach(blacklist => {
-      if (Math.random() < 0.1) {
-        listedBlacklists.push(blacklist);
-      } else {
-        cleanBlacklists.push(blacklist);
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/emails/check-blacklist/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(targetType === 'ip' ? { ip: target.trim() } : { domain: target.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.total_checked) {
+        throw new Error(data.error || data.recommendation || 'Blacklist check failed. Please try again.');
       }
-    });
 
-    const checkResult: BlacklistResult = {
-      target: target.trim(),
-      isListed: listedBlacklists.length > 0,
-      totalChecked: blacklists.length,
-      listedOn: listedBlacklists,
-      cleanOn: cleanBlacklists,
-    };
-
-    setResult(checkResult);
-    setIsChecking(false);
+      const lists: { blacklist: string; is_listed: boolean }[] = data.results;
+      setResult({
+        target: target.trim(),
+        isListed: data.listed_count > 0,
+        totalChecked: data.total_checked,
+        listedOn: lists.filter(l => l.is_listed).map(l => l.blacklist),
+        cleanOn: lists.filter(l => !l.is_listed).map(l => l.blacklist),
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsChecking(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -100,29 +90,18 @@ export default function BlacklistCheckerPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-red-500 to-orange-500 rounded-2xl mb-6">
-              <AlertTriangle className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Blacklist Checker
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Check if your domain or IP address is listed on major spam blacklists. Protect your email reputation.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<AlertTriangle />} title="Blacklist Checker" subtitle={<>Check if your domain or IP address is listed on major spam blacklists. Protect your email reputation.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -130,7 +109,7 @@ export default function BlacklistCheckerPage() {
               <div className="space-y-4">
                 {/* Target Type Selector */}
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-sg-body">
                     Check Type
                   </label>
                   <div className="flex space-x-4">
@@ -139,8 +118,8 @@ export default function BlacklistCheckerPage() {
                       disabled={isChecking || hasExceededLimit}
                       className={`flex-1 px-4 py-3 rounded-lg border-2 font-medium transition-all ${
                         targetType === 'domain'
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-600'
-                          : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
+                          ? 'border-sg-teal bg-sg-teal-soft text-sg-teal'
+                          : 'border-sg-line bg-white text-sg-body hover:border-gray-400'
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
                     >
                       <Globe className="w-5 h-5 mx-auto mb-1" />
@@ -151,8 +130,8 @@ export default function BlacklistCheckerPage() {
                       disabled={isChecking || hasExceededLimit}
                       className={`flex-1 px-4 py-3 rounded-lg border-2 font-medium transition-all ${
                         targetType === 'ip'
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-600'
-                          : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
+                          ? 'border-sg-teal bg-sg-teal-soft text-sg-teal'
+                          : 'border-sg-line bg-white text-sg-body hover:border-gray-400'
                       } disabled:opacity-50 disabled:cursor-not-allowed`}
                     >
                       <Shield className="w-5 h-5 mx-auto mb-1" />
@@ -182,7 +161,7 @@ export default function BlacklistCheckerPage() {
                   {isChecking ? (
                     <>
                       <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                      Checking {blacklists.length} Blacklists...
+                      Checking Blacklists...
                     </>
                   ) : hasExceededLimit ? (
                     'Free Trial Limit Reached'
@@ -198,7 +177,7 @@ export default function BlacklistCheckerPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -209,17 +188,23 @@ export default function BlacklistCheckerPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Overall Status */}
-                  <div className="flex items-center justify-between pb-6 border-b border-gray-200">
+                  <div className="flex items-center justify-between pb-6 border-b border-sg-line">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      <h3 className="text-lg font-semibold text-sg-ink mb-1">
                         Blacklist Check Results
                       </h3>
-                      <p className="text-gray-600">{result.target}</p>
+                      <p className="text-sg-muted">{result.target}</p>
                     </div>
                     <div>
                       {result.isListed ? (
@@ -238,17 +223,17 @@ export default function BlacklistCheckerPage() {
 
                   {/* Summary Stats */}
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="bg-blue-50 p-4 rounded-lg text-center">
-                      <div className="text-2xl font-bold text-blue-600">{result.totalChecked}</div>
-                      <div className="text-sm text-gray-600">Checked</div>
+                    <div className="bg-sg-teal-soft p-4 rounded-lg text-center">
+                      <div className="text-2xl font-bold text-sg-teal">{result.totalChecked}</div>
+                      <div className="text-sm text-sg-muted">Checked</div>
                     </div>
                     <div className="bg-green-50 p-4 rounded-lg text-center">
                       <div className="text-2xl font-bold text-green-600">{result.cleanOn.length}</div>
-                      <div className="text-sm text-gray-600">Clean</div>
+                      <div className="text-sm text-sg-muted">Clean</div>
                     </div>
                     <div className="bg-red-50 p-4 rounded-lg text-center">
                       <div className="text-2xl font-bold text-red-600">{result.listedOn.length}</div>
-                      <div className="text-sm text-gray-600">Listed</div>
+                      <div className="text-sm text-sg-muted">Listed</div>
                     </div>
                   </div>
 
@@ -326,10 +311,10 @@ export default function BlacklistCheckerPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 About Email Blacklists
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
                   <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0" />
                   <p><strong>What are Blacklists?</strong> DNS-based blocklists used by email servers to identify and block spam sources</p>

@@ -29,8 +29,8 @@ class GroqService:
     API_URL = 'https://api.groq.com/openai/v1/chat/completions'
 
     # Models available on Groq (all free)
-    PRIMARY_MODEL = 'llama-3.1-8b-instant'  # Fast and good quality
-    FALLBACK_MODEL = 'llama-3.2-3b-preview'  # Faster, lighter
+    PRIMARY_MODEL = 'openai/gpt-oss-20b'  # rapide (les modèles Llama 3.x ont été retirés par Groq)
+    FALLBACK_MODEL = 'openai/gpt-oss-120b'  # secours, plus puissant
 
     # Generation parameters per content type
     GENERATION_CONFIGS = {
@@ -84,22 +84,26 @@ class GroqService:
     def _load_from_env_file(self) -> Optional[str]:
         """Fallback: Load API key directly from .env file"""
         try:
-            from pathlib import Path
-            # Try production path first
-            env_paths = [
-                Path('/usr/home/Gas1911/domains/gas1911.serv00.net/public_python/.env'),
-                Path(__file__).resolve().parent.parent.parent / '.env',
-                Path(__file__).resolve().parent.parent / '.env',
-            ]
-
-            for env_path in env_paths:
-                if env_path.exists():
-                    with open(env_path) as f:
-                        for line in f:
-                            if line.strip().startswith('GROQ_API_KEY='):
-                                return line.strip().split('=', 1)[1].strip('"\'')
+            from django.conf import settings
+            key = getattr(settings, 'GROQ_API_KEY', '')
+            if key:
+                return key
         except Exception:
             pass
+
+        from pathlib import Path
+        env_paths = [
+            Path(__file__).resolve().parent.parent / '.env',         # backend/.env
+            Path(__file__).resolve().parent.parent.parent / '.env',  # racine du projet
+        ]
+        for env_path in env_paths:
+            try:
+                with open(env_path) as f:
+                    for line in f:
+                        if line.strip().startswith('GROQ_API_KEY='):
+                            return line.strip().split('=', 1)[1].strip('"\'')
+            except OSError:
+                continue
         return None
 
     def _get_prompt(
@@ -202,6 +206,11 @@ Return ONLY the email body.""",
             'temperature': config['temperature'],
             'stream': False
         }
+        if model.startswith('openai/gpt-oss'):
+            # Modèles à raisonnement : le raisonnement consomme des tokens avant la réponse
+            payload['reasoning_effort'] = 'low'
+            payload['include_reasoning'] = False
+            payload['max_tokens'] = config['max_tokens'] + 1024
 
         response = requests.post(
             self.API_URL,

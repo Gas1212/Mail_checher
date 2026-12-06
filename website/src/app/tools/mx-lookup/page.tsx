@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface MXRecord {
   priority: number;
@@ -29,6 +30,7 @@ export default function MXLookupPage() {
   const [domain, setDomain] = useState('');
   const [result, setResult] = useState<LookupResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);
+  const [error, setError] = useState('');
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
 
   const { remainingTrials, hasExceededLimit, consumeTrial, isLoading } = useFreeTrial('mx-lookup');
@@ -46,31 +48,40 @@ export default function MXLookupPage() {
 
     setIsChecking(true);
     setResult(null);
+    setError('');
 
-    // Simulate MX lookup (replace with actual API call)
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/emails/mx-lookup/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ domain: domain.trim() }),
+      });
+      const data = await response.json();
+      // 404 = no MX record or unknown domain: a real result, not a failure
+      if (!response.ok && response.status !== 404) {
+        throw new Error(data.error || 'MX lookup failed. Please try again.');
+      }
 
-    // Clean domain input
-    const cleanDomain = domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+      // An empty host is a "null MX": the domain explicitly accepts no email
+      const mxRecords: MXRecord[] = (data.mx_records || [])
+        .filter((r: { host: string }) => r.host)
+        .map((r: { priority: number; host: string }) => ({ priority: r.priority, exchange: r.host }));
 
-    // Simulate MX records (in production, this would be an actual DNS lookup)
-    const simulatedMXRecords: MXRecord[] = [
-      { priority: 10, exchange: `mail.${cleanDomain}` },
-      { priority: 20, exchange: `mail2.${cleanDomain}` },
-    ];
-
-    const lookupResult: LookupResult = {
-      domain: cleanDomain,
-      hasMX: true,
-      mxRecords: simulatedMXRecords,
-      hasValidDNS: true,
-      message: simulatedMXRecords.length > 0
-        ? `Found ${simulatedMXRecords.length} MX record${simulatedMXRecords.length > 1 ? 's' : ''} for ${cleanDomain}`
-        : `No MX records found for ${cleanDomain}`,
-    };
-
-    setResult(lookupResult);
-    setIsChecking(false);
+      setResult({
+        domain: data.domain,
+        hasMX: mxRecords.length > 0,
+        mxRecords,
+        hasValidDNS: data.error !== 'Domain does not exist',
+        message: mxRecords.length > 0
+          ? `Found ${mxRecords.length} MX record${mxRecords.length > 1 ? 's' : ''} for ${data.domain}`
+          : data.error || `No MX records found for ${data.domain}`,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Service temporarily unavailable. Please try again later.');
+      return;
+    } finally {
+      setIsChecking(false);
+    }
 
     // Use one trial
     // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -90,29 +101,18 @@ export default function MXLookupPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-2xl mb-6">
-              <Server className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              MX Record Lookup
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Check mail exchange (MX) records and DNS configuration for any domain. Verify email server setup instantly.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<Server />} title="MX Record Lookup" subtitle={<>Check mail exchange (MX) records and DNS configuration for any domain. Verify email server setup instantly.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -154,7 +154,7 @@ export default function MXLookupPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -165,17 +165,23 @@ export default function MXLookupPage() {
           </Card>
 
           {/* Results Section */}
+          {error && (
+            <div className="mb-8 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+              {error}
+            </div>
+          )}
+
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Overall Status */}
-                  <div className="flex items-center justify-between pb-6 border-b border-gray-200">
+                  <div className="flex items-center justify-between pb-6 border-b border-sg-line">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      <h3 className="text-lg font-semibold text-sg-ink mb-1">
                         MX Records for {result.domain}
                       </h3>
-                      <p className="text-gray-600">{result.message}</p>
+                      <p className="text-sg-muted">{result.message}</p>
                     </div>
                     <div>
                       {result.hasMX ? (
@@ -195,7 +201,7 @@ export default function MXLookupPage() {
                   {/* MX Records List */}
                   {result.mxRecords.length > 0 && (
                     <div className="space-y-4">
-                      <h4 className="font-semibold text-gray-900">Mail Exchange Records:</h4>
+                      <h4 className="font-semibold text-sg-ink">Mail Exchange Records:</h4>
                       <div className="space-y-3">
                         {result.mxRecords.map((record, index) => (
                           <div
@@ -207,8 +213,8 @@ export default function MXLookupPage() {
                                 <Server className="w-5 h-5 text-green-600" />
                               </div>
                               <div>
-                                <p className="font-medium text-gray-900">{record.exchange}</p>
-                                <p className="text-sm text-gray-600">Mail server hostname</p>
+                                <p className="font-medium text-sg-ink">{record.exchange}</p>
+                                <p className="text-sm text-sg-muted">Mail server hostname</p>
                               </div>
                             </div>
                             <Badge variant="default" className="text-sm">
@@ -222,7 +228,7 @@ export default function MXLookupPage() {
 
                   {/* DNS Status */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg">
+                    <div className="flex items-start space-x-3 p-4 bg-sg-soft rounded-lg">
                       <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
                         result.hasValidDNS ? 'bg-green-100' : 'bg-red-100'
                       }`}>
@@ -233,12 +239,12 @@ export default function MXLookupPage() {
                         )}
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">DNS Configuration</p>
-                        <p className="text-sm text-gray-600">Domain has valid DNS records</p>
+                        <p className="font-medium text-sg-ink">DNS Configuration</p>
+                        <p className="text-sm text-sg-muted">Domain has valid DNS records</p>
                       </div>
                     </div>
 
-                    <div className="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg">
+                    <div className="flex items-start space-x-3 p-4 bg-sg-soft rounded-lg">
                       <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
                         result.hasMX ? 'bg-green-100' : 'bg-red-100'
                       }`}>
@@ -249,8 +255,8 @@ export default function MXLookupPage() {
                         )}
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">Mail Server</p>
-                        <p className="text-sm text-gray-600">
+                        <p className="font-medium text-sg-ink">Mail Server</p>
+                        <p className="text-sm text-sg-muted">
                           {result.hasMX ? 'Email delivery configured' : 'No email server found'}
                         </p>
                       </div>
@@ -282,10 +288,10 @@ export default function MXLookupPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 What are MX Records?
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
                   <Globe className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <p><strong>Mail Exchange (MX) Records:</strong> DNS records that specify the mail servers responsible for accepting email messages on behalf of a domain</p>

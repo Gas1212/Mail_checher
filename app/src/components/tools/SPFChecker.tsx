@@ -77,7 +77,7 @@ export default function SPFChecker() {
             <CardContent className="space-y-4">
               {result.spf_record && (
                 <div>
-                  <p className="text-sm font-medium text-gray-700 mb-2">SPF Record:</p>
+                  <p className="text-sm font-medium text-sg-body mb-2">SPF Record:</p>
                   <code className="block p-3 bg-gray-100 rounded text-sm break-all">
                     {result.spf_record}
                   </code>
@@ -86,16 +86,16 @@ export default function SPFChecker() {
 
               {result.mechanisms && result.mechanisms.length > 0 && (
                 <div>
-                  <p className="text-sm font-medium text-gray-700 mb-2">Mechanisms:</p>
+                  <p className="text-sm font-medium text-sg-body mb-2">Mechanisms:</p>
                   <div className="space-y-2">
                     {result.mechanisms.map((m: any, i: number) => (
-                      <div key={i} className="flex items-start space-x-2 p-2 bg-gray-50 rounded">
+                      <div key={i} className="flex items-start space-x-2 p-2 bg-sg-soft rounded">
                         <Badge variant="info" className="mt-0.5">
                           {m.qualifier}
                         </Badge>
                         <div className="flex-1">
                           <p className="text-sm font-medium">{m.mechanism}</p>
-                          <p className="text-xs text-gray-600">{m.description}</p>
+                          <p className="text-xs text-sg-muted">{m.description}</p>
                         </div>
                       </div>
                     ))}
@@ -104,9 +104,9 @@ export default function SPFChecker() {
               )}
 
               {result.all_mechanism && (
-                <div className="p-3 bg-blue-50 rounded">
-                  <p className="text-sm font-medium text-blue-900">Policy:</p>
-                  <p className="text-sm text-blue-700">{result.all_mechanism.policy}</p>
+                <div className="p-3 bg-sg-teal-soft rounded">
+                  <p className="text-sm font-medium text-sg-ink">Policy:</p>
+                  <p className="text-sm text-sg-teal">{result.all_mechanism.policy}</p>
                 </div>
               )}
 

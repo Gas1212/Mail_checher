@@ -2,7 +2,7 @@
 
 import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface GoogleAuthButtonProps {
   mode: 'signin' | 'signup';
@@ -11,28 +11,28 @@ interface GoogleAuthButtonProps {
 export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
   const router = useRouter();
   const [error, setError] = useState('');
+  // Google draws its button at a fixed pixel width: match the card so it never overflows on phones.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [btnWidth, setBtnWidth] = useState(0);
+  useEffect(() => {
+    const measure = () => {
+      const w = boxRef.current?.offsetWidth || 0;
+      if (w) setBtnWidth(Math.min(400, Math.floor(w)));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
 
   const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
     try {
       setError('');
 
-      // Decode JWT token to get user info
+      // ID token signed by Google: the API verifies it
       const token = credentialResponse.credential;
       if (!token) {
         throw new Error('No credential received');
       }
-
-      // Parse JWT payload (Google ID token)
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split('')
-          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      );
-
-      const userData = JSON.parse(jsonPayload);
 
       // Send to backend
       const response = await fetch(
@@ -43,11 +43,7 @@ export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            google_id: userData.sub,
-            email: userData.email,
-            first_name: userData.given_name || '',
-            last_name: userData.family_name || '',
-            profile_picture: userData.picture || '',
+            credential: token,
           }),
         }
       );
@@ -76,7 +72,8 @@ export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
   };
 
   return (
-    <div className="w-full">
+    <div ref={boxRef} className="flex w-full flex-col items-center">
+      {btnWidth > 0 && (
       <GoogleLogin
         onSuccess={handleGoogleSuccess}
         onError={handleGoogleError}
@@ -84,8 +81,9 @@ export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
         theme="outline"
         size="large"
         text={mode === 'signin' ? 'signin_with' : 'signup_with'}
-        width={400}
+        width={btnWidth}
       />
+      )}
       {error && (
         <p className="mt-2 text-sm text-red-600 text-center">{error}</p>
       )}

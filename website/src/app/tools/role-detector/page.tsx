@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface DetectionResult {
   email: string;
@@ -125,29 +126,18 @@ export default function RoleDetectorPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl mb-6">
-              <Shield className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Role Account Detector
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Identify whether an email address is a generic role-based account or a personal account. Improve your email targeting.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<Shield />} title="Role Account Detector" subtitle={<>Identify whether an email address is a generic role-based account or a personal account. Improve your email targeting.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -189,7 +179,7 @@ export default function RoleDetectorPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -201,16 +191,16 @@ export default function RoleDetectorPage() {
 
           {/* Results Section */}
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Overall Status */}
-                  <div className="flex items-center justify-between pb-6 border-b border-gray-200">
+                  <div className="flex items-center justify-between pb-6 border-b border-sg-line">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      <h3 className="text-lg font-semibold text-sg-ink mb-1">
                         Detection Result
                       </h3>
-                      <p className="text-gray-600">{result.email}</p>
+                      <p className="text-sg-muted">{result.email}</p>
                     </div>
                     <div>
                       {result.accountType === 'role' ? (
@@ -234,11 +224,11 @@ export default function RoleDetectorPage() {
 
                   {/* Detection Details */}
                   <div className="space-y-4">
-                    <h4 className="font-semibold text-gray-900">Analysis Details:</h4>
+                    <h4 className="font-semibold text-sg-ink">Analysis Details:</h4>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* Account Type */}
-                      <div className="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg">
+                      <div className="flex items-start space-x-3 p-4 bg-sg-soft rounded-lg">
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
                           result.accountType === 'role'
                             ? 'bg-red-100'
@@ -251,12 +241,12 @@ export default function RoleDetectorPage() {
                           ) : result.accountType === 'personal' ? (
                             <User className="w-5 h-5 text-green-600" />
                           ) : (
-                            <AlertCircle className="w-5 h-5 text-gray-600" />
+                            <AlertCircle className="w-5 h-5 text-sg-muted" />
                           )}
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900 capitalize">{result.accountType} Account</p>
-                          <p className="text-sm text-gray-600">
+                          <p className="font-medium text-sg-ink capitalize">{result.accountType} Account</p>
+                          <p className="text-sm text-sg-muted">
                             {result.accountType === 'role'
                               ? 'Generic organizational email'
                               : result.accountType === 'personal'
@@ -267,7 +257,7 @@ export default function RoleDetectorPage() {
                       </div>
 
                       {/* Confidence Level */}
-                      <div className="flex items-start space-x-3 p-4 bg-gray-50 rounded-lg">
+                      <div className="flex items-start space-x-3 p-4 bg-sg-soft rounded-lg">
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
                           result.confidence === 'high'
                             ? 'bg-green-100'
@@ -284,8 +274,8 @@ export default function RoleDetectorPage() {
                           }`} />
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900 capitalize">{result.confidence} Confidence</p>
-                          <p className="text-sm text-gray-600">
+                          <p className="font-medium text-sg-ink capitalize">{result.confidence} Confidence</p>
+                          <p className="text-sm text-sg-muted">
                             {result.confidence === 'high'
                               ? 'Very confident in detection'
                               : result.confidence === 'medium'
@@ -335,10 +325,10 @@ export default function RoleDetectorPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 What are Role Accounts?
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
                   <Users className="w-5 h-5 text-orange-600 mt-0.5 flex-shrink-0" />
                   <p><strong>Role-Based Accounts:</strong> Generic email addresses like info@, support@, or sales@ that are typically monitored by multiple people</p>

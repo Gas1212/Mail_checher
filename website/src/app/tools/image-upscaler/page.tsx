@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { Upload, Download, ImageIcon, Loader2, ZoomIn } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
+import ToolHero from '@/components/tools/ToolHero'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -77,27 +78,20 @@ export default function ImageUpscalerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-sg-bg">
       <Navbar />
 
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-violet-50 rounded-full mb-4">
-              <ZoomIn className="w-4 h-4 text-violet-600" />
-              <span className="text-sm font-medium text-violet-600">LANCZOS + Sharpen · 4× Upscaling</span>
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Image Upscaler</h1>
-            <p className="text-gray-500 text-lg">Enhance and upscale images 4× with AI — free, no watermark</p>
-          </div>
+          <ToolHero bare icon={<ZoomIn />} title="Image Upscaler" subtitle={<>Enhance and upscale images 4× with AI — no watermark</>} />
 
           {/* Upload zone */}
           <div
             onDrop={handleDrop}
             onDragOver={e => e.preventDefault()}
             onClick={() => !file && inputRef.current?.click()}
-            className={`border-2 border-dashed rounded-2xl p-8 text-center transition mb-6 bg-white ${file ? 'border-violet-200 cursor-default' : 'border-violet-200 cursor-pointer hover:bg-violet-50'}`}
+            className={`border-2 border-dashed rounded-2xl p-8 text-center transition mb-6 bg-white ${file ? 'border-sg-line cursor-default' : 'border-sg-line cursor-pointer hover:bg-sg-teal-soft'}`}
           >
             <input
               ref={inputRef}
@@ -108,17 +102,17 @@ export default function ImageUpscalerPage() {
             />
             {!file ? (
               <div className="flex flex-col items-center gap-3">
-                <Upload className="w-12 h-12 text-violet-300" />
-                <p className="text-gray-600 font-medium">Drag & drop an image or click to browse</p>
+                <Upload className="w-12 h-12 text-sg-muted" />
+                <p className="text-sg-muted font-medium">Drag & drop an image or click to browse</p>
                 <p className="text-sm text-gray-400">JPEG, PNG, WebP · max {MAX_SIZE_MB} MB</p>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2">
-                <ImageIcon className="w-8 h-8 text-violet-400" />
+                <ImageIcon className="w-8 h-8 text-sg-muted" />
                 <p className="font-semibold text-gray-800">{file.name}</p>
                 <button
                   onClick={e => { e.stopPropagation(); inputRef.current?.click() }}
-                  className="text-xs text-violet-500 hover:text-violet-700 underline"
+                  className="text-xs text-sg-teal hover:text-sg-teal-dark underline"
                 >
                   Change image
                 </button>
@@ -132,7 +126,7 @@ export default function ImageUpscalerPage() {
               <button
                 onClick={handleUpscale}
                 disabled={loading}
-                className="flex items-center gap-2 px-8 py-3 bg-violet-600 hover:bg-violet-700 disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
+                className="flex items-center gap-2 px-8 py-3 bg-sg-teal hover:bg-sg-teal-dark disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
               >
                 {loading ? (
                   <>
@@ -160,9 +154,9 @@ export default function ImageUpscalerPage() {
           {(preview || result) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {preview && (
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                  <div className="px-4 py-2 border-b border-gray-100 text-sm font-semibold text-gray-600">Original</div>
-                  <div className="p-4 flex items-center justify-center bg-gray-50 min-h-[250px]">
+                <div className="bg-white rounded-2xl border border-sg-line shadow-sm overflow-hidden">
+                  <div className="px-4 py-2 border-b border-sg-line text-sm font-semibold text-sg-muted">Original</div>
+                  <div className="p-4 flex items-center justify-center bg-sg-soft min-h-[250px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={preview} alt="Original" className="max-h-64 max-w-full object-contain rounded" />
                   </div>
@@ -170,18 +164,18 @@ export default function ImageUpscalerPage() {
               )}
 
               {result && (
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2 border-b border-gray-100">
-                    <span className="text-sm font-semibold text-gray-600">Upscaled 4× {sizeInfo && <span className="font-normal text-gray-400 text-xs">({sizeInfo})</span>}</span>
+                <div className="bg-white rounded-2xl border border-sg-line shadow-sm overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2 border-b border-sg-line">
+                    <span className="text-sm font-semibold text-sg-muted">Upscaled 4× {sizeInfo && <span className="font-normal text-gray-400 text-xs">({sizeInfo})</span>}</span>
                     <button
                       onClick={handleDownload}
-                      className="flex items-center gap-1 text-xs font-medium text-violet-600 hover:text-violet-800 transition"
+                      className="flex items-center gap-1 text-xs font-medium text-sg-teal hover:text-sg-teal-dark transition"
                     >
                       <Download className="w-4 h-4" />
                       Download PNG
                     </button>
                   </div>
-                  <div className="p-4 flex items-center justify-center bg-gray-50 min-h-[250px]">
+                  <div className="p-4 flex items-center justify-center bg-sg-soft min-h-[250px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={result} alt="Upscaled" className="max-h-64 max-w-full object-contain rounded" />
                   </div>

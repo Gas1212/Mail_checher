@@ -1,4 +1,4 @@
-const BLOG_API = process.env.NEXT_PUBLIC_API_URL || 'https://gas1911.serv00.net'
+const BLOG_API = (process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api').replace(/\/api\/?$/, '') // base sans /api : les appels ajoutent /api/blog/...
 
 export interface Article {
   id: number

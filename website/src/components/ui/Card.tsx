@@ -11,9 +11,9 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          'bg-white rounded-xl shadow-sm border border-gray-200',
+          'bg-white rounded-mod border border-sg-line',
           'p-4 sm:p-6', // Responsive padding
-          hover && 'hover:shadow-md transition-shadow duration-200',
+          hover && 'transition-colors duration-150 ease-out-quad hover:border-sg-ink',
           className
         )}
         {...props}
@@ -35,14 +35,14 @@ CardHeader.displayName = 'CardHeader';
 
 const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn('text-lg sm:text-xl font-bold text-gray-900', className)} {...props} />
+    <h3 ref={ref} className={cn('text-lg sm:text-xl font-semibold tracking-tight text-sg-ink', className)} {...props} />
   )
 );
 CardTitle.displayName = 'CardTitle';
 
 const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(
   ({ className, ...props }, ref) => (
-    <p ref={ref} className={cn('text-sm text-gray-600 mt-1', className)} {...props} />
+    <p ref={ref} className={cn('text-sm text-sg-muted mt-1', className)} {...props} />
   )
 );
 CardDescription.displayName = 'CardDescription';
@@ -56,7 +56,7 @@ CardContent.displayName = 'CardContent';
 
 const CardFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn('mt-4 pt-4 border-t border-gray-200', className)} {...props} />
+    <div ref={ref} className={cn('mt-4 pt-4 border-t border-sg-hair', className)} {...props} />
   )
 );
 CardFooter.displayName = 'CardFooter';
