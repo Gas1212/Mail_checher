@@ -8,7 +8,6 @@ import ToolContent from '@/components/tools/ToolContent';
 import { Card, CardContent } from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
 import UpgradeModal from '@/components/ui/UpgradeModal';
-import RelatedTools from '@/components/tools/RelatedTools';
 import ToolHero from '@/components/tools/ToolHero'
 
 export default function BulkCheckerPage() {
@@ -98,38 +97,13 @@ export default function BulkCheckerPage() {
         </div>
       </main>
 
-      <RelatedTools
-        tools={[
-          {
-            name: 'Email Validator',
-            description: 'Verify single emails instantly',
-            href: '/tools/email-checker',
-            icon: Mail,
-            color: 'from-indigo-500 to-purple-500',
-          },
-          {
-            name: 'List Cleaner',
-            description: 'Remove duplicates from lists',
-            href: '/tools/list-cleaner',
-            icon: Sparkles,
-            color: 'from-purple-500 to-pink-500',
-          },
-          {
-            name: 'Blacklist Checker',
-            description: 'Check domain blacklist status',
-            href: '/tools/blacklist-checker',
-            icon: Shield,
-            color: 'from-red-500 to-orange-500',
-          },
-        ]}
-      />
 
       <ToolContent
         schemaId="bulk-checker-faq"
         sections={[
           {
             h2: "Validating Thousands of Email Addresses at Scale",
-            content: "Bulk email validation solves the persistent challenge of cleaning accumulated contact databases. When you have collected thousands of email addresses through years of marketing, sign-ups, and lead generation, manual review is impossible. Our bulk checker processes your entire list automatically, running each address through syntax checking, DNS/MX verification, SMTP handshake testing, and disposable email detection in parallel.\n\nThe tool accepts CSV files and plain text lists with one email per line. Each address is processed concurrently, allowing a list of 10,000 addresses to be validated in under 10 minutes. The output preserves your original data structure, appending validation columns — status, sub-status, domain quality score, MX information — to each row, making it simple to filter results in any spreadsheet or CRM.\n\nResults are downloadable in the same format as your input, making it easy to import clean lists directly into your email platform of choice without reformatting or manual data manipulation.",
+            content: "Bulk email validation solves the persistent challenge of cleaning accumulated contact databases. When you have collected thousands of email addresses through years of marketing, sign-ups, and lead generation, manual review is impossible. The Sugesto bulk checker validates up to 330 addresses in one run: each one goes through syntax, domain, MX record and disposable-provider checks, and an SMTP check when the mail server allows it.\n\nYou can upload a CSV or TXT file, or paste addresses separated by new lines, commas or semicolons. Each run costs 10 credits from your Pro plan, which includes 10,000 credits per month.\n\nWhen the run is finished, you see a summary of valid, invalid and risky addresses and can export the results as a CSV file to import into your email platform or CRM.",
           },
           {
             h2: "Interpreting Bulk Validation Results and Status Codes",
@@ -137,17 +111,17 @@ export default function BulkCheckerPage() {
           },
           {
             h2: "Compliance and Data Privacy in Bulk Validation",
-            content: "Processing large email lists requires careful attention to data protection regulations. Under GDPR and CCPA, email addresses are classified as personal data, and bulk processing requires appropriate legal basis and data handling practices. Understanding how your validation service handles data is essential for compliance.\n\nOur bulk validator processes addresses transiently — data is not stored after validation completes, no secondary use occurs, and all connections are encrypted via HTTPS. Validation results are available for download for 24 hours before automatic deletion. For strict data residency requirements, our API supports on-premises deployment.\n\nFrom a marketing compliance perspective, bulk validation helps maintain accurate suppression lists. Removing invalid addresses before sending demonstrates responsible list management to ISPs, positively impacting your sender reputation score. Documented validation practices also support compliance demonstrations if your email practices are ever audited by regulatory bodies or email service providers.",
+            content: "Processing large email lists requires careful attention to data protection regulations. Under GDPR and CCPA, email addresses are classified as personal data, and bulk processing requires appropriate legal basis and data handling practices. Understanding how your validation service handles data is essential for compliance.\n\nOnly validate addresses you collected lawfully, and keep a record of why you hold them. Connections to Sugesto are encrypted with HTTPS, and your list is only used to run the checks you ask for. Our privacy policy explains what is stored with your account and how to delete it.\n\nFrom a marketing compliance perspective, bulk validation helps maintain accurate suppression lists. Removing invalid addresses before sending demonstrates responsible list management to ISPs, positively impacting your sender reputation score. Documented validation practices also support compliance demonstrations if your email practices are ever audited by regulatory bodies or email service providers.",
           },
         ]}
         faqs={[
           {
             q: "What file formats does the bulk validator accept?",
-            a: "The bulk validator accepts CSV files (comma or semicolon delimited), TSV files, and plain text files with one email per line. For CSV files, you specify which column contains email addresses and all other columns are preserved in the output. This makes it easy to validate lists exported directly from your CRM, email platform, or spreadsheet without reformatting.",
+            a: "CSV and TXT files, or addresses pasted directly. Addresses can be separated by new lines, commas or semicolons, so a column copied from Excel or Google Sheets works as it is. Up to 330 addresses per run; split bigger lists into several runs.",
           },
           {
             q: "How long does bulk validation take?",
-            a: "Processing speed depends on list size and domain diversity. A list of 1,000 addresses typically completes in 1-2 minutes. Lists of 10,000 addresses take 5-15 minutes, while 100,000-address lists can take 30-90 minutes. Speed varies because SMTP verification requires real network connections to mail servers, and some servers impose connection rate limits that slow processing for specific domains.",
+            a: "It depends on the number of addresses and on the mail servers behind them: each domain has to be looked up, and some servers answer slowly or limit connections. A run of a few hundred addresses usually takes a few minutes. Keep the page open until the summary appears.",
           },
           {
             q: "Should I delete or suppress invalid email addresses?",

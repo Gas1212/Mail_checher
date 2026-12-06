@@ -3,8 +3,9 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 export const metadata = {
-  title: 'Privacy Policy - Sugesto',
-  description: 'Privacy Policy for Sugesto email validation and SEO tools',
+  title: 'Privacy Policy',
+  alternates: { canonical: 'https://sugesto.xyz/privacy' },
+  description: 'How Sugesto collects, uses and protects your data when you use our email, SEO, PDF, image and AI tools, and the rights you have over it.',
 };
 
 export default function PrivacyPage() {

@@ -6,13 +6,15 @@ import Footer from '@/components/layout/Footer';
 import SmartInput from '@/components/home/SmartInput';
 import { TOOL_CATEGORIES, TOOL_COUNT, ALL_TOOLS, isFreeTool, AI_CREDITS_PER_USE } from '@/lib/toolsCatalog';
 import { getAppUrl } from '@/lib/config';
+import { OG_IMAGE } from '@/lib/toolSeo';
 
 export const metadata: Metadata = {
   title: 'Sugesto - Email Validation, SEO, PDF & AI Tools',
   description:
-    'All-in-one tools for email marketing, SEO and everyday files: email validator, spam checker, sitemap tools, PDF compress and merge, background remover and more. Most tools are free, no sign-up.',
+    'Free online tools: email validator, spam checker, sitemap tools, PDF compress and merge, background remover and more. Most need no sign-up.',
   keywords: ['email validation', 'email checker', 'bulk email validator', 'SEO tools', 'PDF tools', 'compress PDF', 'background remover', 'AI tools'],
   openGraph: {
+    images: OG_IMAGE,
     title: 'Sugesto - Email Validation, SEO, PDF & AI Tools',
     description: 'All-in-one tools for email marketing, SEO and everyday files. Most tools are free, no sign-up.',
     url: 'https://sugesto.xyz',

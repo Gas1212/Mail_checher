@@ -8,7 +8,6 @@ import ToolContent from '@/components/tools/ToolContent';
 import { Card, CardContent } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
-import RelatedTools from '@/components/tools/RelatedTools';
 import { QrCode, Mail, Globe } from 'lucide-react';
 import ToolHero from '@/components/tools/ToolHero'
 
@@ -316,31 +315,6 @@ export default function URLShortenerPage() {
         </div>
       </main>
 
-      <RelatedTools
-        tools={[
-          {
-            name: 'QR Code Generator',
-            description: 'Generate QR codes for your links',
-            href: '/tools/qr-generator',
-            icon: QrCode,
-            color: 'from-blue-500 to-cyan-500',
-          },
-          {
-            name: 'Email Validator',
-            description: 'Verify email addresses',
-            href: '/tools/email-checker',
-            icon: Mail,
-            color: 'from-indigo-500 to-purple-500',
-          },
-          {
-            name: 'All Tools',
-            description: 'Explore our complete toolset',
-            href: '/tools',
-            icon: Globe,
-            color: 'from-green-500 to-emerald-500',
-          },
-        ]}
-      />
 
       <ToolContent
         schemaId="url-shortener-faq"

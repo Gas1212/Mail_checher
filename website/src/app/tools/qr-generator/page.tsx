@@ -8,7 +8,6 @@ import ToolContent from '@/components/tools/ToolContent';
 import { Card, CardContent } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
-import RelatedTools from '@/components/tools/RelatedTools';
 import ToolHero from '@/components/tools/ToolHero'
 
 type QRType = 'url' | 'text' | 'email' | 'phone';
@@ -285,31 +284,6 @@ export default function QRGeneratorPage() {
         </div>
       </main>
 
-      <RelatedTools
-        tools={[
-          {
-            name: 'URL Shortener',
-            description: 'Create short, shareable links',
-            href: '/tools/url-shortener',
-            icon: LinkIcon,
-            color: 'from-green-500 to-emerald-500',
-          },
-          {
-            name: 'Sitemap Generator',
-            description: 'Find website sitemaps',
-            href: '/tools/sitemap-finder',
-            icon: Check,
-            color: 'from-cyan-500 to-blue-500',
-          },
-          {
-            name: 'All Tools',
-            description: 'Explore our complete toolset',
-            href: '/tools',
-            icon: QrCode,
-            color: 'from-indigo-500 to-purple-500',
-          },
-        ]}
-      />
 
       <ToolContent
         schemaId="qr-generator-faq"

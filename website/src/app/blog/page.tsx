@@ -4,10 +4,15 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { getArticles } from '@/lib/blog'
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Tips, guides and news about email validation, SEO tools and productivity.',
-  alternates: { canonical: 'https://sugesto.xyz/blog' },
+// While the blog has no article, the page is kept out of search results (an empty page hurts SEO).
+export async function generateMetadata(): Promise<Metadata> {
+  const articles = await getArticles()
+  return {
+    title: 'Blog',
+    description: 'Guides about email validation, deliverability, SEO and the free tools on Sugesto.',
+    alternates: { canonical: 'https://sugesto.xyz/blog' },
+    ...(articles.length === 0 ? { robots: { index: false, follow: true } } : {}),
+  }
 }
 
 export default async function BlogPage() {

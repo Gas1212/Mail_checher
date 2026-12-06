@@ -3,8 +3,9 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 export const metadata = {
-  title: 'Terms of Service - Sugesto',
-  description: 'Terms of Service for Sugesto email validation and SEO tools',
+  title: 'Terms of Service',
+  alternates: { canonical: 'https://sugesto.xyz/terms' },
+  description: 'The terms for using Sugesto tools and the Pro plan: accounts, credits, payments through Dodo Payments, acceptable use and liability.',
 };
 
 export default function TermsPage() {

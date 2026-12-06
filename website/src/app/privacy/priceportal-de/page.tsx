@@ -3,7 +3,8 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy – PricePortal DE | Sugesto',
+  title: 'Privacy Policy – PricePortal DE',
+  alternates: { canonical: 'https://sugesto.xyz/privacy/priceportal-de' },
   description: 'Privacy policy for the PricePortal DE Chrome extension. No personal data is collected or transmitted.',
   robots: { index: false },
 }

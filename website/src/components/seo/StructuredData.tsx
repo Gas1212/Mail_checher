@@ -1,110 +1,51 @@
-import Script from 'next/script'
+// Site-wide structured data (JSON-LD), rendered in the server HTML so search engines
+// and AI crawlers read it without running JavaScript. Only facts that are true.
 
-interface StructuredDataProps {
-  type?: 'website' | 'organization' | 'product' | 'article'
-  data?: Record<string, any>
+const BASE = 'https://sugesto.xyz'
+
+export const ORGANIZATION_ID = `${BASE}/#organization`
+export const WEBSITE_ID = `${BASE}/#website`
+
+const SITE_GRAPH = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: 'Sugesto',
+      url: BASE,
+      logo: { '@type': 'ImageObject', url: `${BASE}/android-chrome-512x512.png`, width: 512, height: 512 },
+      email: 'contact@sugesto.xyz',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'contact@sugesto.xyz',
+        contactType: 'customer support',
+        availableLanguage: ['en'],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: 'Sugesto',
+      url: BASE,
+      description: 'Free online tools for email validation, email marketing, SEO, PDF, images and audio.',
+      publisher: { '@id': ORGANIZATION_ID },
+      inLanguage: 'en',
+    },
+  ],
 }
 
-export default function StructuredData({ type = 'website', data = {} }: StructuredDataProps) {
-  const getStructuredData = () => {
-    const baseUrl = 'https://sugesto.xyz'
-
-    switch (type) {
-      case 'organization':
-        return {
-          '@context': 'https://schema.org',
-          '@type': 'Organization',
-          name: 'Sugesto',
-          description: 'Professional email validation and SEO tools with syntax, DNS, SMTP verification, sitemap validation and more',
-          url: baseUrl,
-          logo: `${baseUrl}/logo.png`,
-          sameAs: [
-            // Add your social media URLs here
-            // 'https://twitter.com/sugesto',
-            // 'https://www.linkedin.com/company/sugesto',
-          ],
-          contactPoint: {
-            '@type': 'ContactPoint',
-            email: 'contact@sugesto.xyz',
-            contactType: 'Customer Support',
-            availableLanguage: ['en'],
-          },
-          ...data,
-        }
-
-      case 'website':
-        return {
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: 'Sugesto',
-          description: 'Professional email validation and SEO tools',
-          url: baseUrl,
-          potentialAction: {
-            '@type': 'SearchAction',
-            target: {
-              '@type': 'EntryPoint',
-              urlTemplate: `${baseUrl}/tools?q={search_term_string}`,
-            },
-            'query-input': 'required name=search_term_string',
-          },
-          ...data,
-        }
-
-      case 'product':
-        return {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: 'Sugesto Email Validation Tools',
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Web',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.8',
-            ratingCount: '1250',
-          },
-          ...data,
-        }
-
-      case 'article':
-        return {
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: data.headline || 'Sugesto - Email Validation Tools',
-          description: data.description || 'Professional email validation and SEO tools',
-          author: {
-            '@type': 'Organization',
-            name: 'Sugesto',
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: 'Sugesto',
-            logo: {
-              '@type': 'ImageObject',
-              url: `${baseUrl}/logo.png`,
-            },
-          },
-          datePublished: data.datePublished || new Date().toISOString(),
-          dateModified: data.dateModified || new Date().toISOString(),
-          ...data,
-        }
-
-      default:
-        return data
-    }
-  }
-
+/** Renders a JSON-LD block. `<` is escaped so text can never close the script tag. */
+export function JsonLd({ data, id }: { data: object; id?: string }) {
   return (
-    <Script
-      id={`structured-data-${type}`}
+    <script
+      id={id}
       type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(getStructuredData()),
-      }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
     />
   )
+}
+
+export default function StructuredData() {
+  return <JsonLd id="site-schema" data={SITE_GRAPH} />
 }

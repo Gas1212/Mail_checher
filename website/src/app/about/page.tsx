@@ -6,12 +6,14 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { Card, CardContent } from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { OG_IMAGE } from '@/lib/toolSeo';
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about Sugesto, our mission to provide reliable email validation and SEO tools for businesses and developers worldwide. Built with modern technology for accuracy and performance.',
+  description: 'Sugesto builds simple, reliable online tools for email validation, SEO, PDF, images and audio. Most are free, need no account, and some run in your browser.',
   keywords: ['about sugesto', 'email validation company', 'email verification service', 'our mission', 'email tools'],
   openGraph: {
+    images: OG_IMAGE,
     title: 'About Sugesto - Email Validation & SEO Tools',
     description: 'Learn about Sugesto, our mission to provide reliable email validation and SEO tools for businesses and developers worldwide.',
     url: 'https://sugesto.xyz/about',

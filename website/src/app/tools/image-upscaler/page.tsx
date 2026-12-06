@@ -84,7 +84,7 @@ export default function ImageUpscalerPage() {
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <ToolHero bare icon={<ZoomIn />} title="Image Upscaler" subtitle={<>Enhance and upscale images 4× with AI — no watermark</>} />
+          <ToolHero bare icon={<ZoomIn />} title="Image Upscaler" subtitle={<>Enlarge images 4× and keep them sharp — free, no watermark</>} />
 
           {/* Upload zone */}
           <div

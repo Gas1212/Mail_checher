@@ -71,7 +71,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     tools: [
       { name: 'Background Remover', description: 'Transparent PNG in one click', href: '/tools/background-remover', ai: true, browser: true, free: true },
       { name: 'Object Remover', description: 'Erase people, text and objects', href: '/tools/object-remover', ai: true, browser: true, free: true },
-      { name: 'Image Upscaler', description: 'Enlarge images 4×', href: '/tools/image-upscaler', ai: true, free: true },
+      { name: 'Image Upscaler', description: 'Enlarge images 4×', href: '/tools/image-upscaler', free: true },
     ],
   },
   {

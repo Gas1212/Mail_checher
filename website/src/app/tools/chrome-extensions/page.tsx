@@ -6,7 +6,6 @@ import Footer from '@/components/layout/Footer';
 import ToolContent from '@/components/tools/ToolContent';
 import { Card, CardContent } from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
-import RelatedTools from '@/components/tools/RelatedTools';
 import ToolHero from '@/components/tools/ToolHero'
 
 export default function ChromeExtensionsPage() {
@@ -122,31 +121,6 @@ export default function ChromeExtensionsPage() {
         </div>
       </main>
 
-      <RelatedTools
-        tools={[
-          {
-            name: 'Sitemap Validator',
-            description: 'Validate your XML sitemaps',
-            href: '/tools/sitemap-validator',
-            icon: FileText,
-            color: 'from-emerald-500 to-green-500',
-          },
-          {
-            name: 'Sitemap Finder',
-            description: 'Discover website sitemaps',
-            href: '/tools/sitemap-finder',
-            icon: Search,
-            color: 'from-cyan-500 to-blue-500',
-          },
-          {
-            name: 'All Tools',
-            description: 'Explore our complete toolset',
-            href: '/tools',
-            icon: Puzzle,
-            color: 'from-purple-500 to-pink-500',
-          },
-        ]}
-      />
 
       <ToolContent
         schemaId="chrome-extensions-faq"

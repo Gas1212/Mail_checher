@@ -1,29 +1,7 @@
-import { Metadata } from 'next';
+import { toolMetadata } from '@/lib/toolSeo'
 
-export const metadata: Metadata = {
-  title: 'Blacklist Checker - Check if Your Domain or IP is Blacklisted',
-  description: 'Free email blacklist checker. Check if your domain or IP address is listed on major spam blacklists (Barracuda, SpamCop). Protect your sender reputation. Try 3 times for free.',
-  keywords: ['blacklist checker', 'spam blacklist', 'dnsbl lookup', 'ip blacklist check', 'domain blacklist', 'email reputation'],
-  openGraph: {
-    title: 'Blacklist Checker - Sugesto',
-    description: 'Check if your domain or IP is listed on spam blacklists. Protect your email reputation.',
-    url: 'https://sugesto.xyz/tools/blacklist-checker',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Blacklist Checker - Sugesto',
-    description: 'Check if your domain or IP is blacklisted on major spam databases.',
-  },
-  alternates: {
-    canonical: 'https://sugesto.xyz/tools/blacklist-checker',
-  },
-};
+export const metadata = toolMetadata('blacklist-checker')
 
-export default function BlacklistCheckerLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return children;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return children
 }
