@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import RelatedTools from '@/components/tools/RelatedTools';
+import ToolHero from '@/components/tools/ToolHero'
 
 type QRType = 'url' | 'text' | 'email' | 'phone';
 
@@ -83,31 +84,21 @@ export default function QRGeneratorPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Header */}
-          <div className="text-center mb-8 sm:mb-12">
-            <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl sm:rounded-2xl mb-4 sm:mb-6">
-              <QrCode className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 px-2">
-              QR Code Generator
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Create custom QR codes for URLs, text, email, phone numbers, and more. 100% free, no account required.
-            </p>
-          </div>
+          <ToolHero bare icon={<QrCode />} title="QR Code Generator" subtitle={<>Create custom QR codes for URLs, text, email, phone numbers, and more. 100% free, no account required.</>} />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* Input Section */}
             <div className="space-y-6">
               <Card>
                 <CardContent>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">QR Code Content</h3>
+                  <h3 className="text-lg font-semibold text-sg-ink mb-4">QR Code Content</h3>
 
                   {/* Type Selection */}
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 mb-3">
+                    <label className="block text-sm font-medium text-sg-body mb-3">
                       QR Code Type
                     </label>
                     <div className="grid grid-cols-2 gap-3">
@@ -119,15 +110,15 @@ export default function QRGeneratorPage() {
                             onClick={() => setQrOptions({ ...qrOptions, type: type.value, data: '' })}
                             className={`p-3 rounded-lg border-2 transition-all ${
                               qrOptions.type === type.value
-                                ? 'border-indigo-500 bg-indigo-50'
-                                : 'border-gray-200 hover:border-gray-300'
+                                ? 'border-sg-teal bg-sg-teal-soft'
+                                : 'border-sg-line hover:border-sg-line'
                             }`}
                           >
                             <Icon className={`w-5 h-5 mx-auto mb-1 ${
-                              qrOptions.type === type.value ? 'text-indigo-600' : 'text-gray-600'
+                              qrOptions.type === type.value ? 'text-sg-teal' : 'text-sg-muted'
                             }`} />
                             <span className={`text-sm font-medium ${
-                              qrOptions.type === type.value ? 'text-indigo-600' : 'text-gray-700'
+                              qrOptions.type === type.value ? 'text-sg-teal' : 'text-sg-body'
                             }`}>
                               {type.label}
                             </span>
@@ -152,7 +143,7 @@ export default function QRGeneratorPage() {
 
                   {/* Size Selector */}
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-sg-body mb-2">
                       Size: {qrOptions.size}x{qrOptions.size}px
                     </label>
                     <input
@@ -164,7 +155,7 @@ export default function QRGeneratorPage() {
                       onChange={(e) => setQrOptions({ ...qrOptions, size: parseInt(e.target.value) })}
                       className="w-full"
                     />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <div className="flex justify-between text-xs text-sg-muted mt-1">
                       <span>200px</span>
                       <span>500px</span>
                     </div>
@@ -173,7 +164,7 @@ export default function QRGeneratorPage() {
                   {/* Color Pickers */}
                   <div className="grid grid-cols-2 gap-4 mb-6">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-sg-body mb-2">
                         QR Color
                       </label>
                       <div className="flex items-center gap-2">
@@ -181,7 +172,7 @@ export default function QRGeneratorPage() {
                           type="color"
                           value={qrOptions.color}
                           onChange={(e) => setQrOptions({ ...qrOptions, color: e.target.value })}
-                          className="w-12 h-10 rounded border border-gray-300"
+                          className="w-12 h-10 rounded border border-sg-line"
                         />
                         <Input
                           type="text"
@@ -192,7 +183,7 @@ export default function QRGeneratorPage() {
                       </div>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-sg-body mb-2">
                         Background
                       </label>
                       <div className="flex items-center gap-2">
@@ -200,7 +191,7 @@ export default function QRGeneratorPage() {
                           type="color"
                           value={qrOptions.backgroundColor}
                           onChange={(e) => setQrOptions({ ...qrOptions, backgroundColor: e.target.value })}
-                          className="w-12 h-10 rounded border border-gray-300"
+                          className="w-12 h-10 rounded border border-sg-line"
                         />
                         <Input
                           type="text"
@@ -230,11 +221,11 @@ export default function QRGeneratorPage() {
             <div>
               <Card className="sticky top-24">
                 <CardContent>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Preview</h3>
+                  <h3 className="text-lg font-semibold text-sg-ink mb-4">Preview</h3>
 
                   {qrCodeUrl ? (
                     <div className="space-y-4">
-                      <div className="flex justify-center p-6 bg-gray-50 rounded-lg">
+                      <div className="flex justify-center p-6 bg-sg-soft rounded-lg">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={qrCodeUrl}
@@ -253,7 +244,7 @@ export default function QRGeneratorPage() {
                       </Button>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-center h-64 bg-gray-50 rounded-lg">
+                    <div className="flex items-center justify-center h-64 bg-sg-soft rounded-lg">
                       <div className="text-center text-gray-400">
                         <QrCode className="w-16 h-16 mx-auto mb-3" />
                         <p>Your QR code will appear here</p>
@@ -268,24 +259,24 @@ export default function QRGeneratorPage() {
           {/* Info Section */}
           <Card className="mt-8">
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 About QR Codes
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Free & Unlimited:</strong> Generate as many QR codes as you need, completely free</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Customizable:</strong> Choose colors, size, and content type for your QR codes</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Multiple Types:</strong> Create QR codes for URLs, text, email, phone numbers, and more</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>High Quality:</strong> Download high-resolution QR codes perfect for print and digital use</p>
                 </div>
               </div>

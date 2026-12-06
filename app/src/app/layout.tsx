@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import GoogleOAuthProvider from '@/components/providers/GoogleOAuthProvider'
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/analytics/GoogleTagManager'
+import LegalFooter from '@/components/layout/LegalFooter'
 
-const inter = Inter({ subsets: ['latin'] })
+const plexSans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-sans', display: 'swap' })
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-plex-mono', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'Sugesto - Professional Email Validation & SEO Tools',
@@ -26,11 +28,12 @@ export default function RootLayout({
       <head>
         <GoogleTagManager />
       </head>
-      <body className={inter.className}>
+      <body className={`${plexSans.variable} ${plexMono.variable} font-sans`}>
         <GoogleTagManagerNoScript />
         <GoogleOAuthProvider>
           {children}
         </GoogleOAuthProvider>
+        <LegalFooter />
       </body>
     </html>
   )

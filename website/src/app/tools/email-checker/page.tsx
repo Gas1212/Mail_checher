@@ -12,6 +12,7 @@ import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
 import RelatedTools from '@/components/tools/RelatedTools';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface ValidationResult {
   email: string;
@@ -120,29 +121,18 @@ export default function EmailCheckerPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl mb-6">
-              <Mail className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Email Validator
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Verify email addresses with comprehensive checks including syntax, DNS, MX records, and disposable detection.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<Mail />} title="Email Validator" subtitle={<>Verify email addresses with comprehensive checks including syntax, DNS, MX records, and disposable detection.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -184,7 +174,7 @@ export default function EmailCheckerPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -196,16 +186,16 @@ export default function EmailCheckerPage() {
 
           {/* Results Section */}
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Overall Status */}
-                  <div className="flex items-center justify-between pb-6 border-b border-gray-200">
+                  <div className="flex items-center justify-between pb-6 border-b border-sg-line">
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                      <h3 className="text-lg font-semibold text-sg-ink mb-1">
                         Validation Result
                       </h3>
-                      <p className="text-gray-600">{result.email}</p>
+                      <p className="text-sg-muted">{result.email}</p>
                     </div>
                     <div>
                       {result.isValid ? (
@@ -224,7 +214,7 @@ export default function EmailCheckerPage() {
 
                   {/* Detailed Checks */}
                   <div className="space-y-4">
-                    <h4 className="font-semibold text-gray-900">Validation Checks:</h4>
+                    <h4 className="font-semibold text-sg-ink">Validation Checks:</h4>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <CheckItem
@@ -271,24 +261,24 @@ export default function EmailCheckerPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 What We Check
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Syntax Validation:</strong> Ensures the email follows RFC 5322 standards</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Domain Verification:</strong> Confirms the domain exists and has valid DNS records</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>MX Records:</strong> Verifies mail exchange servers are properly configured</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Disposable Detection:</strong> Identifies temporary or disposable email services</p>
                 </div>
               </div>
@@ -382,7 +372,7 @@ interface CheckItemProps {
 
 function CheckItem({ label, passed, description }: CheckItemProps) {
   return (
-    <div className="flex items-start space-x-3 p-3 bg-gray-50 rounded-lg">
+    <div className="flex items-start space-x-3 p-3 bg-sg-soft rounded-lg">
       <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${passed ? 'bg-green-100' : 'bg-red-100'}`}>
         {passed ? (
           <Check className="w-4 h-4 text-green-600" />
@@ -391,8 +381,8 @@ function CheckItem({ label, passed, description }: CheckItemProps) {
         )}
       </div>
       <div>
-        <p className="font-medium text-gray-900">{label}</p>
-        <p className="text-sm text-gray-600">{description}</p>
+        <p className="font-medium text-sg-ink">{label}</p>
+        <p className="text-sm text-sg-muted">{description}</p>
       </div>
     </div>
   );

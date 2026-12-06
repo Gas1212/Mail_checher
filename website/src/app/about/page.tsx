@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { Check, Mail, Users, Zap, ArrowRight, Puzzle, Globe } from 'lucide-react';
+import { Check, Mail, Lock, Zap, ArrowRight, Puzzle, Globe } from 'lucide-react';
+import { TOOL_COUNT, ALL_TOOLS, isFreeTool } from '@/lib/toolsCatalog';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { Card, CardContent } from '@/components/ui/Card';
@@ -28,10 +29,10 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const stats = [
-    { value: '99.9%', label: 'Accuracy Rate' },
-    { value: '<100ms', label: 'Response Time' },
-    { value: '1M+', label: 'Emails Validated' },
-    { value: '24/7', label: 'Availability' },
+    { value: String(TOOL_COUNT), label: 'Tools' },
+    { value: String(ALL_TOOLS.filter(isFreeTool).length), label: 'Free tools' },
+    { value: '0', label: 'Sign-ups needed for most tools' },
+    { value: '$12', label: 'Pro plan per month' },
   ];
 
   const values = [
@@ -51,9 +52,9 @@ export default function AboutPage() {
       description: 'Four-layer validation covering syntax, DNS, SMTP, and disposable checks.',
     },
     {
-      icon: Users,
-      title: 'Developer Friendly',
-      description: 'Simple API integration with detailed documentation and support.',
+      icon: Lock,
+      title: 'Private by Design',
+      description: 'Some tools run entirely in your browser, so your files never leave your device.',
     },
   ];
 
@@ -62,14 +63,14 @@ export default function AboutPage() {
       <Navbar />
       <main className="pt-16">
         {/* Hero Section */}
-        <section className="bg-gradient-to-br from-indigo-50 to-purple-50 py-20">
+        <section className="py-20">
           <div className="max-w-4xl mx-auto px-4 text-center">
             <div>
-              <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-                About <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Sugesto</span>
+              <h1 className="text-5xl md:text-6xl font-bold text-sg-ink mb-6">
+                About <span className="text-sg-ink">Sugesto</span>
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-                We provide the most accurate and comprehensive email validation service
+              <p className="text-xl text-sg-muted leading-relaxed max-w-3xl mx-auto">
+                We build simple, reliable email validation and SEO tools
                 to help businesses maintain clean email lists and improve deliverability.
               </p>
             </div>
@@ -77,7 +78,7 @@ export default function AboutPage() {
         </section>
 
         {/* Stats Section */}
-        <section className="py-16 bg-white">
+        <section className="py-16">
           <div className="max-w-7xl mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {stats.map((stat) => (
@@ -85,10 +86,10 @@ export default function AboutPage() {
                   key={stat.label}
                   className="text-center"
                 >
-                  <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+                  <div className="text-4xl md:text-5xl font-bold text-sg-ink mb-2">
                     {stat.value}
                   </div>
-                  <div className="text-gray-600 font-medium">{stat.label}</div>
+                  <div className="text-sg-muted font-medium">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -96,13 +97,13 @@ export default function AboutPage() {
         </section>
 
         {/* Mission Section */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20">
           <div className="max-w-4xl mx-auto px-4">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Mission</h2>
-              <p className="text-lg text-gray-600 leading-relaxed">
-                Our mission is to provide developers and businesses with the most reliable
-                email validation tools. We believe in data quality, accuracy, and simplicity.
+              <h2 className="text-4xl font-bold text-sg-ink mb-6">Our Mission</h2>
+              <p className="text-lg text-sg-muted leading-relaxed">
+                Our mission is to give developers and businesses reliable,
+                easy-to-use email validation tools. We believe in data quality, accuracy, and simplicity.
                 Every email validation should be fast, accurate, and effortless.
               </p>
             </div>
@@ -115,14 +116,14 @@ export default function AboutPage() {
                     <Card hover>
                       <CardContent>
                         <div className="flex items-start space-x-4">
-                          <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-6 h-6 text-indigo-600" />
+                          <div className="w-12 h-12 bg-sg-teal-soft rounded-lg flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-6 h-6 text-sg-teal" />
                           </div>
                           <div>
-                            <h3 className="text-xl font-bold text-gray-900 mb-2">
+                            <h3 className="text-xl font-bold text-sg-ink mb-2">
                               {value.title}
                             </h3>
-                            <p className="text-gray-600 leading-relaxed">
+                            <p className="text-sg-muted leading-relaxed">
                               {value.description}
                             </p>
                           </div>
@@ -137,35 +138,35 @@ export default function AboutPage() {
         </section>
 
         {/* Technology Section */}
-        <section className="py-20 bg-white">
+        <section className="py-20">
           <div className="max-w-4xl mx-auto px-4">
             <div>
-              <h2 className="text-4xl font-bold text-gray-900 mb-6 text-center">
+              <h2 className="text-4xl font-bold text-sg-ink mb-6 text-center">
                 Built with Modern Technology
               </h2>
-              <p className="text-lg text-gray-600 leading-relaxed mb-8">
+              <p className="text-lg text-sg-muted leading-relaxed mb-8">
                 Sugesto is built on a modern tech stack designed for performance,
                 reliability, and scalability. We use Django REST Framework for our backend,
                 Next.js for the frontend, and MongoDB for data storage, ensuring fast
                 response times and high availability.
               </p>
-              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8">
+              <div className="border border-sg-line bg-white rounded-2xl p-8">
                 <ul className="space-y-3">
                   <li className="flex items-center space-x-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">Real-time email validation with SMTP testing</span>
+                    <span className="text-sg-body">Real-time email validation with SMTP testing</span>
                   </li>
                   <li className="flex items-center space-x-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">Comprehensive DNS and MX record verification</span>
+                    <span className="text-sg-body">Comprehensive DNS and MX record verification</span>
                   </li>
                   <li className="flex items-center space-x-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">Advanced disposable email detection</span>
+                    <span className="text-sg-body">Advanced disposable email detection</span>
                   </li>
                   <li className="flex items-center space-x-3">
                     <Check className="w-5 h-5 text-green-600 flex-shrink-0" />
-                    <span className="text-gray-700">RESTful API with detailed responses</span>
+                    <span className="text-sg-body">Image tools that run in your browser</span>
                   </li>
                 </ul>
               </div>
@@ -174,13 +175,13 @@ export default function AboutPage() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 bg-gradient-to-br from-indigo-50 to-purple-50">
+        <section className="py-20">
           <div className="max-w-4xl mx-auto px-4">
             <div className="text-center mb-12">
-              <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-4xl font-bold text-sg-ink mb-4">
                 Ready to Try Our Tools?
               </h2>
-              <p className="text-xl text-gray-600">
+              <p className="text-xl text-sg-muted">
                 Experience the power of accurate email validation and SEO tools
               </p>
             </div>
@@ -189,13 +190,13 @@ export default function AboutPage() {
               <Link href="/tools/email-checker">
                 <Card hover className="h-full group cursor-pointer">
                   <CardContent className="text-center">
-                    <div className="w-14 h-14 mx-auto mb-4 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 mx-auto mb-4 bg-sg-teal rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform">
                       <Mail className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-lg font-bold text-sg-ink mb-2 group-hover:text-sg-teal-dark transition-colors">
                       Email Validator
                     </h3>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-sg-muted text-sm">
                       Verify single emails instantly
                     </p>
                   </CardContent>
@@ -205,13 +206,13 @@ export default function AboutPage() {
               <Link href="/tools/chrome-extensions">
                 <Card hover className="h-full group cursor-pointer">
                   <CardContent className="text-center">
-                    <div className="w-14 h-14 mx-auto mb-4 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 mx-auto mb-4 bg-sg-teal rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform">
                       <Puzzle className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-lg font-bold text-sg-ink mb-2 group-hover:text-sg-teal-dark transition-colors">
                       Extensions Analyzer
                     </h3>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-sg-muted text-sm">
                       Check Chrome extension security
                     </p>
                   </CardContent>
@@ -221,13 +222,13 @@ export default function AboutPage() {
               <Link href="/tools">
                 <Card hover className="h-full group cursor-pointer">
                   <CardContent className="text-center">
-                    <div className="w-14 h-14 mx-auto mb-4 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform">
+                    <div className="w-14 h-14 mx-auto mb-4 bg-sg-teal rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-transform">
                       <Globe className="w-7 h-7 text-white" />
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-lg font-bold text-sg-ink mb-2 group-hover:text-sg-teal-dark transition-colors">
                       All Tools
                     </h3>
-                    <p className="text-gray-600 text-sm">
+                    <p className="text-sg-muted text-sm">
                       Explore our complete toolset
                     </p>
                   </CardContent>

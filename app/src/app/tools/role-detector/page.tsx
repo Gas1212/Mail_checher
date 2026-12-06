@@ -23,6 +23,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
+import { AppShell } from '@/components/layout/Sidebar';
 
 interface RoleDetectionResult {
   email: string;
@@ -114,187 +115,30 @@ export default function RoleDetectorPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sg-teal mx-auto"></div>
+          <p className="mt-4 text-sg-muted">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-        <div className="p-6 border-b border-gray-200">
-          <Link href="/">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
-          </Link>
-        </div>
-
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
-              <User className="w-5 h-5 text-indigo-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900 truncate">
-                {user?.first_name || user?.email}
-              </p>
-              <p className="text-xs text-gray-500 truncate">Free Plan</p>
-            </div>
-          </div>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
-          <Link href={getAppUrl("/dashboard")} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100">
-            <LayoutDashboard className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
-
-          {/* Email Validation Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Validation
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/email-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Single Checker</span>
-              </Link>
-              <Link
-                href="/tools/bulk-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Bulk Checker</span>
-              </Link>
-              <Link
-                href="/tools/mx-lookup"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Server className="w-5 h-5" />
-                <span>MX Lookup</span>
-              </Link>
-              <Link
-                href="/tools/role-detector"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-600"
-              >
-                <Shield className="w-5 h-5" />
-                <span>Role Detector</span>
-              </Link>
-              <Link
-                href="/tools/list-cleaner"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>List Cleaner</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Email Security Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Security
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/spf-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>SPF Generator</span>
-              </Link>
-              <Link
-                href="/tools/blacklist-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <AlertTriangle className="w-5 h-5" />
-                <span>Blacklist Checker</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* SEO Tools Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              SEO Tools
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/sitemap-validator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <CheckCircle className="w-5 h-5" />
-                <span>Sitemap Validator</span>
-              </Link>
-              <Link
-                href="/tools/sitemap-finder"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Search className="w-5 h-5" />
-                <span>Sitemap Finder</span>
-              </Link>
-            </div>
-          </div>
-
-
-          {/* Marketing Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Marketing
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/content-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>AI Content Generator</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Settings */}
-          <div className="pt-2 border-t border-gray-200">
-            <Link
-              href={getAppUrl("/dashboard/settings")}
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-            >
-              <Settings className="w-5 h-5" />
-              <span>Settings</span>
-            </Link>
-          </div>
-        </nav>
-
-        <div className="p-4 border-t border-gray-200 flex-shrink-0">
-          <button onClick={handleLogout} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-red-600 hover:bg-red-50 w-full">
-            <LogOut className="w-5 h-5" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </aside>
-
+    <AppShell user={user} onLogout={handleLogout}>
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Role Account Detector</h1>
-            <p className="text-gray-600 mt-1">Identify generic role-based email addresses</p>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-sg-ink sm:text-[36px]">Role Account Detector</h1>
+            <p className="text-sg-muted mt-1">Identify generic role-based email addresses</p>
           </div>
 
-          <Card className="mb-6 bg-blue-50 border-blue-200">
+          <Card className="mb-6 bg-sg-teal-soft border-sg-line">
             <CardContent className="p-4">
               <div className="flex items-start space-x-3">
-                <AlertCircle className="w-5 h-5 text-blue-600 mt-0.5" />
-                <div className="text-sm text-blue-800">
+                <AlertCircle className="w-5 h-5 text-sg-teal mt-0.5" />
+                <div className="text-sm text-sg-ink">
                   <p className="font-medium mb-1">Free Tool - No Credits Required</p>
-                  <p className="text-blue-700">Role accounts (info@, support@, admin@) are generic emails typically managed by teams, not individuals. Filter these out to improve your marketing targeting.</p>
+                  <p className="text-sg-teal">Role accounts (info@, support@, admin@) are generic emails typically managed by teams, not individuals. Filter these out to improve your marketing targeting.</p>
                 </div>
               </div>
             </CardContent>
@@ -305,7 +149,7 @@ export default function RoleDetectorPage() {
             <button
               onClick={() => setMode('single')}
               className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
-                mode === 'single' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                mode === 'single' ? 'bg-sg-teal text-white' : 'bg-white text-sg-body border border-sg-line hover:bg-sg-soft'
               }`}
             >
               Single Email
@@ -313,7 +157,7 @@ export default function RoleDetectorPage() {
             <button
               onClick={() => setMode('bulk')}
               className={`flex-1 py-3 px-4 rounded-lg font-medium transition-all ${
-                mode === 'bulk' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
+                mode === 'bulk' ? 'bg-sg-teal text-white' : 'bg-white text-sg-body border border-sg-line hover:bg-sg-soft'
               }`}
             >
               Bulk Detection
@@ -337,7 +181,7 @@ export default function RoleDetectorPage() {
                   />
                 ) : (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-sg-body mb-2">
                       Email Addresses (one per line)
                     </label>
                     <textarea
@@ -345,7 +189,7 @@ export default function RoleDetectorPage() {
                       onChange={(e) => setEmails(e.target.value)}
                       placeholder="info@example.com&#10;support@example.com&#10;john@example.com"
                       rows={8}
-                      className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2.5 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent"
                       required
                     />
                   </div>
@@ -372,9 +216,9 @@ export default function RoleDetectorPage() {
                 <CardTitle>Detection Result</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="p-4 bg-gray-50 rounded-lg">
-                  <p className="text-sm text-gray-600 mb-1">Email Address</p>
-                  <p className="text-lg font-semibold text-gray-900">{result.email}</p>
+                <div className="p-4 bg-sg-soft rounded-lg">
+                  <p className="text-sm text-sg-muted mb-1">Email Address</p>
+                  <p className="text-lg font-semibold text-sg-ink">{result.email}</p>
                 </div>
 
                 <div className={`p-4 rounded-lg border-2 ${
@@ -404,19 +248,19 @@ export default function RoleDetectorPage() {
                 </div>
 
                 {result.is_role_account && (
-                  <div className="p-4 bg-gray-50 rounded-lg">
+                  <div className="p-4 bg-sg-soft rounded-lg">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm text-gray-600">Detected Role</p>
-                        <p className="font-medium text-gray-900">{result.detected_role}</p>
+                        <p className="text-sm text-sg-muted">Detected Role</p>
+                        <p className="font-medium text-sg-ink">{result.detected_role}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Type</p>
-                        <p className="font-medium text-gray-900 capitalize">{result.type.replace('_', ' ')}</p>
+                        <p className="text-sm text-sg-muted">Type</p>
+                        <p className="font-medium text-sg-ink capitalize">{result.type.replace('_', ' ')}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Confidence</p>
-                        <p className="font-medium text-gray-900">{result.confidence}%</p>
+                        <p className="text-sm text-sg-muted">Confidence</p>
+                        <p className="font-medium text-sg-ink">{result.confidence}%</p>
                       </div>
                     </div>
                   </div>
@@ -434,17 +278,17 @@ export default function RoleDetectorPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="p-4 bg-gray-50 rounded-lg text-center">
-                      <p className="text-2xl font-bold text-gray-900">{bulkResult.stats.total}</p>
-                      <p className="text-sm text-gray-600">Total Emails</p>
+                    <div className="p-4 bg-sg-soft rounded-lg text-center">
+                      <p className="text-2xl font-bold text-sg-ink">{bulkResult.stats.total}</p>
+                      <p className="text-sm text-sg-muted">Total Emails</p>
                     </div>
                     <div className="p-4 bg-orange-50 rounded-lg text-center">
                       <p className="text-2xl font-bold text-orange-600">{bulkResult.stats.role_accounts}</p>
-                      <p className="text-sm text-gray-600">Role Accounts</p>
+                      <p className="text-sm text-sg-muted">Role Accounts</p>
                     </div>
                     <div className="p-4 bg-green-50 rounded-lg text-center">
                       <p className="text-2xl font-bold text-green-600">{bulkResult.stats.personal_accounts}</p>
-                      <p className="text-sm text-gray-600">Personal Accounts</p>
+                      <p className="text-sm text-sg-muted">Personal Accounts</p>
                     </div>
                   </div>
                 </CardContent>
@@ -458,16 +302,16 @@ export default function RoleDetectorPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-gray-200">
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Email</th>
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Type</th>
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Role</th>
-                          <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Confidence</th>
+                        <tr className="border-b border-sg-line">
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Email</th>
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Type</th>
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Role</th>
+                          <th className="px-4 py-3 text-left text-sm font-semibold text-sg-ink">Confidence</th>
                         </tr>
                       </thead>
                       <tbody>
                         {bulkResult.results.map((r, index) => (
-                          <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
+                          <tr key={index} className="border-b border-sg-line hover:bg-sg-soft">
                             <td className="px-4 py-3 text-sm font-mono">{r.email}</td>
                             <td className="px-4 py-3">
                               {r.is_role_account ? (
@@ -493,6 +337,6 @@ export default function RoleDetectorPage() {
           )}
         </div>
       </main>
-    </div>
+    </AppShell>
   );
 }

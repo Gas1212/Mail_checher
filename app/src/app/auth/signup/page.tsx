@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Logo from '@/components/ui/Logo';
 import { useRouter } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -63,20 +64,18 @@ export default function SignUpPage() {
 
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 px-4 py-12">
+    <div className="min-h-screen flex items-center justify-center bg-sg-bg px-4 py-12">
       <div className="max-w-2xl w-full">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
+            <h1 className="inline-flex"><Logo size="lg" showText /></h1>
           </Link>
-          <p className="text-gray-600 mt-2">Create your free account</p>
+          <p className="text-sg-muted mt-2">Create your free account</p>
         </div>
 
         {/* Sign Up Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="rounded-mod border border-sg-line bg-white p-6 shadow-mod sm:p-8">
           {error && (
             <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
               {error}
@@ -91,10 +90,10 @@ export default function SignUpPage() {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-sg-line"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-500">Or sign up with email</span>
+              <span className="px-4 bg-white text-sg-muted">Or sign up with email</span>
             </div>
           </div>
 
@@ -142,15 +141,15 @@ export default function SignUpPage() {
                 <input
                   type="checkbox"
                   required
-                  className="mt-1 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  className="mt-1 rounded border-sg-line text-sg-teal focus:ring-sg-teal"
                 />
-                <span className="ml-2 text-gray-600">
+                <span className="ml-2 text-sg-muted">
                   I agree to the{' '}
-                  <Link href="/terms" className="text-indigo-600 hover:text-indigo-700">
+                  <Link href="/terms" className="text-sg-teal hover:text-sg-teal-dark">
                     Terms of Service
                   </Link>
                   {' '}and{' '}
-                  <Link href="/privacy" className="text-indigo-600 hover:text-indigo-700">
+                  <Link href="/privacy" className="text-sg-teal hover:text-sg-teal-dark">
                     Privacy Policy
                   </Link>
                 </span>
@@ -162,11 +161,10 @@ export default function SignUpPage() {
                   name="marketing_consent"
                   checked={formData.marketing_consent}
                   onChange={handleChange}
-                  required
-                  className="mt-1 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                  className="mt-1 rounded border-sg-line text-sg-teal focus:ring-sg-teal"
                 />
-                <span className="ml-2 text-gray-600">
-                  I agree to receive marketing emails about offers, promotions, and updates from Sugesto
+                <span className="ml-2 text-sg-muted">
+                  Send me emails about offers, promotions, and updates from Sugesto (optional)
                 </span>
               </div>
             </div>
@@ -177,17 +175,17 @@ export default function SignUpPage() {
           </form>
 
           {/* Sign In Link */}
-          <p className="mt-6 text-center text-sm text-gray-600">
+          <p className="mt-6 text-center text-sm text-sg-muted">
             Already have an account?{' '}
-            <Link href="/auth/signin" className="text-indigo-600 hover:text-indigo-700 font-semibold">
+            <Link href="/auth/signin" className="text-sg-teal hover:text-sg-teal-dark font-semibold">
               Sign in
             </Link>
           </p>
         </div>
 
         {/* Back to Home */}
-        <p className="mt-6 text-center text-sm text-gray-500">
-          <Link href="/" className="hover:text-gray-700">
+        <p className="mt-6 text-center text-sm text-sg-muted">
+          <Link href="/" className="hover:text-sg-body">
             ← Back to home
           </Link>
         </p>

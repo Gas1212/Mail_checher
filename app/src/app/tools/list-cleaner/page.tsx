@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import Button from '@/components/ui/Button';
+import { AppShell } from '@/components/layout/Sidebar';
 
 interface CleanListResult {
   cleaned_emails: string[];
@@ -112,187 +113,30 @@ export default function ListCleanerPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-sg-teal mx-auto"></div>
+          <p className="mt-4 text-sg-muted">Loading...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <aside className="w-64 bg-white border-r border-gray-200 flex flex-col h-screen sticky top-0">
-        <div className="p-6 border-b border-gray-200">
-          <Link href="/">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
-          </Link>
-        </div>
-
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
-              <User className="w-5 h-5 text-indigo-600" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-gray-900 truncate">
-                {user?.first_name || user?.email}
-              </p>
-              <p className="text-xs text-gray-500 truncate">Free Plan</p>
-            </div>
-          </div>
-        </div>
-
-        <nav className="flex-1 p-4 space-y-3 overflow-y-auto">
-          <Link href={getAppUrl("/dashboard")} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100">
-            <LayoutDashboard className="w-5 h-5" />
-            <span>Dashboard</span>
-          </Link>
-
-          {/* Email Validation Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Validation
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/email-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Single Checker</span>
-              </Link>
-              <Link
-                href="/tools/bulk-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Mail className="w-5 h-5" />
-                <span>Bulk Checker</span>
-              </Link>
-              <Link
-                href="/tools/mx-lookup"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Server className="w-5 h-5" />
-                <span>MX Lookup</span>
-              </Link>
-              <Link
-                href="/tools/role-detector"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>Role Detector</span>
-              </Link>
-              <Link
-                href="/tools/list-cleaner"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg bg-indigo-50 text-indigo-600"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>List Cleaner</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Email Security Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Email Security
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/spf-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Shield className="w-5 h-5" />
-                <span>SPF Generator</span>
-              </Link>
-              <Link
-                href="/tools/blacklist-checker"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <AlertTriangle className="w-5 h-5" />
-                <span>Blacklist Checker</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* SEO Tools Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              SEO Tools
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/sitemap-validator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <CheckCircle className="w-5 h-5" />
-                <span>Sitemap Validator</span>
-              </Link>
-              <Link
-                href="/tools/sitemap-finder"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Search className="w-5 h-5" />
-                <span>Sitemap Finder</span>
-              </Link>
-            </div>
-          </div>
-
-
-          {/* Marketing Category */}
-          <div>
-            <div className="px-3 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              Marketing
-            </div>
-            <div className="space-y-1 mt-1">
-              <Link
-                href="/tools/content-generator"
-                className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-              >
-                <Sparkles className="w-5 h-5" />
-                <span>AI Content Generator</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Settings */}
-          <div className="pt-2 border-t border-gray-200">
-            <Link
-              href={getAppUrl("/dashboard/settings")}
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-gray-700 hover:bg-gray-100"
-            >
-              <Settings className="w-5 h-5" />
-              <span>Settings</span>
-            </Link>
-          </div>
-        </nav>
-
-        <div className="p-4 border-t border-gray-200 flex-shrink-0">
-          <button onClick={handleLogout} className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-lg text-red-600 hover:bg-red-50 w-full">
-            <LogOut className="w-5 h-5" />
-            <span>Logout</span>
-          </button>
-        </div>
-      </aside>
-
+    <AppShell user={user} onLogout={handleLogout}>
       {/* Main Content */}
-      <main className="flex-1 p-8">
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">List Cleaner & Deduplicator</h1>
-            <p className="text-gray-600 mt-1">Clean your email lists by removing duplicates and invalid addresses</p>
+            <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] text-sg-ink sm:text-[36px]">List Cleaner & Deduplicator</h1>
+            <p className="text-sg-muted mt-1">Clean your email lists by removing duplicates and invalid addresses</p>
           </div>
 
-          <Card className="mb-6 bg-blue-50 border-blue-200">
+          <Card className="mb-6 bg-sg-teal-soft border-sg-line">
             <CardContent className="p-4">
               <div className="flex items-start space-x-3">
-                <Sparkles className="w-5 h-5 text-blue-600 mt-0.5" />
-                <div className="text-sm text-blue-800">
+                <Sparkles className="w-5 h-5 text-sg-teal mt-0.5" />
+                <div className="text-sm text-sg-ink">
                   <p className="font-medium mb-1">Free Tool - No Credits Required</p>
-                  <p className="text-blue-700">Automatically remove duplicates, normalize formatting, and filter out invalid email addresses from your lists.</p>
+                  <p className="text-sg-teal">Automatically remove duplicates, normalize formatting, and filter out invalid email addresses from your lists.</p>
                 </div>
               </div>
             </CardContent>
@@ -305,7 +149,7 @@ export default function ListCleanerPage() {
             <CardContent>
               <form onSubmit={handleClean} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-sg-body mb-2">
                     Email Addresses (one per line)
                   </label>
                   <textarea
@@ -313,10 +157,10 @@ export default function ListCleanerPage() {
                     onChange={(e) => setEmails(e.target.value)}
                     placeholder="john@example.com&#10;JOHN@EXAMPLE.COM&#10;jane@example.com&#10;invalid-email&#10;support@example.com"
                     rows={12}
-                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-mono text-sm"
+                    className="w-full px-4 py-2.5 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent font-mono text-sm"
                     required
                   />
-                  <p className="mt-2 text-xs text-gray-500">
+                  <p className="mt-2 text-xs text-sg-muted">
                     Paste your email list here. Each email should be on a new line.
                   </p>
                 </div>
@@ -353,21 +197,21 @@ export default function ListCleanerPage() {
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="p-4 bg-blue-50 rounded-lg text-center">
-                      <p className="text-2xl font-bold text-blue-600">{result.stats.total_input}</p>
-                      <p className="text-sm text-gray-600">Total Input</p>
+                    <div className="p-4 bg-sg-teal-soft rounded-lg text-center">
+                      <p className="text-2xl font-bold text-sg-teal">{result.stats.total_input}</p>
+                      <p className="text-sm text-sg-muted">Total Input</p>
                     </div>
                     <div className="p-4 bg-green-50 rounded-lg text-center">
                       <p className="text-2xl font-bold text-green-600">{result.stats.valid_unique}</p>
-                      <p className="text-sm text-gray-600">Clean Emails</p>
+                      <p className="text-sm text-sg-muted">Clean Emails</p>
                     </div>
                     <div className="p-4 bg-orange-50 rounded-lg text-center">
                       <p className="text-2xl font-bold text-orange-600">{result.stats.duplicates_removed}</p>
-                      <p className="text-sm text-gray-600">Duplicates</p>
+                      <p className="text-sm text-sg-muted">Duplicates</p>
                     </div>
                     <div className="p-4 bg-red-50 rounded-lg text-center">
                       <p className="text-2xl font-bold text-red-600">{result.stats.invalid_removed}</p>
-                      <p className="text-sm text-gray-600">Invalid</p>
+                      <p className="text-sm text-sg-muted">Invalid</p>
                     </div>
                   </div>
                 </CardContent>
@@ -385,9 +229,9 @@ export default function ListCleanerPage() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="max-h-64 overflow-y-auto bg-gray-50 rounded-lg p-4 font-mono text-sm">
+                  <div className="max-h-64 overflow-y-auto bg-sg-soft rounded-lg p-4 font-mono text-sm">
                     {result.cleaned_emails.map((email, index) => (
-                      <div key={index} className="py-1 text-gray-700">
+                      <div key={index} className="py-1 text-sg-body">
                         {email}
                       </div>
                     ))}
@@ -434,6 +278,6 @@ export default function ListCleanerPage() {
           )}
         </div>
       </main>
-    </div>
+    </AppShell>
   );
 }

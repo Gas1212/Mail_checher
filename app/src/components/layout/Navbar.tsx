@@ -38,10 +38,10 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="w-8 h-8 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-8 h-8 bg-sg-teal rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <span className="font-bold text-xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Sugesto</span>
+            <span className="font-bold text-xl text-sg-ink">Sugesto</span>
           </Link>
 
           {/* Desktop Menu */}
@@ -50,14 +50,14 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
+                className="text-sg-body hover:text-sg-teal-dark transition-colors font-medium"
               >
                 {link.label}
               </Link>
             ))}
             <a
               href={getAppUrl('/auth/signin')}
-              className="text-gray-700 hover:text-indigo-600 transition-colors font-medium"
+              className="text-sg-body hover:text-sg-teal-dark transition-colors font-medium"
             >
               Sign In
             </a>
@@ -73,9 +73,9 @@ export default function Navbar() {
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? (
-              <X className="w-6 h-6 text-gray-700" />
+              <X className="w-6 h-6 text-sg-body" />
             ) : (
-              <Menu className="w-6 h-6 text-gray-700" />
+              <Menu className="w-6 h-6 text-sg-body" />
             )}
           </button>
         </div>
@@ -83,13 +83,13 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
+        <div className="md:hidden bg-white border-t border-sg-line shadow-lg">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="block py-2 text-gray-700 hover:text-indigo-600 transition-colors font-medium"
+                className="block py-2 text-sg-body hover:text-sg-teal-dark transition-colors font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
@@ -97,7 +97,7 @@ export default function Navbar() {
             ))}
             <a
               href={getAppUrl('/auth/signin')}
-              className="block py-2 text-gray-700 hover:text-indigo-600 transition-colors font-medium"
+              className="block py-2 text-sg-body hover:text-sg-teal-dark transition-colors font-medium"
             >
               Sign In
             </a>

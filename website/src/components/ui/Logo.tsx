@@ -28,7 +28,7 @@ export default function Logo({ size = 'md', showText = true, className = '' }: L
       </div>
       {showText && (
         <span
-          className={`font-bold ${sizeConfig.text} bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent`}
+          className={`font-semibold tracking-tight text-sg-ink ${sizeConfig.text}`}
         >
           Sugesto
         </span>

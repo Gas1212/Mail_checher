@@ -15,12 +15,12 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-purple-50" />
+      <div className="absolute inset-0 bg-sg-teal-soft" />
 
       {/* Animated background blobs */}
       <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-400 rounded-full filter blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-400 rounded-full filter blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-sg-teal rounded-full filter blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sg-teal rounded-full filter blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
       </div>
 
       {/* Content */}
@@ -35,7 +35,7 @@ export default function Hero() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center space-x-2 bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full mb-8"
+            className="inline-flex items-center space-x-2 bg-sg-teal-soft text-sg-teal px-4 py-2 rounded-full mb-8"
           >
             <Check className="w-4 h-4" />
             <span className="text-sm font-medium">4 Validation Checks Included</span>
@@ -48,11 +48,11 @@ export default function Hero() {
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
           >
-            <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="text-sg-ink">
               Validate Emails
             </span>
             <br />
-            <span className="text-gray-900">Instantly & Accurately</span>
+            <span className="text-sg-ink">Instantly & Accurately</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -60,7 +60,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto leading-relaxed"
+            className="text-xl text-sg-muted mb-12 max-w-3xl mx-auto leading-relaxed"
           >
             Verify email syntax, DNS records, SMTP validity, and detect disposable addresses
             with our powerful email validation service. Get instant results.
@@ -75,14 +75,14 @@ export default function Hero() {
           >
             <Link
               href="/tools/email-checker"
-              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-sg-teal rounded-lg hover:bg-sg-teal-dark transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               Check Email Now
               <ArrowRight className="ml-2 w-5 h-5" />
             </Link>
             <Link
               href="/tools"
-              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-indigo-600 bg-white rounded-lg border-2 border-indigo-200 hover:border-indigo-300 hover:bg-indigo-50 transition-all duration-200"
+              className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-sg-teal bg-white rounded-lg border-2 border-sg-line hover:border-sg-line hover:bg-sg-teal-soft transition-all duration-200"
             >
               View All Tools
             </Link>
@@ -93,7 +93,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="flex flex-wrap justify-center gap-6 text-sm text-gray-600"
+            className="flex flex-wrap justify-center gap-6 text-sm text-sg-muted"
           >
             {features.map((feature, index) => {
               const Icon = feature.icon;

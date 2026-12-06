@@ -50,11 +50,11 @@ export default function CreditsDisplay({
   };
 
   return (
-    <div className={`bg-white border border-gray-200 rounded-lg p-4 ${className}`}>
+    <div className={`bg-white border border-sg-line rounded-lg p-4 ${className}`}>
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center space-x-2">
-          <CreditCard className="w-5 h-5 text-indigo-600" />
-          <h3 className="text-sm font-semibold text-gray-900">Global Credits</h3>
+          <CreditCard className="w-5 h-5 text-sg-teal" />
+          <h3 className="text-sm font-semibold text-sg-ink">Global Credits</h3>
         </div>
         {getStatusBadge()}
       </div>
@@ -62,8 +62,8 @@ export default function CreditsDisplay({
       {/* Credits Bar */}
       <div className="mb-3">
         <div className="flex items-center justify-between text-sm mb-1">
-          <span className="text-gray-600">Credits</span>
-          <span className="font-semibold text-gray-900">
+          <span className="text-sg-muted">Credits</span>
+          <span className="font-semibold text-sg-ink">
             {available} / {total}
           </span>
         </div>
@@ -73,7 +73,7 @@ export default function CreditsDisplay({
             style={{ width: `${percentage}%` }}
           />
         </div>
-        <div className="flex justify-between text-xs text-gray-500 mt-1">
+        <div className="flex justify-between text-xs text-sg-muted mt-1">
           <span>Used: {used}</span>
           <span>{percentage.toFixed(0)}% remaining</span>
         </div>
@@ -81,13 +81,13 @@ export default function CreditsDisplay({
 
       {/* Rate Limit Info */}
       {rateLimit && (
-        <div className="pt-3 border-t border-gray-200">
+        <div className="pt-3 border-t border-sg-line">
           <div className="flex items-center justify-between text-sm">
-            <div className="flex items-center space-x-2 text-gray-600">
+            <div className="flex items-center space-x-2 text-sg-muted">
               <Clock className="w-4 h-4" />
               <span>Rate Limit</span>
             </div>
-            <span className="text-gray-900 font-medium">
+            <span className="text-sg-ink font-medium">
               {rateLimit.current} / {rateLimit.requests} per min
             </span>
           </div>
@@ -115,8 +115,8 @@ export default function CreditsDisplay({
       )}
 
       {/* Reset Info */}
-      <div className="mt-3 pt-3 border-t border-gray-200">
-        <p className="text-xs text-gray-500">
+      <div className="mt-3 pt-3 border-t border-sg-line">
+        <p className="text-xs text-sg-muted">
           <span className="font-medium">Monthly allocation:</span> {total} credits (shared across all tools)
           <br />
           <span className="font-medium">Resets:</span> First day of each month

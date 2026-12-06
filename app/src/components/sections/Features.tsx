@@ -61,10 +61,10 @@ export default function Features() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-sg-ink mb-4">
             Powerful Email Validation
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-sg-muted max-w-2xl mx-auto">
             Comprehensive checks to ensure email quality and deliverability
           </p>
         </motion.div>
@@ -85,10 +85,10 @@ export default function Features() {
                     <div className={`w-16 h-16 mx-auto mb-6 bg-gradient-to-br ${feature.color} rounded-2xl flex items-center justify-center transform hover:scale-110 transition-transform`}>
                       <Icon className="w-8 h-8 text-white" />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-3">
+                    <h3 className="text-xl font-bold text-sg-ink mb-3">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-sg-muted leading-relaxed">
                       {feature.description}
                     </p>
                   </CardContent>

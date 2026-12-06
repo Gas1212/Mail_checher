@@ -7,25 +7,16 @@ import ToolContent from '@/components/tools/ToolContent';
 import { Card, CardContent } from '@/components/ui/Card';
 import Badge from '@/components/ui/Badge';
 import RelatedTools from '@/components/tools/RelatedTools';
+import ToolHero from '@/components/tools/ToolHero'
 
 export default function ChromeExtensionsPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Header */}
-          <div className="text-center mb-8 sm:mb-12">
-            <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl sm:rounded-2xl mb-4 sm:mb-6">
-              <Puzzle className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 px-2">
-              Our Chrome Extensions
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Discover our Chrome extensions built to boost your productivity with AI.
-            </p>
-          </div>
+          <ToolHero bare icon={<Puzzle />} title="Our Chrome Extensions" subtitle={<>Discover our Chrome extensions built to boost your productivity with AI.</>} />
 
           {/* Extension: AI Comment Generator */}
           <a
@@ -34,7 +25,7 @@ export default function ChromeExtensionsPage() {
             rel="noopener noreferrer"
             className="block group mb-8"
           >
-            <Card hover className="border-2 border-indigo-100 group-hover:border-indigo-300 transition-all">
+            <Card hover className="border-2 border-sg-line group-hover:border-sg-line transition-all">
               <CardContent>
                 <div className="flex items-start gap-3 sm:gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,10 +36,10 @@ export default function ChromeExtensionsPage() {
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1.5">
-                      <h2 className="text-lg sm:text-xl font-bold text-gray-900">AI Comment Generator</h2>
+                      <h2 className="text-lg sm:text-xl font-bold text-sg-ink">AI Comment Generator</h2>
                       <ExternalLink className="w-4 h-4 text-gray-400 flex-shrink-0" />
                     </div>
-                    <p className="text-sm sm:text-base text-gray-600 mb-3">
+                    <p className="text-sm sm:text-base text-sg-muted mb-3">
                       Generate intelligent, context-aware responses for Quora comments with AI. Hover over any comment field, click the AI icon, and craft thoughtful replies instantly.
                     </p>
                     <div className="flex flex-wrap gap-2 mb-4">
@@ -56,21 +47,21 @@ export default function ChromeExtensionsPage() {
                       <Badge variant="info" className="text-xs">AI Powered</Badge>
                       <Badge variant="default" className="text-xs">Quora</Badge>
                     </div>
-                    <div className="text-sm text-gray-500 space-y-1.5">
-                      <p className="flex items-start gap-2"><span className="text-indigo-500 font-medium">&#x2022;</span> Multiple AI providers: Gemini, Groq, OpenAI, Anthropic</p>
-                      <p className="flex items-start gap-2"><span className="text-indigo-500 font-medium">&#x2022;</span> Customizable tone: Friendly, Professional, Humorous, Informative</p>
-                      <p className="flex items-start gap-2"><span className="text-indigo-500 font-medium">&#x2022;</span> Multi-language: English, French, Spanish, German</p>
-                      <p className="flex items-start gap-2"><span className="text-indigo-500 font-medium">&#x2022;</span> Privacy-first: API keys stored locally, no data collected</p>
-                      <p className="flex items-start gap-2"><span className="text-indigo-500 font-medium">&#x2022;</span> Keyboard shortcut: Ctrl+Shift+G</p>
+                    <div className="text-sm text-sg-muted space-y-1.5">
+                      <p className="flex items-start gap-2"><span className="text-sg-teal font-medium">&#x2022;</span> Multiple AI providers: Gemini, Groq, OpenAI, Anthropic</p>
+                      <p className="flex items-start gap-2"><span className="text-sg-teal font-medium">&#x2022;</span> Customizable tone: Friendly, Professional, Humorous, Informative</p>
+                      <p className="flex items-start gap-2"><span className="text-sg-teal font-medium">&#x2022;</span> Multi-language: English, French, Spanish, German</p>
+                      <p className="flex items-start gap-2"><span className="text-sg-teal font-medium">&#x2022;</span> Privacy-first: API keys stored locally, no data collected</p>
+                      <p className="flex items-start gap-2"><span className="text-sg-teal font-medium">&#x2022;</span> Keyboard shortcut: Ctrl+Shift+G</p>
                     </div>
                   </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-sm text-gray-500">
+                <div className="mt-4 pt-4 border-t border-sg-line flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-sm text-sg-muted">
                     <Chrome className="w-4 h-4" />
                     <span>Chrome Web Store</span>
                   </div>
-                  <span className="text-sm font-medium text-indigo-600 group-hover:text-indigo-700">
+                  <span className="text-sm font-medium text-sg-teal group-hover:text-sg-teal-dark">
                     Install Free &rarr;
                   </span>
                 </div>
@@ -95,10 +86,10 @@ export default function ChromeExtensionsPage() {
                   />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1.5">
-                      <h2 className="text-lg sm:text-xl font-bold text-gray-900">PricePortal DE — Amazon Preisvergleich</h2>
+                      <h2 className="text-lg sm:text-xl font-bold text-sg-ink">PricePortal DE — Amazon Preisvergleich</h2>
                       <ExternalLink className="w-4 h-4 text-gray-400 flex-shrink-0" />
                     </div>
-                    <p className="text-sm sm:text-base text-gray-600 mb-3">
+                    <p className="text-sm sm:text-base text-sg-muted mb-3">
                       Compare prices on MediaMarkt, Saturn, Otto and Kaufland against Amazon.de instantly — a widget appears on every product page showing the Amazon price, savings percentage, and a direct buy link.
                     </p>
                     <div className="flex flex-wrap gap-2 mb-4">
@@ -107,7 +98,7 @@ export default function ChromeExtensionsPage() {
                       <Badge variant="default" className="text-xs">Price Comparison</Badge>
                       <Badge variant="info" className="text-xs">Affiliate</Badge>
                     </div>
-                    <div className="text-sm text-gray-500 space-y-1.5">
+                    <div className="text-sm text-sg-muted space-y-1.5">
                       <p className="flex items-start gap-2"><span className="text-orange-500 font-medium">&#x2022;</span> Supports MediaMarkt, Saturn, Otto.de and Kaufland</p>
                       <p className="flex items-start gap-2"><span className="text-orange-500 font-medium">&#x2022;</span> Automatic price comparison with Amazon.de — no click needed</p>
                       <p className="flex items-start gap-2"><span className="text-orange-500 font-medium">&#x2022;</span> Search by GTIN/EAN, SKU or product title (configurable)</p>
@@ -116,8 +107,8 @@ export default function ChromeExtensionsPage() {
                     </div>
                   </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-sm text-gray-500">
+                <div className="mt-4 pt-4 border-t border-sg-line flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-sm text-sg-muted">
                     <ShoppingCart className="w-4 h-4" />
                     <span>MediaMarkt · Saturn · Otto · Kaufland</span>
                   </div>

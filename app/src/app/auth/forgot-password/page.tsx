@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Logo from '@/components/ui/Logo';
 import { Mail } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -42,30 +43,28 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-sg-bg px-4">
       <div className="max-w-md w-full">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
+            <h1 className="inline-flex"><Logo size="lg" showText /></h1>
           </Link>
-          <p className="text-gray-600 mt-2">Reset your password</p>
+          <p className="text-sg-muted mt-2">Reset your password</p>
         </div>
 
         {/* Forgot Password Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="rounded-mod border border-sg-line bg-white p-6 shadow-mod sm:p-8">
           {success ? (
             <div className="text-center">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Mail className="w-8 h-8 text-green-600" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">Check your email</h2>
-              <p className="text-gray-600 mb-6">
+              <h2 className="text-2xl font-bold text-sg-ink mb-2">Check your email</h2>
+              <p className="text-sg-muted mb-6">
                 If an account exists for <strong>{email}</strong>, we sent a password reset link.
               </p>
-              <p className="text-sm text-gray-500 mb-6">
+              <p className="text-sm text-sg-muted mb-6">
                 Didn&apos;t receive the email? Check your spam folder or try again.
               </p>
               <Button onClick={() => setSuccess(false)} variant="outline" className="w-full">
@@ -75,8 +74,8 @@ export default function ForgotPasswordPage() {
           ) : (
             <>
               <div className="mb-6">
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">Forgot password?</h2>
-                <p className="text-gray-600 text-sm">
+                <h2 className="text-2xl font-bold text-sg-ink mb-2">Forgot password?</h2>
+                <p className="text-sg-muted text-sm">
                   No worries, we&apos;ll send you reset instructions.
                 </p>
               </div>
@@ -104,7 +103,7 @@ export default function ForgotPasswordPage() {
 
               {/* Back to Sign In */}
               <div className="mt-6 text-center">
-                <Link href="/auth/signin" className="text-sm text-indigo-600 hover:text-indigo-700 font-medium">
+                <Link href="/auth/signin" className="text-sm text-sg-teal hover:text-sg-teal-dark font-medium">
                   ← Back to sign in
                 </Link>
               </div>
@@ -113,8 +112,8 @@ export default function ForgotPasswordPage() {
         </div>
 
         {/* Back to Home */}
-        <p className="mt-6 text-center text-sm text-gray-500">
-          <Link href="/" className="hover:text-gray-700">
+        <p className="mt-6 text-center text-sm text-sg-muted">
+          <Link href="/" className="hover:text-sg-body">
             ← Back to home
           </Link>
         </p>

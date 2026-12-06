@@ -8,109 +8,105 @@ interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
   toolName: string;
+  /** 'trial': the 3 free tries are used up. 'pro': the tool is only in the Pro plan. */
+  variant?: 'trial' | 'pro';
 }
 
-export default function UpgradeModal({ isOpen, onClose, toolName }: UpgradeModalProps) {
+const CONTENT = {
+  trial: {
+    title: 'Free Trial Limit Reached',
+    text: (tool: string) => (
+      <>You&apos;ve used all 3 free tries for <strong>{tool}</strong>. Create a free account to continue using our tools.</>
+    ),
+    benefits: ['100 credits per month', 'Access to all tools', 'Save your validation history'],
+    cta: 'Create Free Account',
+    href: '/auth/signup',
+    note: 'No credit card required • Free forever plan available',
+  },
+  pro: {
+    title: 'Included in the Pro plan',
+    text: (tool: string) => (
+      <><strong>{tool}</strong> is part of the Pro plan: $12 per month, plus taxes depending on your country.</>
+    ),
+    benefits: ['10,000 credits per month', 'Bulk validation and SMTP check', 'Email and priority support'],
+    cta: 'Get Pro',
+    href: '/auth/signup?plan=pro',
+    note: '30-day money-back guarantee • Cancel anytime',
+  },
+};
+
+export default function UpgradeModal({ isOpen, onClose, toolName, variant = 'trial' }: UpgradeModalProps) {
   if (!isOpen) return null;
+  const c = CONTENT[variant];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-50 animate-fadeIn">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full relative animate-slideUp">
-        {/* Close button */}
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="upgrade-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fadeIn"
+    >
+      <div className="relative w-full max-w-md rounded-mod border border-sg-line bg-white shadow-menu animate-slideUp">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-lg text-sg-muted transition-colors hover:bg-sg-chip hover:text-sg-ink"
           aria-label="Close"
         >
-          <X className="w-6 h-6" />
+          <X className="h-5 w-5" />
         </button>
 
-        {/* Content */}
-        <div className="p-8">
-          {/* Icon */}
-          <div className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Zap className="w-8 h-8 text-white" />
+        <div className="p-7 sm:p-8">
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-sg-line bg-sg-teal-soft">
+            <Zap className="h-6 w-6 text-sg-teal" aria-hidden="true" />
           </div>
 
-          {/* Title */}
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-3">
-            Free Trial Limit Reached
+          <h2 id="upgrade-title" className="mb-2 text-2xl font-semibold tracking-[-0.015em] text-sg-ink">
+            {c.title}
           </h2>
+          <p className="mb-6 text-sg-muted">{c.text(toolName)}</p>
 
-          {/* Description */}
-          <p className="text-center text-gray-600 mb-6">
-            You&apos;ve used all 3 free tries for <strong>{toolName}</strong>. Create a free account to continue using our tools with more features!
-          </p>
-
-          {/* Benefits */}
-          <div className="space-y-3 mb-8">
-            {[
-              '100 free validations per month',
-              'Access to all tools',
-              'Save your validation history',
-              'API access (Pro plan)',
-            ].map((benefit, index) => (
-              <div key={index} className="flex items-center space-x-3">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <Check className="w-4 h-4 text-green-600" />
-                </div>
-                <span className="text-gray-700">{benefit}</span>
-              </div>
+          <ul className="mb-7 space-y-2.5">
+            {c.benefits.map((b) => (
+              <li key={b} className="flex items-center gap-2.5 text-sg-body">
+                <Check className="h-5 w-5 flex-none text-sg-teal" aria-hidden="true" />
+                {b}
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* CTA Buttons */}
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <Link
-              href={getAppUrl('/auth/signup')}
-              className="w-full inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 rounded-lg hover:from-indigo-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+              href={getAppUrl(c.href)}
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] bg-sg-teal px-6 font-semibold text-white transition-colors duration-150 hover:bg-sg-teal-dark"
             >
-              Create Free Account
-              <ArrowRight className="ml-2 w-5 h-5" />
+              {c.cta}
+              <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
             </Link>
-
             <Link
               href={getAppUrl('/auth/signin')}
-              className="w-full inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-indigo-600 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-all duration-200"
+              className="inline-flex min-h-[48px] w-full items-center justify-center rounded-[10px] border border-[#C9CDC5] px-6 font-semibold text-sg-ink transition-colors duration-150 hover:border-sg-ink"
             >
               Already have an account? Sign In
             </Link>
           </div>
 
-          {/* Footer note */}
-          <p className="text-center text-sm text-gray-500 mt-6">
-            No credit card required • Free forever plan available
-          </p>
+          <p className="mt-5 text-center font-mono text-xs font-medium text-sg-muted">{c.note}</p>
         </div>
       </div>
 
       <style jsx>{`
         @keyframes fadeIn {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
-
         @keyframes slideUp {
-          from {
-            transform: translateY(20px);
-            opacity: 0;
-          }
-          to {
-            transform: translateY(0);
-            opacity: 1;
-          }
+          from { transform: translateY(20px); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
         }
-
-        .animate-fadeIn {
-          animation: fadeIn 0.2s ease-out;
-        }
-
-        .animate-slideUp {
-          animation: slideUp 0.3s ease-out;
+        .animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+        .animate-slideUp { animation: slideUp 0.3s ease-out; }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-fadeIn, .animate-slideUp { animation: none; }
         }
       `}</style>
     </div>

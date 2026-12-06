@@ -8,10 +8,18 @@ from django.utils import timezone
 from datetime import timedelta
 import hashlib
 import jwt
+from datetime import datetime
 from decouple import config
 
 from .groq_service import GroqService
 from email_checker.mongo_auth import MongoUserManager
+
+
+# Each generation costs 25 credits for signed-in users.
+# Visitors without an account get 3 free tries (counted per IP on the server).
+AI_TOOL_CREDITS = 25
+FREE_TRIES = 3
+FREE_TRIES_TOOL = 'content-generator'
 
 
 class ContentGeneratorThrottle(UserRateThrottle):
@@ -44,29 +52,43 @@ class ContentGeneratorViewSet(viewsets.ViewSet):
             pass
         return None
 
-    def _check_and_consume_credit(self, user):
-        """Check if user has credits and consume one"""
-        if not user:
-            return False, "Authentication required"
-
+    def _consume_credits(self, user):
+        """Take AI_TOOL_CREDITS from the user in one atomic step. False if the balance is too low."""
         user_manager = MongoUserManager()
+        user_manager.check_and_reset_monthly_credits(user['_id'])
+        result = user_manager.profiles.update_one(
+            {'user_id': user['_id'], 'credits_remaining': {'$gte': AI_TOOL_CREDITS}},
+            {
+                '$inc': {'credits_remaining': -AI_TOOL_CREDITS, 'credits_used': AI_TOOL_CREDITS},
+                '$set': {'updated_at': datetime.utcnow()},
+            },
+        )
+        return result.modified_count == 1
 
-        # Get profile from profiles collection (not from user object)
-        profile = user_manager.profiles.find_one({'user_id': user['_id']})
-        if not profile:
-            return False, "Profile not found"
+    def _refund_credits(self, user):
+        """Give the credits back when the generation failed"""
+        MongoUserManager().profiles.update_one(
+            {'user_id': user['_id']},
+            {'$inc': {'credits_remaining': AI_TOOL_CREDITS, 'credits_used': -AI_TOOL_CREDITS}},
+        )
 
-        credits_remaining = profile.get('credits_remaining', 0)
+    def _visitor_key(self, request):
+        """Anonymous visitor id: hashed IP, so no raw IP is stored"""
+        forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+        ip = forwarded.split(',')[0].strip() if forwarded else request.META.get('REMOTE_ADDR', '')
+        digest = hashlib.sha256((config('SECRET_KEY') + ip).encode()).hexdigest()
+        return f'{FREE_TRIES_TOOL}:{digest}'
 
-        if credits_remaining < 1:
-            return False, "Insufficient credits. Your credits will reset next month."
+    def _free_tries_used(self, key):
+        doc = MongoUserManager().db['free_trials'].find_one({'_id': key})
+        return doc.get('count', 0) if doc else 0
 
-        # Consume one credit
-        try:
-            user_manager.deduct_credits(user['_id'], 1)
-            return True, None
-        except Exception as e:
-            return False, str(e)
+    def _record_free_try(self, key):
+        MongoUserManager().db['free_trials'].update_one(
+            {'_id': key},
+            {'$inc': {'count': 1}, '$set': {'last_used': datetime.utcnow()}},
+            upsert=True,
+        )
 
     @action(detail=False, methods=['post'], url_path='generate')
     def generate_content(self, request):
@@ -100,20 +122,10 @@ class ContentGeneratorViewSet(viewsets.ViewSet):
             }
         }
         """
+        charged_user = None
         try:
-            # Check if user is authenticated and has credits
             user = self._get_user_from_token(request)
-            if user:
-                # Authenticated user - check and consume credit
-                has_credit, error_msg = self._check_and_consume_credit(user)
-                if not has_credit:
-                    return Response(
-                        {
-                            'success': False,
-                            'error': error_msg
-                        },
-                        status=status.HTTP_402_PAYMENT_REQUIRED
-                    )
+            visitor_key = None
 
             # Validate required fields
             content_type = request.data.get('content_type')
@@ -176,10 +188,37 @@ class ContentGeneratorViewSet(viewsets.ViewSet):
             if language not in valid_languages:
                 language = 'en'
 
+            # Pay for the generation: 25 credits, or one of the 3 free tries
+            if user:
+                if not self._consume_credits(user):
+                    return Response(
+                        {
+                            'success': False,
+                            'code': 'insufficient_credits',
+                            'error': f'Not enough credits. Each generation uses {AI_TOOL_CREDITS} credits. Your credits reset next month.'
+                        },
+                        status=status.HTTP_402_PAYMENT_REQUIRED
+                    )
+                charged_user = user
+            else:
+                visitor_key = self._visitor_key(request)
+                if self._free_tries_used(visitor_key) >= FREE_TRIES:
+                    return Response(
+                        {
+                            'success': False,
+                            'code': 'free_tries_used',
+                            'error': f'You have used your {FREE_TRIES} free tries. Sign in to continue: each generation uses {AI_TOOL_CREDITS} credits.'
+                        },
+                        status=status.HTTP_402_PAYMENT_REQUIRED
+                    )
+
             # Initialize Groq service
             try:
                 content_service = GroqService()
             except ValueError as e:
+                if charged_user:
+                    self._refund_credits(charged_user)
+                    charged_user = None
                 return Response(
                     {
                         'success': False,
@@ -200,6 +239,9 @@ class ContentGeneratorViewSet(viewsets.ViewSet):
             )
 
             if not result['success']:
+                if charged_user:
+                    self._refund_credits(charged_user)
+                    charged_user = None
                 return Response(
                     {
                         'success': False,
@@ -208,9 +250,14 @@ class ContentGeneratorViewSet(viewsets.ViewSet):
                     status=status.HTTP_500_INTERNAL_SERVER_ERROR
                 )
 
+            if visitor_key:
+                self._record_free_try(visitor_key)
+
             # Return successful response
             response_data = {
                 'success': True,
+                'credits_used': AI_TOOL_CREDITS if charged_user else 0,
+                'free_tries_left': max(0, FREE_TRIES - self._free_tries_used(visitor_key)) if visitor_key else None,
                 'content': result['content'],
                 'model': result['model'],
                 'provider': 'groq',
@@ -228,6 +275,8 @@ class ContentGeneratorViewSet(viewsets.ViewSet):
             )
 
         except Exception as e:
+            if charged_user:
+                self._refund_credits(charged_user)
             return Response(
                 {
                     'success': False,

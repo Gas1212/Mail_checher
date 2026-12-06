@@ -10,6 +10,7 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import RelatedTools from '@/components/tools/RelatedTools';
 import { QrCode, Mail, Globe } from 'lucide-react';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface ShortenedURL {
   original: string;
@@ -78,20 +79,10 @@ export default function URLShortenerPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Header */}
-          <div className="text-center mb-8 sm:mb-12">
-            <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl sm:rounded-2xl mb-4 sm:mb-6">
-              <LinkIcon className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 px-2">
-              URL Shortener
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Create short, shareable links instantly. 100% free, no account required.
-            </p>
-          </div>
+          <ToolHero bare icon={<LinkIcon />} title="URL Shortener" subtitle={<>Create short, shareable links instantly. 100% free, no account required.</>} />
 
           {/* Input Section */}
           <Card className="mb-6 sm:mb-8">
@@ -123,8 +114,8 @@ export default function URLShortenerPage() {
                     disabled={isShortening}
                   />
                   {customAlias && (
-                    <p className="mt-2 text-sm text-gray-600">
-                      Your link will be: <span className="font-mono text-indigo-600">is.gd/{customAlias}</span>
+                    <p className="mt-2 text-sm text-sg-muted">
+                      Your link will be: <span className="font-mono text-sg-teal">is.gd/{customAlias}</span>
                     </p>
                   )}
                 </div>
@@ -158,15 +149,15 @@ export default function URLShortenerPage() {
                   <div className="inline-flex items-center justify-center w-12 h-12 bg-green-100 rounded-full mb-4">
                     <Check className="w-6 h-6 text-green-600" />
                   </div>
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Your Short URL is Ready!</h3>
+                  <h3 className="text-lg font-semibold text-sg-ink mb-4">Your Short URL is Ready!</h3>
 
                   <div className="flex items-center justify-center gap-3 mb-4">
-                    <div className="bg-white border border-gray-200 rounded-lg px-4 py-3 flex-1 max-w-md">
+                    <div className="bg-white border border-sg-line rounded-lg px-4 py-3 flex-1 max-w-md">
                       <a
                         href={shortenedUrl.shortened}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-indigo-600 font-mono font-medium hover:underline flex items-center justify-center gap-2"
+                        className="text-sg-teal font-mono font-medium hover:underline flex items-center justify-center gap-2"
                       >
                         {shortenedUrl.shortened}
                         <ExternalLink className="w-4 h-4" />
@@ -191,7 +182,7 @@ export default function URLShortenerPage() {
                     </Button>
                   </div>
 
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-sg-muted">
                     Original: <span className="font-mono text-xs">{shortenedUrl.original.length > 60 ? shortenedUrl.original.substring(0, 60) + '...' : shortenedUrl.original}</span>
                   </p>
                 </div>
@@ -206,8 +197,8 @@ export default function URLShortenerPage() {
                 <div className="w-12 h-12 mx-auto mb-4 bg-green-100 rounded-lg flex items-center justify-center">
                   <BarChart3 className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Instant Shortening</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="font-semibold text-sg-ink mb-2">Instant Shortening</h3>
+                <p className="text-sm text-sg-muted">
                   Shorten any URL instantly with no sign-up or account needed
                 </p>
               </CardContent>
@@ -215,11 +206,11 @@ export default function URLShortenerPage() {
 
             <Card>
               <CardContent className="text-center">
-                <div className="w-12 h-12 mx-auto mb-4 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <LinkIcon className="w-6 h-6 text-purple-600" />
+                <div className="w-12 h-12 mx-auto mb-4 bg-sg-teal-soft rounded-lg flex items-center justify-center">
+                  <LinkIcon className="w-6 h-6 text-sg-teal" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Custom Aliases</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="font-semibold text-sg-ink mb-2">Custom Aliases</h3>
+                <p className="text-sm text-sg-muted">
                   Create memorable short links with custom aliases for better recognition
                 </p>
               </CardContent>
@@ -227,11 +218,11 @@ export default function URLShortenerPage() {
 
             <Card>
               <CardContent className="text-center">
-                <div className="w-12 h-12 mx-auto mb-4 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Calendar className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 mx-auto mb-4 bg-sg-teal-soft rounded-lg flex items-center justify-center">
+                  <Calendar className="w-6 h-6 text-sg-teal" />
                 </div>
-                <h3 className="font-semibold text-gray-900 mb-2">Permanent Links</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="font-semibold text-sg-ink mb-2">Permanent Links</h3>
+                <p className="text-sm text-sg-muted">
                   Your shortened links are permanent and will always redirect properly
                 </p>
               </CardContent>
@@ -241,41 +232,41 @@ export default function URLShortenerPage() {
           {/* How It Works */}
           <Card className="mb-8">
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 How It Works
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-semibold text-indigo-600">1</span>
+                  <div className="w-8 h-8 rounded-full bg-sg-teal-soft flex items-center justify-center flex-shrink-0">
+                    <span className="text-sm font-semibold text-sg-teal">1</span>
                   </div>
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-1">Enter Your Long URL</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-sg-ink mb-1">Enter Your Long URL</h4>
+                    <p className="text-sm text-sg-muted">
                       Paste any long URL that you want to shorten and make easier to share
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-semibold text-indigo-600">2</span>
+                  <div className="w-8 h-8 rounded-full bg-sg-teal-soft flex items-center justify-center flex-shrink-0">
+                    <span className="text-sm font-semibold text-sg-teal">2</span>
                   </div>
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-1">Customize (Optional)</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-sg-ink mb-1">Customize (Optional)</h4>
+                    <p className="text-sm text-sg-muted">
                       Add a custom alias to make your link memorable and branded
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-semibold text-indigo-600">3</span>
+                  <div className="w-8 h-8 rounded-full bg-sg-teal-soft flex items-center justify-center flex-shrink-0">
+                    <span className="text-sm font-semibold text-sg-teal">3</span>
                   </div>
                   <div>
-                    <h4 className="font-medium text-gray-900 mb-1">Copy & Share</h4>
-                    <p className="text-sm text-gray-600">
+                    <h4 className="font-medium text-sg-ink mb-1">Copy & Share</h4>
+                    <p className="text-sm text-sg-muted">
                       Copy your shortened link and share it anywhere - social media, emails, messages
                     </p>
                   </div>
@@ -287,36 +278,36 @@ export default function URLShortenerPage() {
           {/* Use Cases */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 Perfect For
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="flex items-start space-x-3">
                   <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900">Social Media Marketing</p>
-                    <p className="text-sm text-gray-600">Share clean, short links on Twitter, Instagram, Facebook</p>
+                    <p className="font-medium text-sg-ink">Social Media Marketing</p>
+                    <p className="text-sm text-sg-muted">Share clean, short links on Twitter, Instagram, Facebook</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900">Email Campaigns</p>
-                    <p className="text-sm text-gray-600">Use short links in your email campaigns for cleaner appearance</p>
+                    <p className="font-medium text-sg-ink">Email Campaigns</p>
+                    <p className="text-sm text-sg-muted">Use short links in your email campaigns for cleaner appearance</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900">QR Codes</p>
-                    <p className="text-sm text-gray-600">Create short URLs perfect for QR code generation</p>
+                    <p className="font-medium text-sg-ink">QR Codes</p>
+                    <p className="text-sm text-sg-muted">Create short URLs perfect for QR code generation</p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <Check className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-medium text-gray-900">Print Materials</p>
-                    <p className="text-sm text-gray-600">Add short, memorable links to business cards and flyers</p>
+                    <p className="font-medium text-sg-ink">Print Materials</p>
+                    <p className="text-sm text-sg-muted">Add short, memorable links to business cards and flyers</p>
                   </div>
                 </div>
               </div>

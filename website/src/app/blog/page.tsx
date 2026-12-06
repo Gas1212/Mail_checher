@@ -16,18 +16,18 @@ export default async function BlogPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gray-50 pt-24 pb-16">
+      <main className="min-h-screen bg-sg-bg pt-24 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">Blog</h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <h1 className="text-4xl font-bold text-sg-ink mb-4">Blog</h1>
+            <p className="text-lg text-sg-muted max-w-2xl mx-auto">
               Tips, guides and insights about email validation, SEO tools and productivity.
             </p>
           </div>
 
           {articles.length === 0 ? (
-            <div className="text-center py-20 text-gray-500">
+            <div className="text-center py-20 text-sg-muted">
               <p className="text-xl">No articles yet. Check back soon!</p>
             </div>
           ) : (
@@ -36,7 +36,7 @@ export default async function BlogPage() {
                 <Link
                   key={article.slug}
                   href={`/blog/${article.slug}`}
-                  className="group bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-gray-100"
+                  className="group bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-sg-line"
                 >
                   {article.image && (
                     <div className="aspect-video overflow-hidden">
@@ -51,10 +51,10 @@ export default async function BlogPage() {
                     <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3 ${article.categoryColor}`}>
                       {article.category}
                     </span>
-                    <h2 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                    <h2 className="text-lg font-bold text-sg-ink mb-2 group-hover:text-sg-teal-dark transition-colors line-clamp-2">
                       {article.title}
                     </h2>
-                    <p className="text-gray-500 text-sm line-clamp-3 mb-4">
+                    <p className="text-sg-muted text-sm line-clamp-3 mb-4">
                       {article.excerpt}
                     </p>
                     <div className="flex items-center justify-between text-xs text-gray-400">

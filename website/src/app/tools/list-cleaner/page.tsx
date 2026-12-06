@@ -10,6 +10,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface CleanResult {
   original: string[];
@@ -108,36 +109,25 @@ export default function ListCleanerPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl mb-6">
-              <Sparkles className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Email List Cleaner
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Remove duplicates and invalid emails from your mailing lists. Clean your data instantly and improve deliverability.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<Sparkles />} title="Email List Cleaner" subtitle={<>Remove duplicates and invalid emails from your mailing lists. Clean your data instantly and improve deliverability.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
             <CardContent>
               <div className="space-y-4">
                 <div>
-                  <label htmlFor="emails" className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="emails" className="block text-sm font-medium text-sg-body mb-2">
                     Email List (one per line)
                   </label>
                   <textarea
@@ -147,9 +137,9 @@ export default function ListCleanerPage() {
                     placeholder="user1@example.com&#10;user2@example.com&#10;user1@example.com&#10;invalid-email"
                     disabled={isCleaning || hasExceededLimit}
                     rows={10}
-                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed font-mono text-sm text-gray-900 placeholder:text-gray-400 bg-white"
+                    className="w-full px-3 py-2.5 sm:px-4 sm:py-3 border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent disabled:bg-gray-100 disabled:cursor-not-allowed font-mono text-sm text-sg-ink placeholder:text-gray-400 bg-white"
                   />
-                  <p className="text-sm text-gray-500 mt-2">
+                  <p className="text-sm text-sg-muted mt-2">
                     {emails.split('\n').filter(e => e.trim().length > 0).length} emails entered
                   </p>
                 </div>
@@ -180,7 +170,7 @@ export default function ListCleanerPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -192,31 +182,31 @@ export default function ListCleanerPage() {
 
           {/* Results Section */}
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Summary */}
-                  <div className="pb-6 border-b border-gray-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                  <div className="pb-6 border-b border-sg-line">
+                    <h3 className="text-lg font-semibold text-sg-ink mb-4">
                       Cleaning Results
                     </h3>
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      <div className="bg-blue-50 p-4 rounded-lg">
-                        <div className="text-2xl font-bold text-blue-600">{result.original.length}</div>
-                        <div className="text-sm text-gray-600">Original</div>
+                      <div className="bg-sg-teal-soft p-4 rounded-lg">
+                        <div className="text-2xl font-bold text-sg-teal">{result.original.length}</div>
+                        <div className="text-sm text-sg-muted">Original</div>
                       </div>
                       <div className="bg-green-50 p-4 rounded-lg">
                         <div className="text-2xl font-bold text-green-600">{result.cleaned.length}</div>
-                        <div className="text-sm text-gray-600">Cleaned</div>
+                        <div className="text-sm text-sg-muted">Cleaned</div>
                       </div>
                       <div className="bg-yellow-50 p-4 rounded-lg">
                         <div className="text-2xl font-bold text-yellow-600">{result.duplicatesRemoved}</div>
-                        <div className="text-sm text-gray-600">Duplicates</div>
+                        <div className="text-sm text-sg-muted">Duplicates</div>
                       </div>
                       <div className="bg-red-50 p-4 rounded-lg">
                         <div className="text-2xl font-bold text-red-600">{result.invalidRemoved}</div>
-                        <div className="text-sm text-gray-600">Invalid</div>
+                        <div className="text-sm text-sg-muted">Invalid</div>
                       </div>
                     </div>
                   </div>
@@ -224,11 +214,11 @@ export default function ListCleanerPage() {
                   {/* Improvement Stats */}
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-600">Total emails removed</p>
-                      <p className="text-2xl font-bold text-purple-600">{result.totalRemoved}</p>
+                      <p className="text-sm text-sg-muted">Total emails removed</p>
+                      <p className="text-2xl font-bold text-sg-teal">{result.totalRemoved}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-600">List quality improved by</p>
+                      <p className="text-sm text-sg-muted">List quality improved by</p>
                       <p className="text-2xl font-bold text-green-600">
                         {result.original.length > 0
                           ? Math.round((result.totalRemoved / result.original.length) * 100)
@@ -277,10 +267,10 @@ export default function ListCleanerPage() {
                   )}
 
                   {result.totalRemoved === 0 && (
-                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="p-4 bg-sg-teal-soft border border-sg-line rounded-lg">
                       <div className="flex items-start space-x-3">
-                        <Check className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                        <p className="text-blue-800">
+                        <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
+                        <p className="text-sg-ink">
                           Your list is already clean! No duplicates or invalid emails found.
                         </p>
                       </div>
@@ -294,24 +284,24 @@ export default function ListCleanerPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 What Gets Cleaned
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
-                  <Trash2 className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <Trash2 className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Duplicate Emails:</strong> Removes duplicate entries (case-insensitive comparison)</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <X className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <X className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Invalid Syntax:</strong> Filters out emails that don&apos;t match proper email format</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Format Validation:</strong> Ensures all emails follow RFC 5322 standards</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Download className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <Download className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Easy Export:</strong> Download cleaned list as a text file for immediate use</p>
                 </div>
               </div>

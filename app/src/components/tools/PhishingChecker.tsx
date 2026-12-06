@@ -109,8 +109,8 @@ export default function PhishingChecker() {
               )}
 
               {result.analysis && (
-                <div className="p-3 bg-gray-50 rounded">
-                  <p className="text-xs text-gray-600 mb-2">Technical Details:</p>
+                <div className="p-3 bg-sg-soft rounded">
+                  <p className="text-xs text-sg-muted mb-2">Technical Details:</p>
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <p><strong>Domain:</strong> {result.analysis.domain}</p>
                     <p><strong>Protocol:</strong> {result.analysis.scheme}</p>

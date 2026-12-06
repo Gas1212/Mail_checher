@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 interface SitemapInfo {
   url: string;
@@ -103,29 +104,18 @@ export default function SitemapFinderPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-4xl mx-auto px-4 py-12">
           {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-2xl mb-6">
-              <Search className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Sitemap Finder
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Discover and analyze XML sitemaps for any domain. Find all sitemap files and get detailed information.
-            </p>
-
-            {/* Trial counter */}
+          <ToolHero bare icon={<Search />} title="Sitemap Finder" subtitle={<>Discover and analyze XML sitemaps for any domain. Find all sitemap files and get detailed information.</>}>
             {!isLoading && !hasExceededLimit && (
-              <div className="mt-6">
+              <div>
                 <Badge variant="default" className="text-sm">
                   {remainingTrials} free {remainingTrials === 1 ? 'try' : 'tries'} remaining
                 </Badge>
               </div>
             )}
-          </div>
+          </ToolHero>
 
           {/* Input Section */}
           <Card className="mb-8">
@@ -167,7 +157,7 @@ export default function SitemapFinderPage() {
                   <div className="text-center">
                     <button
                       onClick={() => setShowUpgradeModal(true)}
-                      className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                      className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                     >
                       Create a free account to continue →
                     </button>
@@ -185,27 +175,27 @@ export default function SitemapFinderPage() {
           )}
 
           {result && (
-            <Card className="mb-8 border-2 border-gray-200">
+            <Card className="mb-8 border-2 border-sg-line">
               <CardContent>
                 <div className="space-y-6">
                   {/* Header */}
-                  <div className="pb-6 border-b border-gray-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                  <div className="pb-6 border-b border-sg-line">
+                    <h3 className="text-lg font-semibold text-sg-ink mb-1">
                       Search Results for {result.domain}
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-sg-muted">
                       Found {result.totalSitemaps} sitemap{result.totalSitemaps !== 1 ? 's' : ''}
                     </p>
                   </div>
 
                   {/* Summary */}
-                  <div className="bg-purple-50 p-4 rounded-lg">
+                  <div className="bg-sg-teal-soft p-4 rounded-lg">
                     <div className="flex items-center justify-center">
                       <div className="text-center">
-                        <div className="text-4xl font-bold text-purple-600 mb-1">
+                        <div className="text-4xl font-bold text-sg-teal mb-1">
                           {result.totalSitemaps}
                         </div>
-                        <div className="text-sm text-gray-600">
+                        <div className="text-sm text-sg-muted">
                           Sitemap{result.totalSitemaps !== 1 ? 's' : ''} Discovered
                         </div>
                       </div>
@@ -215,7 +205,7 @@ export default function SitemapFinderPage() {
                   {/* Sitemaps List */}
                   {result.sitemapsFound.length > 0 ? (
                     <div className="space-y-4">
-                      <h4 className="font-semibold text-gray-900">Found Sitemaps:</h4>
+                      <h4 className="font-semibold text-sg-ink">Found Sitemaps:</h4>
                       <div className="space-y-3">
                         {result.sitemapsFound.map((sitemap, index) => (
                           <div
@@ -236,7 +226,7 @@ export default function SitemapFinderPage() {
                                     href={sitemap.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-sm text-indigo-600 hover:text-indigo-700 break-all flex items-center group"
+                                    className="text-sm text-sg-teal hover:text-sg-teal-dark break-all flex items-center group"
                                   >
                                     {sitemap.url}
                                     <ExternalLink className="w-3 h-3 ml-1 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -248,16 +238,16 @@ export default function SitemapFinderPage() {
                             {/* Sitemap Details */}
                             <div className="grid grid-cols-3 gap-4 mt-3 pt-3 border-t border-green-200">
                               <div>
-                                <p className="text-xs text-gray-600 mb-1">URLs</p>
-                                <p className="text-sm font-medium text-gray-900">{sitemap.urlCount ?? '—'}</p>
+                                <p className="text-xs text-sg-muted mb-1">URLs</p>
+                                <p className="text-sm font-medium text-sg-ink">{sitemap.urlCount ?? '—'}</p>
                               </div>
                               <div>
-                                <p className="text-xs text-gray-600 mb-1">Size</p>
-                                <p className="text-sm font-medium text-gray-900">{sitemap.fileSize ?? '—'}</p>
+                                <p className="text-xs text-sg-muted mb-1">Size</p>
+                                <p className="text-sm font-medium text-sg-ink">{sitemap.fileSize ?? '—'}</p>
                               </div>
                               <div>
-                                <p className="text-xs text-gray-600 mb-1">Last Modified</p>
-                                <p className="text-sm font-medium text-gray-900">{sitemap.lastModified ?? '—'}</p>
+                                <p className="text-xs text-sg-muted mb-1">Last Modified</p>
+                                <p className="text-sm font-medium text-sg-ink">{sitemap.lastModified ?? '—'}</p>
                               </div>
                             </div>
                           </div>
@@ -280,9 +270,9 @@ export default function SitemapFinderPage() {
 
                   {/* Next Steps */}
                   {result.sitemapsFound.length > 0 && (
-                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                      <h4 className="font-semibold text-blue-900 mb-2">Next Steps:</h4>
-                      <ul className="text-sm text-blue-700 space-y-1 list-disc list-inside">
+                    <div className="p-4 bg-sg-teal-soft border border-sg-line rounded-lg">
+                      <h4 className="font-semibold text-sg-ink mb-2">Next Steps:</h4>
+                      <ul className="text-sm text-sg-teal space-y-1 list-disc list-inside">
                         <li>Validate each sitemap using our Sitemap Validator tool</li>
                         <li>Submit sitemaps to Google Search Console</li>
                         <li>Check that all URLs are accessible and return 200 status</li>
@@ -298,24 +288,24 @@ export default function SitemapFinderPage() {
           {/* Info Section */}
           <Card>
             <CardContent>
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+              <h3 className="text-lg font-semibold text-sg-ink mb-4">
                 Where We Search
               </h3>
-              <div className="space-y-3 text-sm text-gray-600">
+              <div className="space-y-3 text-sm text-sg-muted">
                 <div className="flex items-start space-x-3">
-                  <Globe className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <Globe className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Common Locations:</strong> We check standard sitemap locations including /sitemap.xml, /sitemap_index.xml, and more</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <FileText className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <FileText className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Robots.txt:</strong> We also check the robots.txt file for sitemap declarations</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Search className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <Search className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Multiple Formats:</strong> Detects both XML sitemaps and sitemap index files</p>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <Check className="w-5 h-5 text-purple-600 mt-0.5 flex-shrink-0" />
+                  <Check className="w-5 h-5 text-sg-teal mt-0.5 flex-shrink-0" />
                   <p><strong>Quick Analysis:</strong> Get instant information about URLs count, file size, and last modification date</p>
                 </div>
               </div>

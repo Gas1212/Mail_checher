@@ -1,19 +1,17 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Email & SEO Tools',
-  description: 'Explore our comprehensive suite of email validation and SEO tools including email checker, bulk validator, sitemap tools, SPF generator, blacklist checker and more.',
-  keywords: ['email tools', 'SEO tools', 'validation tools', 'webmaster tools', 'email checker', 'sitemap validator', 'SPF generator', 'blacklist checker'],
+  keywords: ['email tools', 'SEO tools', 'PDF tools', 'image tools', 'AI tools', 'email checker', 'compress PDF', 'background remover'],
   openGraph: {
-    title: 'Email & SEO Tools - Sugesto',
-    description: 'Explore our comprehensive suite of email validation and SEO tools including email checker, bulk validator, sitemap tools, and more.',
+    title: 'Email, SEO, PDF & AI Tools - Sugesto',
+    description: 'Email, SEO, PDF, image and audio tools. Most are free and need no account.',
     url: 'https://sugesto.xyz/tools',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Email & SEO Tools - Sugesto',
-    description: 'Comprehensive suite of email validation and SEO tools.',
+    title: 'Email, SEO, PDF & AI Tools - Sugesto',
+    description: 'Email, SEO, PDF, image and audio tools. Most are free and need no account.',
   },
   alternates: {
     canonical: 'https://sugesto.xyz/tools',

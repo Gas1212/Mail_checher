@@ -2,7 +2,7 @@
 
 import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface GoogleAuthButtonProps {
   mode: 'signin' | 'signup';
@@ -11,6 +11,18 @@ interface GoogleAuthButtonProps {
 export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
   const router = useRouter();
   const [error, setError] = useState('');
+  // Google draws its button at a fixed pixel width: match the card so it never overflows on phones.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [btnWidth, setBtnWidth] = useState(0);
+  useEffect(() => {
+    const measure = () => {
+      const w = boxRef.current?.offsetWidth || 0;
+      if (w) setBtnWidth(Math.min(400, Math.floor(w)));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
 
   const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
     try {
@@ -60,7 +72,8 @@ export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
   };
 
   return (
-    <div className="w-full">
+    <div ref={boxRef} className="flex w-full flex-col items-center">
+      {btnWidth > 0 && (
       <GoogleLogin
         onSuccess={handleGoogleSuccess}
         onError={handleGoogleError}
@@ -68,8 +81,9 @@ export default function GoogleAuthButton({ mode }: GoogleAuthButtonProps) {
         theme="outline"
         size="large"
         text={mode === 'signin' ? 'signin_with' : 'signup_with'}
-        width={400}
+        width={btnWidth}
       />
+      )}
       {error && (
         <p className="mt-2 text-sm text-red-600 text-center">{error}</p>
       )}

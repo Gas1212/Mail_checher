@@ -5,6 +5,7 @@ import { Volume2, Download, Loader2, RefreshCw, Mic, Play, Square } from 'lucide
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ToolContent from '@/components/tools/ToolContent'
+import ToolHero from '@/components/tools/ToolHero'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api'
 const MAX_CHARS = 500
@@ -108,26 +109,18 @@ export default function TextToSpeechPage() {
     <>
       <Navbar />
 
-      <main className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-indigo-50 pt-20 pb-8">
+      <main className="min-h-screen bg-sg-bg pt-20 pb-8">
         <div className="max-w-2xl mx-auto px-4">
 
           {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 shadow-lg mb-4">
-              <Volume2 className="w-8 h-8 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Text to Speech</h1>
-            <p className="text-gray-500 text-sm">
-              Powered by <span className="font-medium text-purple-600">Microsoft Neural Voices</span> · Arabic · English · French · German
-            </p>
-          </div>
+          <ToolHero bare icon={<Volume2 />} title="Text to Speech" subtitle={<>Powered by <span className="font-medium text-sg-teal">Microsoft Neural Voices</span> · Arabic · English · French · German</>} />
 
           {/* Card */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-5">
+          <div className="bg-white rounded-2xl shadow-sm border border-sg-line p-6 space-y-5">
 
             {/* Language selector */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Language</label>
+              <label className="block text-sm font-medium text-sg-body mb-2">Language</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {LANGUAGES.map(l => (
                   <button
@@ -135,8 +128,8 @@ export default function TextToSpeechPage() {
                     onClick={() => handleLangChange(l)}
                     className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border-2 transition-all text-sm font-medium
                       ${lang.id === l.id
-                        ? 'border-purple-500 bg-purple-50 text-purple-700'
-                        : 'border-gray-200 bg-white text-gray-600 hover:border-purple-300 hover:bg-purple-50'
+                        ? 'border-sg-teal bg-sg-teal-soft text-sg-teal'
+                        : 'border-sg-line bg-white text-sg-muted hover:border-sg-line hover:bg-sg-teal-soft'
                       }`}
                   >
                     <span className="text-2xl">{l.flag}</span>
@@ -148,7 +141,7 @@ export default function TextToSpeechPage() {
 
             {/* Text area */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Text to convert</label>
+              <label className="block text-sm font-medium text-sg-body mb-2">Text to convert</label>
               <textarea
                 value={text}
                 onChange={e => setText(e.target.value)}
@@ -156,8 +149,8 @@ export default function TextToSpeechPage() {
                 dir={currentLang.dir}
                 rows={5}
                 maxLength={MAX_CHARS}
-                className={`w-full border rounded-xl px-4 py-3 text-sm text-gray-900 bg-white resize-none focus:outline-none focus:ring-2 focus:ring-purple-400 transition-all placeholder:text-gray-400
-                  ${charsLeft < 50 ? 'border-orange-300' : 'border-gray-200'}
+                className={`w-full border rounded-xl px-4 py-3 text-sm text-sg-ink bg-white resize-none focus:outline-none focus:ring-2 focus:ring-sg-teal transition-all placeholder:text-gray-400
+                  ${charsLeft < 50 ? 'border-orange-300' : 'border-sg-line'}
                   ${currentLang.dir === 'rtl' ? 'text-right font-arabic leading-loose' : ''}`}
               />
               <div className="flex justify-between items-center mt-1 text-xs text-gray-400">
@@ -171,8 +164,8 @@ export default function TextToSpeechPage() {
               onClick={generate}
               disabled={!canGenerate}
               className="w-full py-3 rounded-xl font-semibold text-white transition-all
-                bg-gradient-to-r from-purple-500 to-indigo-600
-                hover:from-purple-600 hover:to-indigo-700
+                bg-sg-teal
+                hover:bg-sg-teal-dark
                 disabled:opacity-50 disabled:cursor-not-allowed
                 flex items-center justify-center gap-2 shadow-md"
             >
@@ -208,7 +201,7 @@ export default function TextToSpeechPage() {
 
             {/* Audio player */}
             {status === 'done' && audioSrc && (
-              <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-5 border border-purple-100">
+              <div className="bg-sg-teal-soft rounded-xl p-5 border border-sg-line">
                 <audio
                   ref={audioRef}
                   src={audioSrc}
@@ -219,13 +212,13 @@ export default function TextToSpeechPage() {
                   {/* Play/pause */}
                   <button
                     onClick={togglePlay}
-                    className="w-12 h-12 flex items-center justify-center rounded-full bg-purple-600 text-white shadow-md hover:bg-purple-700 transition shrink-0"
+                    className="w-12 h-12 flex items-center justify-center rounded-full bg-sg-teal text-white shadow-md hover:bg-sg-teal-dark transition shrink-0"
                   >
                     {isPlaying ? <Square className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
                   </button>
 
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-700">Audio generated</p>
+                    <p className="text-sm font-medium text-sg-body">Audio generated</p>
                     <p className="text-xs text-gray-400">{lang.flag} {lang.label} · {audioFormat.toUpperCase()}</p>
                     {/* Native browser audio bar */}
                     <audio
@@ -240,7 +233,7 @@ export default function TextToSpeechPage() {
                   <button
                     onClick={downloadAudio}
                     title="Download audio"
-                    className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-purple-200 text-purple-600 hover:bg-purple-100 transition shrink-0"
+                    className="w-10 h-10 flex items-center justify-center rounded-full border-2 border-sg-line text-sg-teal hover:bg-sg-teal-soft transition shrink-0"
                   >
                     <Download className="w-5 h-5" />
                   </button>
@@ -256,20 +249,20 @@ export default function TextToSpeechPage() {
               { icon: '🤖', title: 'AI generates audio', desc: 'Microsoft Neural voices (edge-tts)' },
               { icon: '🔊', title: 'Play & download', desc: 'Listen instantly, save as MP3' },
             ].map((s, i) => (
-              <div key={i} className="bg-white rounded-xl p-4 shadow-sm border border-gray-100">
+              <div key={i} className="bg-white rounded-xl p-4 shadow-sm border border-sg-line">
                 <div className="text-3xl mb-2">{s.icon}</div>
                 <p className="font-semibold text-gray-800">{s.title}</p>
-                <p className="text-gray-500 text-xs mt-1">{s.desc}</p>
+                <p className="text-sg-muted text-xs mt-1">{s.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Voice-to-text note */}
-          <div className="mt-6 bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex items-start gap-3">
-            <Mic className="w-5 h-5 text-indigo-500 mt-0.5 shrink-0" />
+          <div className="mt-6 bg-sg-teal-soft border border-sg-line rounded-xl p-4 flex items-start gap-3">
+            <Mic className="w-5 h-5 text-sg-teal mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-indigo-800">Voice to Text coming soon</p>
-              <p className="text-xs text-indigo-600 mt-0.5">
+              <p className="text-sm font-medium text-sg-ink">Voice to Text coming soon</p>
+              <p className="text-xs text-sg-teal mt-0.5">
                 Speech recognition (Arabic / EN / FR / DE) powered by OpenAI Whisper — in development.
               </p>
             </div>

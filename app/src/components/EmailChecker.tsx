@@ -39,11 +39,11 @@ export default function EmailChecker() {
     <div className="w-full max-w-2xl mx-auto p-6">
       <div className="bg-white rounded-lg shadow-lg p-8">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">Email Checker</h1>
-        <p className="text-gray-600 mb-6">Validate email addresses with comprehensive checks</p>
+        <p className="text-sg-muted mb-6">Validate email addresses with comprehensive checks</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-sg-body mb-2">
               Email Address
             </label>
             <input
@@ -53,7 +53,7 @@ export default function EmailChecker() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="example@domain.com"
               required
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition text-gray-800"
+              className="w-full px-4 py-2 border border-sg-line rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition text-gray-800"
             />
           </div>
 
@@ -63,9 +63,9 @@ export default function EmailChecker() {
               id="checkSmtp"
               checked={checkSmtp}
               onChange={(e) => setCheckSmtp(e.target.checked)}
-              className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded"
+              className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-sg-line rounded"
             />
-            <label htmlFor="checkSmtp" className="ml-2 block text-sm text-gray-700">
+            <label htmlFor="checkSmtp" className="ml-2 block text-sm text-sg-body">
               Perform SMTP verification (slower but more thorough)
             </label>
           </div>
@@ -88,24 +88,24 @@ export default function EmailChecker() {
 
         {result && (
           <div className="mt-6 space-y-4">
-            <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+            <div className="p-4 bg-sg-soft border border-sg-line rounded-lg">
               <h3 className="font-semibold text-gray-800 mb-3">Validation Results</h3>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-700">Email:</span>
-                  <span className="font-medium text-gray-900">{result.email}</span>
+                  <span className="text-sg-body">Email:</span>
+                  <span className="font-medium text-sg-ink">{result.email}</span>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-700">Syntax Valid:</span>
+                  <span className="text-sg-body">Syntax Valid:</span>
                   <span className={`font-semibold ${getStatusColor(result.is_valid_syntax)}`}>
                     {getStatusIcon(result.is_valid_syntax)} {result.is_valid_syntax ? 'Yes' : 'No'}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-700">DNS Valid:</span>
+                  <span className="text-sg-body">DNS Valid:</span>
                   <span className={`font-semibold ${getStatusColor(result.is_valid_dns)}`}>
                     {getStatusIcon(result.is_valid_dns)} {result.is_valid_dns ? 'Yes' : 'No'}
                   </span>
@@ -113,7 +113,7 @@ export default function EmailChecker() {
 
                 {checkSmtp && (
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-700">SMTP Valid:</span>
+                    <span className="text-sg-body">SMTP Valid:</span>
                     <span className={`font-semibold ${getStatusColor(result.is_valid_smtp)}`}>
                       {getStatusIcon(result.is_valid_smtp)} {result.is_valid_smtp ? 'Yes' : 'No'}
                     </span>
@@ -121,16 +121,16 @@ export default function EmailChecker() {
                 )}
 
                 <div className="flex items-center justify-between">
-                  <span className="text-gray-700">Disposable:</span>
+                  <span className="text-sg-body">Disposable:</span>
                   <span className={`font-semibold ${getStatusColor(!result.is_disposable)}`}>
                     {getStatusIcon(!result.is_disposable)} {result.is_disposable ? 'Yes' : 'No'}
                   </span>
                 </div>
 
                 {result.mx_records && result.mx_records.length > 0 && (
-                  <div className="pt-2 border-t border-gray-200">
-                    <span className="text-gray-700 font-medium">MX Records:</span>
-                    <ul className="mt-1 ml-4 text-sm text-gray-600 space-y-1">
+                  <div className="pt-2 border-t border-sg-line">
+                    <span className="text-sg-body font-medium">MX Records:</span>
+                    <ul className="mt-1 ml-4 text-sm text-sg-muted space-y-1">
                       {result.mx_records.map((record, index) => (
                         <li key={index} className="list-disc">{record}</li>
                       ))}
@@ -154,9 +154,9 @@ export default function EmailChecker() {
               </div>
 
               {result.details && (
-                <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                  <p className="text-sm font-medium text-blue-800 mb-2">Detailed Information:</p>
-                  <ul className="text-sm text-blue-700 space-y-1">
+                <div className="mt-4 p-3 bg-sg-teal-soft border border-sg-line rounded-lg">
+                  <p className="text-sm font-medium text-sg-ink mb-2">Detailed Information:</p>
+                  <ul className="text-sm text-sg-teal space-y-1">
                     <li><strong>Syntax:</strong> {result.details.syntax}</li>
                     <li><strong>DNS:</strong> {result.details.dns}</li>
                     {result.details.smtp && <li><strong>SMTP:</strong> {result.details.smtp}</li>}

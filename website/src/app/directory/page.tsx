@@ -44,7 +44,7 @@ function StarDisplay({ rating, count }: { rating: number | null; count: number }
           />
         ))}
       </div>
-      <span className="text-sm text-gray-500">
+      <span className="text-sm text-sg-muted">
         {rating ? `${rating}/5` : 'No reviews'} {count > 0 && `(${count})`}
       </span>
     </div>
@@ -92,27 +92,27 @@ function SiteCard({ site, onReviewAdded }: { site: Site; onReviewAdded: (siteId:
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+    <div className="bg-white rounded-2xl border border-sg-line shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
       {/* Image */}
       {site.image_url ? (
-        <div className="h-40 overflow-hidden bg-gray-50">
+        <div className="h-40 overflow-hidden bg-sg-soft">
           <img src={site.image_url} alt={site.name} className="w-full h-full object-cover" />
         </div>
       ) : (
-        <div className="h-40 bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center">
-          <Globe className="w-12 h-12 text-indigo-300" />
+        <div className="h-40 bg-sg-teal-soft flex items-center justify-center">
+          <Globe className="w-12 h-12 text-sg-muted" />
         </div>
       )}
 
       <div className="p-5 flex flex-col flex-1 gap-3">
         {/* Name + link */}
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold text-gray-900 text-lg leading-tight">{site.name}</h3>
+          <h3 className="font-semibold text-sg-ink text-lg leading-tight">{site.name}</h3>
           <a
             href={site.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 text-indigo-600 hover:text-indigo-800 mt-0.5"
+            className="shrink-0 text-sg-teal hover:text-sg-teal-dark mt-0.5"
             title="Visit site"
           >
             <ExternalLink className="w-4 h-4" />
@@ -120,7 +120,7 @@ function SiteCard({ site, onReviewAdded }: { site: Site; onReviewAdded: (siteId:
         </div>
 
         {/* Description */}
-        <p className="text-sm text-gray-600 line-clamp-3 flex-1">{site.description}</p>
+        <p className="text-sm text-sg-muted line-clamp-3 flex-1">{site.description}</p>
 
         {/* Stars */}
         <StarDisplay rating={site.avg_rating} count={site.review_count} />
@@ -129,14 +129,14 @@ function SiteCard({ site, onReviewAdded }: { site: Site; onReviewAdded: (siteId:
         <div className="flex gap-2 mt-auto pt-1">
           <button
             onClick={() => setShowReviewForm(!showReviewForm)}
-            className="flex-1 text-sm font-medium bg-indigo-600 text-white rounded-lg px-3 py-2 hover:bg-indigo-700 transition-colors"
+            className="flex-1 text-sm font-medium bg-sg-teal text-white rounded-lg px-3 py-2 hover:bg-sg-teal-dark transition-colors"
           >
             {showReviewForm ? 'Cancel' : 'Leave a Review'}
           </button>
           {site.review_count > 0 && (
             <button
               onClick={() => setShowReviews(!showReviews)}
-              className="text-sm font-medium text-gray-600 border border-gray-200 rounded-lg px-3 py-2 hover:bg-gray-50 transition-colors flex items-center gap-1"
+              className="text-sm font-medium text-sg-muted border border-sg-line rounded-lg px-3 py-2 hover:bg-sg-soft transition-colors flex items-center gap-1"
             >
               Reviews {showReviews ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
@@ -147,34 +147,34 @@ function SiteCard({ site, onReviewAdded }: { site: Site; onReviewAdded: (siteId:
         {showReviewForm && (
           <form onSubmit={handleReviewSubmit} className="border-t pt-3 mt-1 flex flex-col gap-3">
             <div>
-              <label className="text-xs font-medium text-gray-700 block mb-1.5">Rating *</label>
+              <label className="text-xs font-medium text-sg-body block mb-1.5">Rating *</label>
               <StarPicker value={rating} onChange={setRating} />
             </div>
             <div>
-              <label className="text-xs font-medium text-gray-700 block mb-1">Your name</label>
+              <label className="text-xs font-medium text-sg-body block mb-1">Your name</label>
               <input
                 type="text"
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder="Anonymous"
-                className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-sm border border-sg-line rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sg-teal"
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-gray-700 block mb-1">Comment</label>
+              <label className="text-xs font-medium text-sg-body block mb-1">Comment</label>
               <textarea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Share your experience..."
                 rows={3}
-                className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                className="w-full text-sm border border-sg-line rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sg-teal resize-none"
               />
             </div>
             {error && <p className="text-xs text-red-600">{error}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full text-sm font-medium bg-indigo-600 text-white rounded-lg px-3 py-2 hover:bg-indigo-700 disabled:opacity-60 transition-colors"
+              className="w-full text-sm font-medium bg-sg-teal text-white rounded-lg px-3 py-2 hover:bg-sg-teal-dark disabled:opacity-60 transition-colors"
             >
               {submitting ? 'Submitting…' : 'Submit Review'}
             </button>
@@ -185,7 +185,7 @@ function SiteCard({ site, onReviewAdded }: { site: Site; onReviewAdded: (siteId:
         {showReviews && site.reviews.length > 0 && (
           <div className="border-t pt-3 mt-1 flex flex-col gap-3">
             {site.reviews.map((r) => (
-              <div key={r.id} className="bg-gray-50 rounded-lg p-3">
+              <div key={r.id} className="bg-sg-soft rounded-lg p-3">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-medium text-gray-800">{r.author_name}</span>
                   <div className="flex">
@@ -194,7 +194,7 @@ function SiteCard({ site, onReviewAdded }: { site: Site; onReviewAdded: (siteId:
                     ))}
                   </div>
                 </div>
-                {r.comment && <p className="text-xs text-gray-600">{r.comment}</p>}
+                {r.comment && <p className="text-xs text-sg-muted">{r.comment}</p>}
               </div>
             ))}
           </div>
@@ -259,17 +259,17 @@ export default function DirectoryPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gray-50">
+      <main className="min-h-screen bg-sg-bg">
         {/* Hero */}
-        <section className="bg-white border-b border-gray-100 pt-24 pb-10 px-4">
+        <section className="border-b border-sg-line pt-24 pb-10 px-4">
           <div className="max-w-5xl mx-auto text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Web Directory</h1>
-            <p className="text-lg text-gray-500 max-w-xl mx-auto">
+            <h1 className="text-4xl font-bold text-sg-ink mb-3">Web Directory</h1>
+            <p className="text-lg text-sg-muted max-w-xl mx-auto">
               Discover and share great websites. Submit yours and leave honest reviews — no sign-up required.
             </p>
             <button
               onClick={() => setShowAddForm(!showAddForm)}
-              className="mt-6 inline-flex items-center gap-2 bg-indigo-600 text-white font-semibold rounded-xl px-6 py-3 hover:bg-indigo-700 transition-colors"
+              className="mt-6 inline-flex items-center gap-2 bg-sg-teal text-white font-semibold rounded-xl px-6 py-3 hover:bg-sg-teal-dark transition-colors"
             >
               <Plus className="w-5 h-5" />
               {showAddForm ? 'Cancel' : 'Add Your Website'}
@@ -287,49 +287,49 @@ export default function DirectoryPage() {
 
           {/* Add Site Form */}
           {showAddForm && (
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+            <div className="bg-white rounded-2xl border border-sg-line shadow-sm p-6">
               <div className="flex items-center justify-between mb-5">
-                <h2 className="text-xl font-semibold text-gray-900">Submit a Website</h2>
-                <button onClick={() => setShowAddForm(false)} className="text-gray-400 hover:text-gray-600">
+                <h2 className="text-xl font-semibold text-sg-ink">Submit a Website</h2>
+                <button onClick={() => setShowAddForm(false)} className="text-gray-400 hover:text-sg-muted">
                   <X className="w-5 h-5" />
                 </button>
               </div>
               <form onSubmit={handleAddSite} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-700 block mb-1.5">Site Name *</label>
+                  <label className="text-sm font-medium text-sg-body block mb-1.5">Site Name *</label>
                   <input
                     required
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="My Awesome Website"
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    className="w-full border border-sg-line rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sg-teal text-sm"
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-700 block mb-1.5">URL *</label>
+                  <label className="text-sm font-medium text-sg-body block mb-1.5">URL *</label>
                   <input
                     required
                     type="url"
                     value={form.url}
                     onChange={(e) => setForm({ ...form, url: e.target.value })}
                     placeholder="https://example.com"
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    className="w-full border border-sg-line rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sg-teal text-sm"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm font-medium text-gray-700 block mb-1.5">Description *</label>
+                  <label className="text-sm font-medium text-sg-body block mb-1.5">Description *</label>
                   <textarea
                     required
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                     placeholder="What makes your website special?"
                     rows={3}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm resize-none"
+                    className="w-full border border-sg-line rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sg-teal text-sm resize-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="text-sm font-medium text-gray-700 block mb-1.5">
+                  <label className="text-sm font-medium text-sg-body block mb-1.5">
                     Image URL <span className="text-gray-400 font-normal">(optional)</span>
                   </label>
                   <input
@@ -337,7 +337,7 @@ export default function DirectoryPage() {
                     value={form.image_url}
                     onChange={(e) => setForm({ ...form, image_url: e.target.value })}
                     placeholder="https://example.com/screenshot.png"
-                    className="w-full border border-gray-200 rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    className="w-full border border-sg-line rounded-lg px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-sg-teal text-sm"
                   />
                 </div>
                 {error && <p className="sm:col-span-2 text-sm text-red-600">{error}</p>}
@@ -345,7 +345,7 @@ export default function DirectoryPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="bg-indigo-600 text-white font-semibold rounded-xl px-6 py-2.5 hover:bg-indigo-700 disabled:opacity-60 transition-colors text-sm"
+                    className="bg-sg-teal text-white font-semibold rounded-xl px-6 py-2.5 hover:bg-sg-teal-dark disabled:opacity-60 transition-colors text-sm"
                   >
                     {submitting ? 'Submitting…' : 'Submit Website'}
                   </button>
@@ -358,7 +358,7 @@ export default function DirectoryPage() {
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="bg-white rounded-2xl border border-gray-100 h-72 animate-pulse" />
+                <div key={i} className="bg-white rounded-2xl border border-sg-line h-72 animate-pulse" />
               ))}
             </div>
           ) : sites.length === 0 ? (

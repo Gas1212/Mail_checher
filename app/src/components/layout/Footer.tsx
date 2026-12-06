@@ -33,7 +33,7 @@ export default function Footer() {
           {/* Column 1: Brand */}
           <div>
             <div className="flex items-center space-x-2 mb-4">
-              <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-sg-teal rounded-lg flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <span className="font-bold text-white text-xl">Sugesto</span>
@@ -49,7 +49,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               {footerLinks.product.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-indigo-400 transition-colors">
+                  <Link href={link.href} className="hover:text-sg-muted transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -63,7 +63,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               {footerLinks.company.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-indigo-400 transition-colors">
+                  <Link href={link.href} className="hover:text-sg-muted transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -77,7 +77,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               {footerLinks.legal.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:text-indigo-400 transition-colors">
+                  <Link href={link.href} className="hover:text-sg-muted transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -99,7 +99,7 @@ export default function Footer() {
                 <a
                   key={social.label}
                   href={social.href}
-                  className="text-gray-400 hover:text-indigo-400 transition-colors"
+                  className="text-gray-400 hover:text-sg-muted transition-colors"
                   aria-label={social.label}
                 >
                   <Icon className="w-5 h-5" />

@@ -57,15 +57,15 @@ export default function TXTChecker() {
         </CardHeader>
         <CardContent className="space-y-3">
           {records.map((record: any, i: number) => (
-            <div key={i} className="p-3 bg-gray-50 rounded-lg">
+            <div key={i} className="p-3 bg-sg-soft rounded-lg">
               <div className="flex items-center space-x-2 mb-2">
                 {getIconForType(record.type)}
                 <span className="font-semibold text-sm">{record.type}</span>
                 {record.description && (
-                  <span className="text-xs text-gray-600">- {record.description}</span>
+                  <span className="text-xs text-sg-muted">- {record.description}</span>
                 )}
               </div>
-              <code className="block text-xs bg-white p-2 rounded border border-gray-200 break-all">
+              <code className="block text-xs bg-white p-2 rounded border border-sg-line break-all">
                 {record.record}
               </code>
             </div>
@@ -122,29 +122,29 @@ export default function TXTChecker() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-3 bg-blue-50 rounded-lg">
-                  <p className="text-2xl font-bold text-blue-600">
+                <div className="text-center p-3 bg-sg-teal-soft rounded-lg">
+                  <p className="text-2xl font-bold text-sg-teal">
                     {result.spf_records?.length || 0}
                   </p>
-                  <p className="text-sm text-gray-600">SPF Records</p>
+                  <p className="text-sm text-sg-muted">SPF Records</p>
                 </div>
                 <div className="text-center p-3 bg-green-50 rounded-lg">
                   <p className="text-2xl font-bold text-green-600">
                     {result.dmarc_records?.length || 0}
                   </p>
-                  <p className="text-sm text-gray-600">DMARC Records</p>
+                  <p className="text-sm text-sg-muted">DMARC Records</p>
                 </div>
-                <div className="text-center p-3 bg-purple-50 rounded-lg">
-                  <p className="text-2xl font-bold text-purple-600">
+                <div className="text-center p-3 bg-sg-teal-soft rounded-lg">
+                  <p className="text-2xl font-bold text-sg-teal">
                     {result.dkim_records?.length || 0}
                   </p>
-                  <p className="text-sm text-gray-600">DKIM Records</p>
+                  <p className="text-sm text-sg-muted">DKIM Records</p>
                 </div>
                 <div className="text-center p-3 bg-orange-50 rounded-lg">
                   <p className="text-2xl font-bold text-orange-600">
                     {result.verification_records?.length || 0}
                   </p>
-                  <p className="text-sm text-gray-600">Verification</p>
+                  <p className="text-sm text-sg-muted">Verification</p>
                 </div>
               </div>
             </CardContent>
@@ -153,7 +153,7 @@ export default function TXTChecker() {
           {renderRecordCategory(
             'SPF Records',
             result.spf_records,
-            <Shield className="w-5 h-5 text-blue-600" />,
+            <Shield className="w-5 h-5 text-sg-teal" />,
             'blue'
           )}
 
@@ -167,7 +167,7 @@ export default function TXTChecker() {
           {renderRecordCategory(
             'DKIM Records',
             result.dkim_records,
-            <Key className="w-5 h-5 text-purple-600" />,
+            <Key className="w-5 h-5 text-sg-teal" />,
             'purple'
           )}
 
@@ -181,7 +181,7 @@ export default function TXTChecker() {
           {renderRecordCategory(
             'Other TXT Records',
             result.other_records,
-            <FileType className="w-5 h-5 text-gray-600" />,
+            <FileType className="w-5 h-5 text-sg-muted" />,
             'gray'
           )}
 

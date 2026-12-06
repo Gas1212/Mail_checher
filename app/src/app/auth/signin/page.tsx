@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Logo from '@/components/ui/Logo';
 import { useRouter } from 'next/navigation';
 import { LogIn } from 'lucide-react';
 import Button from '@/components/ui/Button';
@@ -51,20 +52,18 @@ export default function SignInPage() {
 
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-sg-bg px-4">
       <div className="max-w-md w-full">
         {/* Logo */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
+            <h1 className="inline-flex"><Logo size="lg" showText /></h1>
           </Link>
-          <p className="text-gray-600 mt-2">Sign in to your account</p>
+          <p className="text-sg-muted mt-2">Sign in to your account</p>
         </div>
 
         {/* Sign In Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="rounded-mod border border-sg-line bg-white p-6 shadow-mod sm:p-8">
           {error && (
             <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
               {error}
@@ -92,10 +91,10 @@ export default function SignInPage() {
 
             <div className="flex items-center justify-between text-sm">
               <label className="flex items-center">
-                <input type="checkbox" className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
-                <span className="ml-2 text-gray-600">Remember me</span>
+                <input type="checkbox" className="rounded border-sg-line text-sg-teal focus:ring-sg-teal" />
+                <span className="ml-2 text-sg-muted">Remember me</span>
               </label>
-              <Link href="/auth/forgot-password" className="text-indigo-600 hover:text-indigo-700 font-medium">
+              <Link href="/auth/forgot-password" className="text-sg-teal hover:text-sg-teal-dark font-medium">
                 Forgot password?
               </Link>
             </div>
@@ -109,10 +108,10 @@ export default function SignInPage() {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300"></div>
+              <div className="w-full border-t border-sg-line"></div>
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white text-gray-500">Or continue with</span>
+              <span className="px-4 bg-white text-sg-muted">Or continue with</span>
             </div>
           </div>
 
@@ -120,17 +119,17 @@ export default function SignInPage() {
           <GoogleAuthButton mode="signin" />
 
           {/* Sign Up Link */}
-          <p className="mt-6 text-center text-sm text-gray-600">
+          <p className="mt-6 text-center text-sm text-sg-muted">
             Don&apos;t have an account?{' '}
-            <Link href="/auth/signup" className="text-indigo-600 hover:text-indigo-700 font-semibold">
+            <Link href="/auth/signup" className="text-sg-teal hover:text-sg-teal-dark font-semibold">
               Sign up for free
             </Link>
           </p>
         </div>
 
         {/* Back to Home */}
-        <p className="mt-6 text-center text-sm text-gray-500">
-          <Link href="/" className="hover:text-gray-700">
+        <p className="mt-6 text-center text-sm text-sg-muted">
+          <Link href="/" className="hover:text-sg-body">
             ← Back to home
           </Link>
         </p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Logo from '@/components/ui/Logo';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 
@@ -50,30 +51,28 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-purple-50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-sg-bg px-4">
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
           <Link href="/" className="inline-block">
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-              Sugesto
-            </h1>
+            <h1 className="inline-flex"><Logo size="lg" showText /></h1>
           </Link>
-          <p className="text-gray-600 mt-2">Choose a new password</p>
+          <p className="text-sg-muted mt-2">Choose a new password</p>
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="rounded-mod border border-sg-line bg-white p-6 shadow-mod sm:p-8">
           {success ? (
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">Password changed</h2>
-              <p className="text-gray-600 mb-6">You can now sign in with your new password.</p>
-              <Link href="/auth/signin" className="text-indigo-600 hover:text-indigo-700 font-medium">
+              <h2 className="text-2xl font-bold text-sg-ink mb-2">Password changed</h2>
+              <p className="text-sg-muted mb-6">You can now sign in with your new password.</p>
+              <Link href="/auth/signin" className="text-sg-teal hover:text-sg-teal-dark font-medium">
                 Sign in
               </Link>
             </div>
           ) : token === '' ? (
             <div className="text-center">
-              <p className="text-gray-600 mb-6">This link is incomplete. Please request a new one.</p>
-              <Link href="/auth/forgot-password" className="text-indigo-600 hover:text-indigo-700 font-medium">
+              <p className="text-sg-muted mb-6">This link is incomplete. Please request a new one.</p>
+              <Link href="/auth/forgot-password" className="text-sg-teal hover:text-sg-teal-dark font-medium">
                 Request a new link
               </Link>
             </div>
@@ -111,7 +110,7 @@ export default function ResetPasswordPage() {
               </form>
 
               <div className="mt-6 text-center">
-                <Link href="/auth/forgot-password" className="text-sm text-indigo-600 hover:text-indigo-700 font-medium">
+                <Link href="/auth/forgot-password" className="text-sm text-sg-teal hover:text-sg-teal-dark font-medium">
                   Request a new link
                 </Link>
               </div>

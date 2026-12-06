@@ -1,26 +1,20 @@
 'use client';
 
 import HeaderAnalyzer from '@/components/tools/HeaderAnalyzer';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
+import { AppShell } from '@/components/layout/Sidebar';
 
 export default function HeaderAnalyzerPage() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1 py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
+    <AppShell>
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-4xl">
           <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Email Header Analyzer</h1>
-            <p className="text-gray-600">
-              Analyze email headers for security threats and authentication results.
-              Check SPF, DKIM, DMARC status and detect potential email spoofing.
-            </p>
+            <h1 className="mb-2 text-[28px] font-semibold leading-tight tracking-[-0.025em] text-sg-ink sm:text-[36px]">Email Header Analyzer</h1>
+            <p className="text-sg-muted">Analyze email headers for security threats and authentication results. Check SPF, DKIM, DMARC status and detect potential email spoofing.</p>
           </div>
           <HeaderAnalyzer />
         </div>
       </main>
-      <Footer />
-    </div>
+    </AppShell>
   );
 }

@@ -11,6 +11,7 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
+import ToolHero from '@/components/tools/ToolHero'
 
 type ContentType =
   | 'product-title'
@@ -173,6 +174,11 @@ export default function ContentGeneratorPage() {
     });
 
     const data = await response.json();
+    // 3 free tries are also counted on the server: after them, sign in (25 credits per use)
+    if (response.status === 402) {
+      setShowUpgradeModal(true);
+      throw new Error(data.error || 'You have used your 3 free tries. Sign in to continue: each generation uses 25 credits.');
+    }
     if (!response.ok || !data.success) throw new Error(data.error || 'Failed to generate content');
 
     const hasTrialsLeft = consumeTrial();
@@ -215,8 +221,8 @@ export default function ContentGeneratorPage() {
 
   const getCategoryBadgeColor = (category: string) => {
     switch (category) {
-      case 'product': return 'bg-blue-100 text-blue-800';
-      case 'social': return 'bg-purple-100 text-purple-800';
+      case 'product': return 'bg-sg-teal-soft text-sg-ink';
+      case 'social': return 'bg-sg-teal-soft text-sg-ink';
       case 'email': return 'bg-green-100 text-green-800';
       default: return 'bg-gray-100 text-gray-800';
     }
@@ -227,20 +233,10 @@ export default function ContentGeneratorPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pt-16">
+      <main className="min-h-screen bg-sg-bg pt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
           {/* Header */}
-          <div className="text-center mb-8 sm:mb-12">
-            <div className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl sm:rounded-2xl mb-4 sm:mb-6">
-              <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
-            </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4 px-2">
-              AI Content Generator
-            </h1>
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Generate professional marketing content with AI. Product descriptions, social media posts, and email content in seconds.
-            </p>
-          </div>
+          <ToolHero bare icon={<Sparkles />} title="AI Content Generator" subtitle={<>Generate professional marketing content with AI. Product descriptions, social media posts, and email content in seconds.</>} />
 
           {/* Provider Selection */}
           <div className="mb-6 sm:mb-8">
@@ -250,17 +246,17 @@ export default function ContentGeneratorPage() {
                 onClick={() => setProvider('sugesto')}
                 className={`p-4 rounded-xl border-2 text-left transition-all ${
                   provider === 'sugesto'
-                    ? 'border-indigo-500 bg-indigo-50'
-                    : 'border-gray-200 hover:border-indigo-200 bg-white'
+                    ? 'border-sg-teal bg-sg-teal-soft'
+                    : 'border-sg-line hover:border-sg-line bg-white'
                 }`}
               >
                 <div className="flex items-center gap-3 mb-2">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${provider === 'sugesto' ? 'bg-indigo-500' : 'bg-gray-200'}`}>
-                    <Sparkles className={`w-4 h-4 ${provider === 'sugesto' ? 'text-white' : 'text-gray-500'}`} />
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${provider === 'sugesto' ? 'bg-sg-teal' : 'bg-gray-200'}`}>
+                    <Sparkles className={`w-4 h-4 ${provider === 'sugesto' ? 'text-white' : 'text-sg-muted'}`} />
                   </div>
                   <div>
-                    <p className={`font-semibold text-sm ${provider === 'sugesto' ? 'text-indigo-900' : 'text-gray-900'}`}>Sugesto AI</p>
-                    <p className="text-xs text-gray-500">No setup needed</p>
+                    <p className={`font-semibold text-sm ${provider === 'sugesto' ? 'text-sg-ink' : 'text-sg-ink'}`}>Sugesto AI</p>
+                    <p className="text-xs text-sg-muted">No setup needed</p>
                   </div>
                   {!isLoading && (
                     <Badge variant={hasExceededLimit ? 'error' : 'default'} className="ml-auto text-xs">
@@ -268,7 +264,7 @@ export default function ContentGeneratorPage() {
                     </Badge>
                   )}
                 </div>
-                <p className="text-xs text-gray-500 flex items-center gap-1">
+                <p className="text-xs text-sg-muted flex items-center gap-1">
                   <Lock className="w-3 h-3" /> Limited free usage
                 </p>
               </button>
@@ -279,20 +275,20 @@ export default function ContentGeneratorPage() {
                 className={`p-4 rounded-xl border-2 text-left transition-all ${
                   provider === 'groq'
                     ? 'border-green-500 bg-green-50'
-                    : 'border-gray-200 hover:border-green-200 bg-white'
+                    : 'border-sg-line hover:border-green-200 bg-white'
                 }`}
               >
                 <div className="flex items-center gap-3 mb-2">
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${provider === 'groq' ? 'bg-green-500' : 'bg-gray-200'}`}>
-                    <Zap className={`w-4 h-4 ${provider === 'groq' ? 'text-white' : 'text-gray-500'}`} />
+                    <Zap className={`w-4 h-4 ${provider === 'groq' ? 'text-white' : 'text-sg-muted'}`} />
                   </div>
                   <div>
-                    <p className={`font-semibold text-sm ${provider === 'groq' ? 'text-green-900' : 'text-gray-900'}`}>Groq API</p>
-                    <p className="text-xs text-gray-500">Your own API key</p>
+                    <p className={`font-semibold text-sm ${provider === 'groq' ? 'text-green-900' : 'text-sg-ink'}`}>Groq API</p>
+                    <p className="text-xs text-sg-muted">Your own API key</p>
                   </div>
                   <Badge variant="success" className="ml-auto text-xs">Unlimited</Badge>
                 </div>
-                <p className="text-xs text-gray-500 flex items-center gap-1">
+                <p className="text-xs text-sg-muted flex items-center gap-1">
                   <Key className="w-3 h-3" /> Free key at console.groq.com
                 </p>
               </button>
@@ -320,7 +316,7 @@ export default function ContentGeneratorPage() {
                     value={groqApiKey}
                     onChange={(e) => setGroqApiKey(e.target.value)}
                     placeholder="gsk_..."
-                    className="flex-1 px-3 py-2 text-sm border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white text-gray-900 placeholder:text-gray-400"
+                    className="flex-1 px-3 py-2 text-sm border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white text-sg-ink placeholder:text-gray-400"
                   />
                   <button
                     onClick={() => setShowApiKey(!showApiKey)}
@@ -341,7 +337,7 @@ export default function ContentGeneratorPage() {
             <div className="lg:col-span-1">
               <Card>
                 <CardContent>
-                  <h3 className="font-semibold text-gray-900 mb-3 sm:mb-4 text-sm sm:text-base">Content Type</h3>
+                  <h3 className="font-semibold text-sg-ink mb-3 sm:mb-4 text-sm sm:text-base">Content Type</h3>
                   <div className="space-y-1.5 sm:space-y-2">
                     {contentTypes.map((type) => (
                       <button
@@ -350,24 +346,24 @@ export default function ContentGeneratorPage() {
                         disabled={isDisabled}
                         className={`w-full text-left p-2.5 sm:p-3 rounded-lg border transition-all ${
                           selectedType === type.id
-                            ? 'border-indigo-500 bg-indigo-50'
-                            : 'border-gray-200 hover:border-indigo-200 hover:bg-gray-50'
+                            ? 'border-sg-teal bg-sg-teal-soft'
+                            : 'border-sg-line hover:border-sg-line hover:bg-sg-soft'
                         } ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
                       >
                         <div className="flex items-start space-x-2 sm:space-x-3">
-                          <div className={`mt-0.5 flex-shrink-0 ${selectedType === type.id ? 'text-indigo-600' : 'text-gray-400'}`}>
+                          <div className={`mt-0.5 flex-shrink-0 ${selectedType === type.id ? 'text-sg-teal' : 'text-gray-400'}`}>
                             {type.icon}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between mb-0.5">
-                              <p className={`text-xs sm:text-sm font-medium ${selectedType === type.id ? 'text-indigo-900' : 'text-gray-900'}`}>
+                              <p className={`text-xs sm:text-sm font-medium ${selectedType === type.id ? 'text-sg-ink' : 'text-sg-ink'}`}>
                                 {type.name}
                               </p>
                               <span className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded ml-1 flex-shrink-0 ${getCategoryBadgeColor(type.category)}`}>
                                 {type.category}
                               </span>
                             </div>
-                            <p className="text-[10px] sm:text-xs text-gray-500">{type.description}</p>
+                            <p className="text-[10px] sm:text-xs text-sg-muted">{type.description}</p>
                           </div>
                         </div>
                       </button>
@@ -381,7 +377,7 @@ export default function ContentGeneratorPage() {
             <div className="lg:col-span-2 space-y-4 sm:space-y-6">
               <Card>
                 <CardContent>
-                  <h3 className="font-semibold text-gray-900 mb-3 sm:mb-4 text-sm sm:text-base">Content Details</h3>
+                  <h3 className="font-semibold text-sg-ink mb-3 sm:mb-4 text-sm sm:text-base">Content Details</h3>
                   <div className="space-y-3 sm:space-y-4">
                     {selectedType !== 'email-body' && (
                       <Input
@@ -395,14 +391,14 @@ export default function ContentGeneratorPage() {
                     )}
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Key Features (optional)</label>
+                      <label className="block text-sm font-medium text-sg-body mb-2">Key Features (optional)</label>
                       <textarea
                         value={productFeatures}
                         onChange={(e) => setProductFeatures(e.target.value)}
                         placeholder="Real-time validation, bulk checking, API access..."
                         disabled={isDisabled}
                         rows={2}
-                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-900 placeholder:text-gray-400 bg-white disabled:opacity-50"
+                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent text-sg-ink placeholder:text-gray-400 bg-white disabled:opacity-50"
                       />
                     </div>
 
@@ -417,12 +413,12 @@ export default function ContentGeneratorPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Tone</label>
+                        <label className="block text-sm font-medium text-sg-body mb-2">Tone</label>
                         <select
                           value={tone}
                           onChange={(e) => setTone(e.target.value as ToneType)}
                           disabled={isDisabled}
-                          className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-gray-900 bg-white disabled:opacity-50 min-h-[44px]"
+                          className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal text-sg-ink bg-white disabled:opacity-50 min-h-[44px]"
                         >
                           <option value="professional">Professional</option>
                           <option value="casual">Casual</option>
@@ -431,12 +427,12 @@ export default function ContentGeneratorPage() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                        <label className="block text-sm font-medium text-sg-body mb-2">Language</label>
                         <select
                           value={language}
                           onChange={(e) => setLanguage(e.target.value as LanguageType)}
                           disabled={isDisabled}
-                          className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-gray-900 bg-white disabled:opacity-50 min-h-[44px]"
+                          className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal text-sg-ink bg-white disabled:opacity-50 min-h-[44px]"
                         >
                           <option value="en">English</option>
                           <option value="fr">Français</option>
@@ -445,14 +441,14 @@ export default function ContentGeneratorPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Additional Context (optional)</label>
+                      <label className="block text-sm font-medium text-sg-body mb-2">Additional Context (optional)</label>
                       <textarea
                         value={additionalContext}
                         onChange={(e) => setAdditionalContext(e.target.value)}
                         placeholder="Any additional instructions or context..."
                         disabled={isDisabled}
                         rows={2}
-                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-gray-900 placeholder:text-gray-400 bg-white disabled:opacity-50"
+                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent text-sg-ink placeholder:text-gray-400 bg-white disabled:opacity-50"
                       />
                     </div>
 
@@ -482,11 +478,11 @@ export default function ContentGeneratorPage() {
                       <div className="text-center space-y-2">
                         <button
                           onClick={() => setShowUpgradeModal(true)}
-                          className="text-indigo-600 hover:text-indigo-700 font-medium text-sm"
+                          className="text-sg-teal hover:text-sg-teal-dark font-medium text-sm"
                         >
                           Create a free account to continue →
                         </button>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-sg-muted">
                           Or use your{' '}
                           <button onClick={() => setProvider('groq')} className="text-green-600 hover:text-green-700 font-medium">
                             Groq API key for unlimited access
@@ -500,10 +496,10 @@ export default function ContentGeneratorPage() {
 
               {/* Results */}
               {result && (
-                <Card className="border-2 border-indigo-200">
+                <Card className="border-2 border-sg-line">
                   <CardContent>
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="font-semibold text-gray-900 text-sm sm:text-base">Generated Content</h3>
+                      <h3 className="font-semibold text-sg-ink text-sm sm:text-base">Generated Content</h3>
                       <div className="flex items-center gap-2">
                         {provider === 'groq' && (
                           <Badge variant="success" className="text-xs">Groq</Badge>
@@ -513,10 +509,10 @@ export default function ContentGeneratorPage() {
                         </Button>
                       </div>
                     </div>
-                    <div className="p-3 sm:p-4 bg-gray-50 rounded-lg mb-3 sm:mb-4">
-                      <p className="text-sm sm:text-base text-gray-900 whitespace-pre-wrap">{result.content}</p>
+                    <div className="p-3 sm:p-4 bg-sg-soft rounded-lg mb-3 sm:mb-4">
+                      <p className="text-sm sm:text-base text-sg-ink whitespace-pre-wrap">{result.content}</p>
                     </div>
-                    <div className="flex items-center justify-between text-xs text-gray-500">
+                    <div className="flex items-center justify-between text-xs text-sg-muted">
                       <div className="flex items-center space-x-3">
                         <span>{result.metadata.character_count} chars</span>
                         <span className="capitalize">{result.metadata.tone}</span>
@@ -533,27 +529,27 @@ export default function ContentGeneratorPage() {
           {/* Info Section */}
           <Card className="mt-6 sm:mt-8">
             <CardContent>
-              <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-4">How It Works</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-sm text-gray-600">
+              <h3 className="text-base sm:text-lg font-semibold text-sg-ink mb-4">How It Works</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-sm text-sg-muted">
                 <div>
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
-                    <span className="text-indigo-600 font-bold">1</span>
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-sg-teal-soft rounded-lg flex items-center justify-center mb-3">
+                    <span className="text-sg-teal font-bold">1</span>
                   </div>
-                  <p className="font-medium text-gray-900 mb-1">Choose your provider</p>
-                  <p className="text-xs sm:text-sm">Use Sugesto AI (3 free tries) or your own Groq API key for unlimited generation</p>
+                  <p className="font-medium text-sg-ink mb-1">Choose your provider</p>
+                  <p className="text-xs sm:text-sm">Use Sugesto AI (3 free tries, then 25 credits per use with an account) or your own Groq API key for unlimited generation</p>
                 </div>
                 <div>
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
-                    <span className="text-indigo-600 font-bold">2</span>
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-sg-teal-soft rounded-lg flex items-center justify-center mb-3">
+                    <span className="text-sg-teal font-bold">2</span>
                   </div>
-                  <p className="font-medium text-gray-900 mb-1">Fill in Details</p>
+                  <p className="font-medium text-sg-ink mb-1">Fill in Details</p>
                   <p className="text-xs sm:text-sm">Enter your product name, features, target audience and tone preferences</p>
                 </div>
                 <div>
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-indigo-100 rounded-lg flex items-center justify-center mb-3">
-                    <span className="text-indigo-600 font-bold">3</span>
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 bg-sg-teal-soft rounded-lg flex items-center justify-center mb-3">
+                    <span className="text-sg-teal font-bold">3</span>
                   </div>
-                  <p className="font-medium text-gray-900 mb-1">Generate & Use</p>
+                  <p className="font-medium text-sg-ink mb-1">Generate & Use</p>
                   <p className="text-xs sm:text-sm">AI generates professional content in seconds. Copy and use it immediately</p>
                 </div>
               </div>

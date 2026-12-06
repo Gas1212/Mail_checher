@@ -135,7 +135,10 @@ def serialize_profile(profile: dict) -> dict:
         'api_calls': profile.get('api_calls', 0),
         'plan_type': profile.get('plan_type', 'free'),
         'credits_remaining': profile.get('credits_remaining', 0),
-        'credits_used': profile.get('credits_used', 0)
+        'credits_used': profile.get('credits_used', 0),
+        'subscription_status': profile.get('subscription_status'),
+        'pro_until': profile['pro_until'].isoformat() if profile.get('pro_until') else None,
+        'can_manage_subscription': bool(profile.get('dodo_customer_id')),
     }
 
 

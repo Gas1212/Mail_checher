@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { ArrowLeftRight, Copy, Check, Languages } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
+import ToolHero from '@/components/tools/ToolHero'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -77,27 +78,20 @@ export default function TranslatorPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-sg-bg">
       <Navbar />
 
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-5xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 rounded-full mb-4">
-              <Languages className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-600">AI translation · 11 Languages</span>
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Multilingual Translator</h1>
-            <p className="text-gray-500 text-lg">Translate text instantly with AI — free, no registration</p>
-          </div>
+          <ToolHero bare icon={<Languages />} title="Multilingual Translator" subtitle={<>Translate text instantly with AI</>} />
 
           {/* Language selector bar */}
           <div className="flex items-center gap-3 mb-6 flex-wrap justify-center">
             <select
               value={sourceKey}
               onChange={e => setSourceKey(e.target.value)}
-              className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-800 font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="px-4 py-2 rounded-lg border border-sg-line bg-white text-gray-800 font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-sg-teal"
             >
               {LANGUAGES.map(l => (
                 <option key={l.key} value={l.key}>{l.flag} {l.label}</option>
@@ -107,15 +101,15 @@ export default function TranslatorPage() {
             <button
               onClick={handleSwap}
               title="Swap languages"
-              className="p-2 rounded-full bg-white border border-gray-200 shadow-sm hover:bg-gray-50 transition"
+              className="p-2 rounded-full bg-white border border-sg-line shadow-sm hover:bg-sg-soft transition"
             >
-              <ArrowLeftRight className="w-5 h-5 text-gray-600" />
+              <ArrowLeftRight className="w-5 h-5 text-sg-muted" />
             </button>
 
             <select
               value={targetKey}
               onChange={e => setTargetKey(e.target.value)}
-              className="px-4 py-2 rounded-lg border border-gray-200 bg-white text-gray-800 font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="px-4 py-2 rounded-lg border border-sg-line bg-white text-gray-800 font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-sg-teal"
             >
               {LANGUAGES.map(l => (
                 <option key={l.key} value={l.key}>{l.flag} {l.label}</option>
@@ -126,9 +120,9 @@ export default function TranslatorPage() {
           {/* Translation box */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Source */}
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm flex flex-col">
-              <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-gray-100">
-                <span className="text-sm font-semibold text-gray-600">{sourceLang.flag} {sourceLang.label}</span>
+            <div className="bg-white rounded-2xl border border-sg-line shadow-sm flex flex-col">
+              <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-sg-line">
+                <span className="text-sm font-semibold text-sg-muted">{sourceLang.flag} {sourceLang.label}</span>
                 <span className="text-xs text-gray-400">{inputText.length}/{MAX_CHARS}</span>
               </div>
               <textarea
@@ -136,16 +130,16 @@ export default function TranslatorPage() {
                 onChange={e => setInputText(e.target.value.slice(0, MAX_CHARS))}
                 placeholder="Enter text to translate…"
                 dir={sourceLang.rtl ? 'rtl' : 'ltr'}
-                className="flex-1 resize-none p-4 text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none rounded-b-2xl min-h-[200px] text-base"
+                className="flex-1 resize-none p-4 text-sg-ink bg-white placeholder:text-gray-400 focus:outline-none rounded-b-2xl min-h-[200px] text-base"
               />
             </div>
 
             {/* Target */}
-            <div className="bg-blue-50 rounded-2xl border border-blue-100 shadow-sm flex flex-col">
-              <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-blue-100">
-                <span className="text-sm font-semibold text-blue-700">{targetLang.flag} {targetLang.label}</span>
+            <div className="bg-sg-teal-soft rounded-2xl border border-sg-line shadow-sm flex flex-col">
+              <div className="flex items-center justify-between px-4 pt-3 pb-2 border-b border-sg-line">
+                <span className="text-sm font-semibold text-sg-teal">{targetLang.flag} {targetLang.label}</span>
                 {translation && (
-                  <button onClick={handleCopy} className="flex items-center gap-1 text-xs text-blue-500 hover:text-blue-700 transition">
+                  <button onClick={handleCopy} className="flex items-center gap-1 text-xs text-sg-teal hover:text-sg-teal-dark transition">
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     {copied ? 'Copied' : 'Copy'}
                   </button>
@@ -178,7 +172,7 @@ export default function TranslatorPage() {
             <button
               onClick={handleTranslate}
               disabled={loading || !inputText.trim()}
-              className="px-8 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
+              className="px-8 py-3 bg-sg-teal hover:bg-sg-teal-dark disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
             >
               {loading ? 'Translating…' : 'Translate'}
             </button>

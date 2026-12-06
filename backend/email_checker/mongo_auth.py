@@ -67,6 +67,10 @@ def verify_token(token: str) -> dict:
         raise Exception('Invalid token')
 
 
+# Monthly credits per plan
+PLAN_CREDITS = {'free': 100, 'pro': 10000}
+
+
 class MongoUserManager:
     """MongoDB user management"""
 
@@ -306,13 +310,34 @@ class MongoUserManager:
             }
         )
 
+    def downgrade_to_free(self, user_id: str):
+        """Back to the free plan: free monthly credits at most"""
+        profile = self.get_user_profile(user_id) or {}
+        self.profiles.update_one(
+            {'user_id': user_id},
+            {
+                '$set': {
+                    'plan_type': 'free',
+                    'credits_remaining': min(profile.get('credits_remaining', 0), PLAN_CREDITS['free']),
+                    'updated_at': datetime.utcnow(),
+                },
+                '$unset': {'pro_until': ''},
+            }
+        )
+
     def reset_monthly_credits(self, user_id: str):
-        """Reset credits to 100 at the beginning of each month"""
+        """Reset credits at the beginning of each month, to the amount of the user's plan"""
         now = datetime.utcnow()
         profile = self.get_user_profile(user_id)
 
         if not profile:
             return
+
+        # Cancelled subscription whose paid period has ended
+        if (profile.get('plan_type') == 'pro' and profile.get('subscription_status') == 'cancelled'
+                and profile.get('pro_until') and profile['pro_until'] <= now):
+            self.downgrade_to_free(user_id)
+            profile = self.get_user_profile(user_id)
 
         # Get last reset date
         last_reset = profile.get('last_credit_reset', profile.get('created_at', now))
@@ -323,7 +348,7 @@ class MongoUserManager:
                 {'user_id': user_id},
                 {
                     '$set': {
-                        'credits_remaining': 100,
+                        'credits_remaining': PLAN_CREDITS.get(profile.get('plan_type'), PLAN_CREDITS['free']),
                         'credits_used': 0,
                         'checks_this_month': 0,
                         'last_credit_reset': now,

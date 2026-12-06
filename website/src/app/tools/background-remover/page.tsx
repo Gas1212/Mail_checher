@@ -5,6 +5,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { Upload, Download, ImageIcon, Loader2, Scissors } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
+import ToolHero from '@/components/tools/ToolHero'
 
 const MAX_SIZE_MB = 5
 const ACCEPTED = 'image/jpeg,image/png,image/webp'
@@ -66,27 +67,20 @@ export default function BackgroundRemoverPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-sg-bg">
       <Navbar />
 
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-pink-50 rounded-full mb-4">
-              <Scissors className="w-4 h-4 text-pink-600" />
-              <span className="text-sm font-medium text-pink-600">BRIA RMBG-1.4 · Runs in your browser</span>
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-3">Background Remover</h1>
-            <p className="text-gray-500 text-lg">Remove backgrounds with AI — get a transparent PNG instantly</p>
-          </div>
+          <ToolHero bare icon={<Scissors />} title="Background Remover" subtitle={<>Remove backgrounds with AI — get a transparent PNG instantly</>} />
 
           {/* Upload zone */}
           <div
             onDrop={handleDrop}
             onDragOver={e => e.preventDefault()}
             onClick={() => !file && inputRef.current?.click()}
-            className={`border-2 border-dashed rounded-2xl p-8 text-center transition mb-6 bg-white ${file ? 'border-pink-200 cursor-default' : 'border-pink-200 cursor-pointer hover:bg-pink-50'}`}
+            className={`border-2 border-dashed rounded-2xl p-8 text-center transition mb-6 bg-white ${file ? 'border-sg-line cursor-default' : 'border-sg-line cursor-pointer hover:bg-sg-teal-soft'}`}
           >
             <input
               ref={inputRef}
@@ -97,17 +91,17 @@ export default function BackgroundRemoverPage() {
             />
             {!file ? (
               <div className="flex flex-col items-center gap-3">
-                <Upload className="w-12 h-12 text-pink-300" />
-                <p className="text-gray-600 font-medium">Drag & drop an image or click to browse</p>
+                <Upload className="w-12 h-12 text-sg-muted" />
+                <p className="text-sg-muted font-medium">Drag & drop an image or click to browse</p>
                 <p className="text-sm text-gray-400">JPEG, PNG, WebP · max {MAX_SIZE_MB} MB</p>
               </div>
             ) : (
               <div className="flex flex-col items-center gap-2">
-                <ImageIcon className="w-8 h-8 text-pink-400" />
+                <ImageIcon className="w-8 h-8 text-sg-muted" />
                 <p className="font-semibold text-gray-800">{file.name}</p>
                 <button
                   onClick={e => { e.stopPropagation(); inputRef.current?.click() }}
-                  className="text-xs text-pink-500 hover:text-pink-700 underline"
+                  className="text-xs text-sg-teal hover:text-sg-teal-dark underline"
                 >
                   Change image
                 </button>
@@ -121,7 +115,7 @@ export default function BackgroundRemoverPage() {
               <button
                 onClick={handleRemove}
                 disabled={loading}
-                className="flex items-center gap-2 px-8 py-3 bg-pink-600 hover:bg-pink-700 disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
+                className="flex items-center gap-2 px-8 py-3 bg-sg-teal hover:bg-sg-teal-dark disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
               >
                 {loading ? (
                   <>
@@ -152,9 +146,9 @@ export default function BackgroundRemoverPage() {
           {(preview || result) && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {preview && (
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                  <div className="px-4 py-2 border-b border-gray-100 text-sm font-semibold text-gray-600">Original</div>
-                  <div className="p-4 flex items-center justify-center bg-gray-50 min-h-[250px]">
+                <div className="bg-white rounded-2xl border border-sg-line shadow-sm overflow-hidden">
+                  <div className="px-4 py-2 border-b border-sg-line text-sm font-semibold text-sg-muted">Original</div>
+                  <div className="p-4 flex items-center justify-center bg-sg-soft min-h-[250px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={preview} alt="Original" className="max-h-64 max-w-full object-contain rounded" />
                   </div>
@@ -162,12 +156,12 @@ export default function BackgroundRemoverPage() {
               )}
 
               {result && (
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2 border-b border-gray-100">
-                    <span className="text-sm font-semibold text-gray-600">Background Removed</span>
+                <div className="bg-white rounded-2xl border border-sg-line shadow-sm overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2 border-b border-sg-line">
+                    <span className="text-sm font-semibold text-sg-muted">Background Removed</span>
                     <button
                       onClick={handleDownload}
-                      className="flex items-center gap-1 text-xs font-medium text-pink-600 hover:text-pink-800 transition"
+                      className="flex items-center gap-1 text-xs font-medium text-sg-teal hover:text-sg-teal-dark transition"
                     >
                       <Download className="w-4 h-4" />
                       Download PNG
@@ -196,7 +190,7 @@ export default function BackgroundRemoverPage() {
         sections={[
           {
             h2: "How AI Background Removal Works",
-            content: "Our Background Remover uses BRIA RMBG-1.4, a specialized image matting model developed by BRIA AI. Unlike earlier background removal approaches that relied on semantic segmentation (classifying each pixel as foreground or background based on object categories), RMBG-1.4 uses a hybrid architecture combining salient object detection with high-resolution detail preservation — enabling it to accurately separate fine details like hair strands, semi-transparent objects, and intricate edges from complex backgrounds.\n\nThe model runs entirely in your browser using ONNX Runtime Web, a WebAssembly-based inference engine. When you click 'Remove Background', the ONNX model weights are downloaded once (~80 MB) and cached in your browser — subsequent uses are instant. The image is processed locally on your device using your CPU and available GPU acceleration: no image data is ever sent to our servers, making this tool completely private.\n\nProcessing generates an alpha matte — a greyscale mask indicating pixel-by-pixel transparency — which is applied to the original image to produce a transparent PNG. The output preserves full original resolution and color accuracy.",
+            content: "Our Background Remover uses a specialized AI segmentation model. Unlike earlier background removal approaches that relied on semantic segmentation (classifying each pixel as foreground or background based on object categories), the model uses an architecture combining salient object detection with high-resolution detail preservation — enabling it to accurately separate fine details like hair strands, semi-transparent objects, and intricate edges from complex backgrounds.\n\nThe model runs entirely in your browser using ONNX Runtime Web, a WebAssembly-based inference engine. When you click 'Remove Background', the ONNX model weights are downloaded once (~80 MB) and cached in your browser — subsequent uses are instant. The image is processed locally on your device using your CPU and available GPU acceleration: no image data is ever sent to our servers, making this tool completely private.\n\nProcessing generates an alpha matte — a greyscale mask indicating pixel-by-pixel transparency — which is applied to the original image to produce a transparent PNG. The output preserves full original resolution and color accuracy.",
           },
           {
             h2: "Best Practices for Background Removal",
@@ -210,7 +204,7 @@ export default function BackgroundRemoverPage() {
         faqs={[
           {
             q: "Does background removal happen on my device or on a server?",
-            a: "Entirely on your device. The BRIA RMBG-1.4 model runs in your browser using ONNX Runtime Web (WebAssembly). Your images are never uploaded to any server — processing happens locally on your CPU/GPU. The first use downloads the model weights (~80 MB) which are then cached in your browser for instant future use.",
+            a: "Entirely on your device. The AI model runs in your browser using ONNX Runtime Web (WebAssembly). Your images are never uploaded to any server — processing happens locally on your CPU/GPU. The first use downloads the model weights (~80 MB) which are then cached in your browser for instant future use.",
           },
           {
             q: "What image formats are supported?",
@@ -218,7 +212,7 @@ export default function BackgroundRemoverPage() {
           },
           {
             q: "Why does the first use take longer?",
-            a: "The first time you use the tool, the browser downloads and caches the RMBG-1.4 ONNX model weights (~80 MB). This download happens once — subsequent uses load the cached model instantly. Processing time after loading depends on your device's CPU speed and image resolution, typically taking 2–10 seconds.",
+            a: "The first time you use the tool, the browser downloads and caches the AI model weights (~80 MB). This download happens once — subsequent uses load the cached model instantly. Processing time after loading depends on your device's CPU speed and image resolution, typically taking 2–10 seconds.",
           },
           {
             q: "What types of images work best?",
