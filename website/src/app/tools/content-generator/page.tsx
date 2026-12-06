@@ -76,12 +76,52 @@ const GROQ_PROMPTS: Record<ContentType, (name: string, features: string, audienc
     `Write a complete marketing email body${name ? ` for "${name}"` : ''}. Between 150-200 words, professional structure. Tone: ${tone}. Language: ${lang === 'fr' ? 'French' : 'English'}. ${features ? `Key points: ${features}.` : ''} ${audience ? `Target: ${audience}.` : ''} ${ctx ? `Context: ${ctx}.` : ''} Return ONLY the email body.`,
 };
 
+// Labels and examples of the form, adapted to the kind of text the user writes.
+const FIELD_HINTS: Record<'product' | 'social' | 'email-subject' | 'email-body', { name: string; namePh: string; features: string; featuresPh: string; audiencePh: string; contextPh: string }> = {
+  product: {
+    name: 'Product or service name *',
+    namePh: 'e.g. Organic green tea, 100 g',
+    features: 'Key features (optional)',
+    featuresPh: 'e.g. Hand-picked leaves, rich in antioxidants, plastic-free packaging',
+    audiencePh: 'e.g. Health-conscious tea lovers',
+    contextPh: 'e.g. Mention free shipping on orders over $30',
+  },
+  social: {
+    name: 'Topic or product *',
+    namePh: 'e.g. Launch of our summer collection',
+    features: 'Key points (optional)',
+    featuresPh: 'e.g. 30% off, 5 new colours, offer ends Sunday',
+    audiencePh: 'e.g. Young professionals who love fashion',
+    contextPh: 'e.g. End with a call to visit our online shop',
+  },
+  'email-subject': {
+    name: 'What is the email about? *',
+    namePh: 'e.g. Black Friday sale',
+    features: 'Key points (optional)',
+    featuresPh: 'e.g. 40% off everything, 48 hours only',
+    audiencePh: 'e.g. Existing customers',
+    contextPh: 'e.g. No emojis, avoid words like "free"',
+  },
+  'email-body': {
+    name: '',
+    namePh: '',
+    features: 'Main message (optional)',
+    featuresPh: 'e.g. Invite customers to the opening of our new shop on 12 May, with a 10% welcome discount',
+    audiencePh: 'e.g. Newsletter subscribers in Lyon',
+    contextPh: 'e.g. Sign the email as Sarah from the customer team',
+  },
+};
+
+const hintsFor = (t: ContentType) =>
+  t === 'email-body' ? FIELD_HINTS['email-body'] : t === 'email-subject' ? FIELD_HINTS['email-subject'] : t.endsWith('-post') ? FIELD_HINTS.social : FIELD_HINTS.product;
+
 export default function ContentGeneratorPage() {
   const [provider, setProvider] = useState<ProviderType>('sugesto');
   const [groqApiKey, setGroqApiKey] = useState('');
   const [showApiKey, setShowApiKey] = useState(false);
 
   const [selectedType, setSelectedType] = useState<ContentType>('product-title');
+  const hints = hintsFor(selectedType);
   const [productName, setProductName] = useState('');
   const [productFeatures, setProductFeatures] = useState('');
   const [targetAudience, setTargetAudience] = useState('');
@@ -193,7 +233,7 @@ export default function ContentGeneratorPage() {
       return;
     }
     if (!productName.trim() && selectedType !== 'email-body') {
-      setError('Product name is required');
+      setError(`Please fill in "${hints.name.replace(' *', '')}"`);
       return;
     }
 
@@ -316,7 +356,7 @@ export default function ContentGeneratorPage() {
                     value={groqApiKey}
                     onChange={(e) => setGroqApiKey(e.target.value)}
                     placeholder="gsk_..."
-                    className="flex-1 px-3 py-2 text-sm border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white text-sg-ink placeholder:text-gray-400"
+                    className="flex-1 px-3 py-2 text-sm border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white text-sg-ink placeholder:text-sg-muted"
                   />
                   <button
                     onClick={() => setShowApiKey(!showApiKey)}
@@ -381,24 +421,24 @@ export default function ContentGeneratorPage() {
                   <div className="space-y-3 sm:space-y-4">
                     {selectedType !== 'email-body' && (
                       <Input
-                        label="Product/Service Name *"
+                        label={hints.name}
                         type="text"
                         value={productName}
                         onChange={(e) => setProductName(e.target.value)}
-                        placeholder="Email Validation Tool"
+                        placeholder={hints.namePh}
                         disabled={isDisabled}
                       />
                     )}
 
                     <div>
-                      <label className="block text-sm font-medium text-sg-body mb-2">Key Features (optional)</label>
+                      <label className="block text-sm font-medium text-sg-body mb-2">{hints.features}</label>
                       <textarea
                         value={productFeatures}
                         onChange={(e) => setProductFeatures(e.target.value)}
-                        placeholder="Real-time validation, bulk checking, API access..."
+                        placeholder={hints.featuresPh}
                         disabled={isDisabled}
                         rows={2}
-                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent text-sg-ink placeholder:text-gray-400 bg-white disabled:opacity-50"
+                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent text-sg-ink placeholder:text-sg-muted bg-white disabled:opacity-50"
                       />
                     </div>
 
@@ -407,7 +447,7 @@ export default function ContentGeneratorPage() {
                       type="text"
                       value={targetAudience}
                       onChange={(e) => setTargetAudience(e.target.value)}
-                      placeholder="Digital marketers, developers..."
+                      placeholder={hints.audiencePh}
                       disabled={isDisabled}
                     />
 
@@ -445,10 +485,10 @@ export default function ContentGeneratorPage() {
                       <textarea
                         value={additionalContext}
                         onChange={(e) => setAdditionalContext(e.target.value)}
-                        placeholder="Any additional instructions or context..."
+                        placeholder={hints.contextPh}
                         disabled={isDisabled}
                         rows={2}
-                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent text-sg-ink placeholder:text-gray-400 bg-white disabled:opacity-50"
+                        className="w-full px-3 py-2.5 sm:px-4 text-sm sm:text-base border border-sg-line rounded-lg focus:ring-2 focus:ring-sg-teal focus:border-transparent text-sg-ink placeholder:text-sg-muted bg-white disabled:opacity-50"
                       />
                     </div>
 
