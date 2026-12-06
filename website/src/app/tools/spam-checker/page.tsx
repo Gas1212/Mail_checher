@@ -9,6 +9,7 @@ import ToolContent from '@/components/tools/ToolContent'
 import CheckRow from '@/components/tools/CheckRow'
 import { analyzeEmail } from '@/lib/emailRules'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 type Result = ReturnType<typeof analyzeEmail>
 
@@ -21,6 +22,7 @@ const LEVELS = {
 export default function SpamCheckerPage() {
   const [subject, setSubject] = useState('')
   const [body, setBody] = useState('')
+  useHandoffText((t) => (t.length < 150 && !t.includes('\n') ? setSubject(t.trim()) : setBody(t)))
   const [result, setResult] = useState<Result | null>(null)
 
   const check = () => setResult(analyzeEmail(subject, body))

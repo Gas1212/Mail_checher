@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ToolContent from '@/components/tools/ToolContent'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api'
 const MAX_CHARS = 500
@@ -22,6 +23,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error' | 'retry'
 export default function TextToSpeechPage() {
   const [lang, setLang] = useState(LANGUAGES[0])
   const [text, setText] = useState('')
+  useHandoffText(setText)
   const [status, setStatus] = useState<Status>('idle')
   const [audioSrc, setAudioSrc] = useState<string | null>(null)
   const [audioFormat, setAudioFormat] = useState('wav')

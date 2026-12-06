@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { ArrowLeftRight, Copy, Check, Languages } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -30,6 +31,7 @@ export default function TranslatorPage() {
   const [sourceKey, setSourceKey] = useState('english')
   const [targetKey, setTargetKey] = useState('french')
   const [inputText, setInputText] = useState('')
+  useHandoffText(setInputText)
   const [translation, setTranslation] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')

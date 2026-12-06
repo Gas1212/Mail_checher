@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { Upload, Download, ImageIcon, Loader2, ZoomIn } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffFile } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -32,6 +33,8 @@ export default function ImageUpscalerPage() {
     const url = URL.createObjectURL(f)
     setPreview(url)
   }
+
+  useHandoffFile(handleFile, 'image/jpeg,image/png,image/webp')
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault()

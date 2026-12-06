@@ -10,6 +10,7 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import { QrCode, Mail, Globe } from 'lucide-react';
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText, toUrl } from '@/lib/handoff'
 
 interface ShortenedURL {
   original: string;
@@ -18,6 +19,7 @@ interface ShortenedURL {
 
 export default function URLShortenerPage() {
   const [longUrl, setLongUrl] = useState('');
+  useHandoffText((t) => setLongUrl(toUrl(t)));
   const [customAlias, setCustomAlias] = useState('');
   const [shortenedUrl, setShortenedUrl] = useState<ShortenedURL | null>(null);
   const [copied, setCopied] = useState(false);

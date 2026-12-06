@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Lock, Upload } from 'lucide-react'
 import { ALL_TOOLS, type CatalogTool } from '@/lib/toolsCatalog'
+import { setHandoff } from '@/lib/handoff'
 
 const byName = (names: string[]) =>
   names.map((n) => ALL_TOOLS.find((t) => t.name === n)).filter(Boolean) as CatalogTool[]
@@ -30,13 +31,21 @@ const EXAMPLES: [string, string][] = [
 export default function SmartInput() {
   const router = useRouter()
   const [value, setValue] = useState('')
+  // The real file, kept to open it in the chosen tool. It is not read or sent.
+  const [file, setFile] = useState<File | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
   const { kind, tools } = detect(value)
   const live = value.trim() !== ''
 
-  // Only the file name is used to suggest a tool: the file itself is not read or sent.
-  const takeFile = (f?: File) => { if (f) setValue(f.name) }
+  // The file name is used to suggest a tool; the file itself is handed to that tool when it opens.
+  const takeFile = (f?: File) => { if (f) { setFile(f); setValue(f.name) } }
+  const type = (v: string) => { setFile(null); setValue(v) }
+  const open = (href: string) => {
+    if (file && file.name === value) setHandoff({ file })
+    else if (live) setHandoff({ text: value })
+    router.push(href)
+  }
 
   return (
     <div
@@ -48,14 +57,14 @@ export default function SmartInput() {
       }`}
     >
       <form
-        onSubmit={(e) => { e.preventDefault(); if (live && tools[0]) router.push(tools[0].href) }}
+        onSubmit={(e) => { e.preventDefault(); if (live && tools[0]) open(tools[0].href) }}
         className="flex flex-col gap-3 sm:flex-row"
       >
         <label className="flex-1">
           <span className="sr-only">Paste, type or drop a file</span>
           <input
             value={value}
-            onChange={(e) => setValue(e.target.value)}
+            onChange={(e) => type(e.target.value)}
             placeholder="Paste, type or drop a file"
             className="h-12 w-full rounded-[10px] border border-sg-line bg-sg-soft px-4 font-mono text-[15px] text-sg-ink placeholder:font-sans placeholder:text-sg-muted focus:border-sg-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-sg-teal/25"
           />
@@ -82,7 +91,7 @@ export default function SmartInput() {
             <a
               key={t.href}
               href={t.href}
-              onClick={(e) => { e.preventDefault(); router.push(t.href) }}
+              onClick={(e) => { e.preventDefault(); open(t.href) }}
               className={`inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors duration-150 ${
                 first ? 'bg-sg-teal text-white hover:bg-sg-teal-dark' : 'bg-sg-hair text-sg-ink hover:bg-sg-chip'
               }`}
@@ -99,7 +108,7 @@ export default function SmartInput() {
           <span>Try:</span>
           {EXAMPLES.map(([label, val], i) => (
             <span key={label}>
-              <button type="button" onClick={() => setValue(val)} className="font-medium text-sg-teal hover:text-sg-teal-dark">
+              <button type="button" onClick={() => type(val)} className="font-medium text-sg-teal hover:text-sg-teal-dark">
                 {label}
               </button>
               {i < EXAMPLES.length - 1 && ','}
