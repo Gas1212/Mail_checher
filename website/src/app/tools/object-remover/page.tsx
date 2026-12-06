@@ -5,62 +5,13 @@ import { Eraser, Loader2, Download, Undo2, Trash2, ImagePlus } from 'lucide-reac
 import ToolContent from '@/components/tools/ToolContent'
 import BrowserToolShell, { FileDrop, ErrorBox, PrimaryButton } from '@/components/tools/BrowserToolShell'
 import { downloadBlob, canvasToBlob, baseName } from '@/lib/browserTools'
+import { getOnnxEngine } from '@/lib/onnxModel'
 
 // MI-GAN inpainting model (Picsart AI Research, MIT licence), run with ONNX Runtime Web
-const ORT_BASE = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/'
 const MODEL_URL = 'https://huggingface.co/andraniksargsyan/migan/resolve/main/migan_pipeline_v2.onnx'
 const MODEL_SIZE = 28079181
-const MODEL_CACHE = 'sugesto-models-v1'
 const MAX_SIDE = 2048
 const MAX_FILE_MB = 20
-
-/* eslint-disable @typescript-eslint/no-explicit-any */
-let enginePromise: Promise<{ ort: any; session: any }> | null = null
-
-async function fetchModel(onProgress: (pct: number) => void): Promise<Uint8Array> {
-  try {
-    const cached = await (await caches.open(MODEL_CACHE)).match(MODEL_URL)
-    if (cached) return new Uint8Array(await cached.arrayBuffer())
-  } catch { /* Cache API unavailable: download normally */ }
-  const res = await fetch(MODEL_URL)
-  if (!res.ok || !res.body) throw new Error('Model download failed')
-  const total = Number(res.headers.get('content-length')) || MODEL_SIZE
-  const reader = res.body.getReader()
-  const chunks: Uint8Array[] = []
-  let received = 0
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    chunks.push(value)
-    received += value.length
-    onProgress(Math.min(99, Math.round((received / total) * 100)))
-  }
-  const model = new Uint8Array(received)
-  let offset = 0
-  for (const c of chunks) { model.set(c, offset); offset += c.length }
-  try {
-    await (await caches.open(MODEL_CACHE)).put(MODEL_URL, new Response(model.slice()))
-  } catch { /* not cached: it will be downloaded again next time */ }
-  return model
-}
-
-function getEngine(onProgress: (pct: number) => void) {
-  if (!enginePromise) {
-    enginePromise = (async () => {
-      const ort: any = await import(
-        /* webpackIgnore: true */ 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.mjs' as string
-      )
-      ort.env.wasm.wasmPaths = ORT_BASE
-      ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1
-      const model = await fetchModel(onProgress)
-      const session = await ort.InferenceSession.create(model, { executionProviders: ['wasm'] })
-      return { ort, session }
-    })()
-    enginePromise.catch(() => { enginePromise = null })
-  }
-  return enginePromise
-}
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
 export default function ObjectRemoverPage() {
   const baseRef = useRef<HTMLCanvasElement>(null)
@@ -156,7 +107,7 @@ export default function ObjectRemoverPage() {
     setError('')
     try {
       setStatus('Loading the AI model…')
-      const { ort, session } = await getEngine((pct) => setStatus(`Downloading the AI model (first time only)… ${pct}%`))
+      const { ort, session } = await getOnnxEngine(MODEL_URL, MODEL_SIZE, (pct) => setStatus(`Downloading the AI model (first time only)… ${pct}%`))
       setStatus('Erasing…')
       await new Promise((r) => setTimeout(r, 30))
       const w = base.width

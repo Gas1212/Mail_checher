@@ -12,6 +12,18 @@ const nextConfig = {
       { source: '/tools/ai-visibility-checker', destination: '/tools', permanent: true },
     ];
   },
+  // The in-browser AI tools run faster on several CPU cores, which browsers allow only on
+  // cross-origin isolated pages. "credentialless" keeps CDN scripts and models working.
+  async headers() {
+    const isolated = [
+      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+      { key: 'Cross-Origin-Embedder-Policy', value: 'credentialless' },
+    ];
+    return [
+      { source: '/tools/background-remover', headers: isolated },
+      { source: '/tools/object-remover', headers: isolated },
+    ];
+  },
   env: {
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api',
   },

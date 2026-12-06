@@ -1,231 +1,239 @@
 'use client'
 
-import { useState, useRef } from 'react'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import { Upload, Download, ImageIcon, Loader2, Scissors } from 'lucide-react'
+import { useState } from 'react'
+import { Download, Loader2, Scissors, ImagePlus } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
-import ToolHero from '@/components/tools/ToolHero'
+import BrowserToolShell, { FileDrop, ErrorBox, PrimaryButton } from '@/components/tools/BrowserToolShell'
+import { downloadBlob, canvasToBlob, baseName } from '@/lib/browserTools'
+import { getOnnxEngine } from '@/lib/onnxModel'
 
-const MAX_SIZE_MB = 5
-const ACCEPTED = 'image/jpeg,image/png,image/webp'
+// ormbg segmentation model (Apache-2.0, based on DIS / IS-Net), 8-bit version, run with ONNX Runtime Web.
+// Input: 1×3×1024×1024 RGB scaled to 0–1. Output "alphas": 1×1×1024×1024 mask in 0–1.
+const MODEL_URL = 'https://huggingface.co/onnx-community/ormbg-ONNX/resolve/main/onnx/model_quantized.onnx'
+const MODEL_SIZE = 44315205
+const SIDE = 1024
+const MAX_SIDE = 4096
+const MAX_FILE_MB = 20
+
+const CHECKER = {
+  backgroundImage:
+    'linear-gradient(45deg, #e0e0e0 25%, transparent 25%), linear-gradient(-45deg, #e0e0e0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e0e0e0 75%), linear-gradient(-45deg, transparent 75%, #e0e0e0 75%)',
+  backgroundSize: '20px 20px',
+  backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0',
+}
+
+/** Removes the background of `bmp` and returns a transparent PNG canvas at the image's size. */
+async function cutOut(bmp: ImageBitmap, onStatus: (s: string) => void): Promise<HTMLCanvasElement> {
+  const { ort, session } = await getOnnxEngine(MODEL_URL, MODEL_SIZE, (pct) =>
+    onStatus(`Downloading the AI model (first time only)… ${pct}%`)
+  )
+  onStatus('Removing the background…')
+
+  // Model input: the image stretched to 1024×1024, channels first, values 0–1.
+  const small = document.createElement('canvas')
+  small.width = small.height = SIDE
+  const sctx = small.getContext('2d', { willReadFrequently: true })!
+  sctx.drawImage(bmp, 0, 0, SIDE, SIDE)
+  const px = sctx.getImageData(0, 0, SIDE, SIDE).data
+  const plane = SIDE * SIDE
+  const input = new Float32Array(3 * plane)
+  for (let i = 0; i < plane; i++) {
+    input[i] = px[i * 4] / 255
+    input[plane + i] = px[i * 4 + 1] / 255
+    input[2 * plane + i] = px[i * 4 + 2] / 255
+  }
+  // Let the status message paint before the long synchronous-looking run.
+  await new Promise((r) => setTimeout(r, 30))
+  const out = await session.run({ [session.inputNames[0]]: new ort.Tensor('float32', input, [1, 3, SIDE, SIDE]) })
+  const alphas: Float32Array = out[session.outputNames[0]].data
+
+  // Mask as an image, then scaled up to the original size.
+  const maskData = sctx.createImageData(SIDE, SIDE)
+  for (let i = 0; i < plane; i++) {
+    maskData.data[i * 4 + 3] = Math.round(Math.min(1, Math.max(0, alphas[i])) * 255)
+  }
+  sctx.clearRect(0, 0, SIDE, SIDE)
+  sctx.putImageData(maskData, 0, 0)
+
+  const result = document.createElement('canvas')
+  result.width = bmp.width
+  result.height = bmp.height
+  const rctx = result.getContext('2d')!
+  rctx.drawImage(bmp, 0, 0)
+  rctx.globalCompositeOperation = 'destination-in'
+  rctx.imageSmoothingQuality = 'high'
+  rctx.drawImage(small, 0, 0, bmp.width, bmp.height)
+  rctx.globalCompositeOperation = 'source-over'
+  return result
+}
 
 export default function BackgroundRemoverPage() {
-  const [file, setFile] = useState<File | null>(null)
-  const [preview, setPreview] = useState<string>('')
-  const [result, setResult] = useState<string>('')
-  const [loading, setLoading] = useState(false)
+  const [fileName, setFileName] = useState('')
+  const [bitmap, setBitmap] = useState<ImageBitmap | null>(null)
+  const [preview, setPreview] = useState('')
+  const [result, setResult] = useState<{ url: string; blob: Blob } | null>(null)
+  const [resized, setResized] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [status, setStatus] = useState('')
   const [error, setError] = useState('')
-  const inputRef = useRef<HTMLInputElement>(null)
 
-  const handleFile = (f: File) => {
-    if (f.size > MAX_SIZE_MB * 1024 * 1024) {
-      setError(`File too large. Maximum ${MAX_SIZE_MB} MB.`)
-      return
-    }
-    setFile(f)
+  const reset = () => {
+    if (preview) URL.revokeObjectURL(preview)
+    if (result) URL.revokeObjectURL(result.url)
+    bitmap?.close()
+    setBitmap(null)
+    setPreview('')
+    setResult(null)
+    setFileName('')
     setError('')
-    setResult('')
-    const url = URL.createObjectURL(f)
-    setPreview(url)
   }
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault()
-    const f = e.dataTransfer.files[0]
-    if (f) handleFile(f)
-  }
-
-  const handleRemove = async () => {
-    if (!file) return
-    setLoading(true)
+  const loadImage = async (files: File[]) => {
+    const f = files[0]
     setError('')
-    setResult('')
-
+    if (!f.type.startsWith('image/')) { setError('Please choose an image file (JPG, PNG or WebP).'); return }
+    if (f.size > MAX_FILE_MB * 1024 * 1024) { setError(`Image too large. Maximum ${MAX_FILE_MB} MB.`); return }
     try {
-      // Load from CDN — webpackIgnore prevents bundling (avoids WASM import.meta build errors)
-      // eslint-disable-next-line
-      const mod = await import(/* webpackIgnore: true */ 'https://esm.sh/@imgly/background-removal@1.7.0' as string)
-      const removeBackground = (mod as { removeBackground: (input: File | Blob | string) => Promise<Blob> }).removeBackground
-      const blob = await removeBackground(file)
-      const url = URL.createObjectURL(blob)
-      setResult(url)
+      const full = await createImageBitmap(f)
+      const scale = Math.min(1, MAX_SIDE / Math.max(full.width, full.height))
+      const bmp = scale < 1
+        ? await createImageBitmap(full, { resizeWidth: Math.round(full.width * scale), resizeHeight: Math.round(full.height * scale), resizeQuality: 'high' })
+        : full
+      if (bmp !== full) full.close()
+      reset()
+      setBitmap(bmp)
+      setResized(scale < 1)
+      setPreview(URL.createObjectURL(f))
+      setFileName(f.name)
+    } catch {
+      setError('This image could not be opened. Try another file.')
+    }
+  }
+
+  const remove = async () => {
+    if (!bitmap) return
+    setBusy(true)
+    setError('')
+    setStatus('Starting…')
+    try {
+      const canvas = await cutOut(bitmap, setStatus)
+      const blob = await canvasToBlob(canvas, 'image/png')
+      if (result) URL.revokeObjectURL(result.url)
+      setResult({ blob, url: URL.createObjectURL(blob) })
     } catch (e) {
       console.error('Background removal error:', e)
-      setError('Background removal failed. Please try again with a different image.')
+      setError('Background removal failed. Check your connection and try again, or try another image.')
     } finally {
-      setLoading(false)
+      setBusy(false)
+      setStatus('')
     }
-  }
-
-  const handleDownload = () => {
-    if (!result) return
-    const a = document.createElement('a')
-    a.href = result
-    a.download = `${file?.name.replace(/\.[^.]+$/, '') || 'image'}-no-bg.png`
-    a.click()
   }
 
   return (
-    <div className="min-h-screen bg-sg-bg">
-      <Navbar />
+    <BrowserToolShell
+      icon={<Scissors />}
+      title="Background Remover"
+      subtitle="Remove the background of a photo and get a transparent PNG. Runs in your browser: your photo is never uploaded."
+      content={<Content />}
+    >
+      {!fileName && (
+        <FileDrop accept="image/jpeg,image/png,image/webp" label="Drag & drop a photo or click to browse" hint={`JPG, PNG or WebP · max ${MAX_FILE_MB} MB`} onFiles={loadImage} />
+      )}
 
-      <main className="pt-20 pb-16 px-4">
-        <div className="max-w-4xl mx-auto">
-          {/* Header */}
-          <ToolHero bare icon={<Scissors />} title="Background Remover" subtitle={<>Remove backgrounds with AI — get a transparent PNG instantly</>} />
+      <ErrorBox message={error} />
 
-          {/* Upload zone */}
-          <div
-            onDrop={handleDrop}
-            onDragOver={e => e.preventDefault()}
-            onClick={() => !file && inputRef.current?.click()}
-            className={`border-2 border-dashed rounded-2xl p-8 text-center transition mb-6 bg-white ${file ? 'border-sg-line cursor-default' : 'border-sg-line cursor-pointer hover:bg-sg-teal-soft'}`}
-          >
-            <input
-              ref={inputRef}
-              type="file"
-              accept={ACCEPTED}
-              className="hidden"
-              onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]) }}
-            />
-            {!file ? (
-              <div className="flex flex-col items-center gap-3">
-                <Upload className="w-12 h-12 text-sg-muted" />
-                <p className="text-sg-muted font-medium">Drag & drop an image or click to browse</p>
-                <p className="text-sm text-gray-400">JPEG, PNG, WebP · max {MAX_SIZE_MB} MB</p>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center gap-2">
-                <ImageIcon className="w-8 h-8 text-sg-muted" />
-                <p className="font-semibold text-gray-800">{file.name}</p>
-                <button
-                  onClick={e => { e.stopPropagation(); inputRef.current?.click() }}
-                  className="text-xs text-sg-teal hover:text-sg-teal-dark underline"
-                >
-                  Change image
-                </button>
-              </div>
-            )}
+      {fileName && (
+        <>
+          <div className="mb-6 flex flex-col items-center gap-2">
+            <PrimaryButton onClick={remove} disabled={busy}>
+              {busy ? <><Loader2 className="h-5 w-5 animate-spin" /> {status || 'Working…'}</> : <><Scissors className="h-5 w-5" /> Remove background</>}
+            </PrimaryButton>
+            {busy && <p className="text-center text-sm text-sg-muted">This can take up to a minute on slower devices. Keep this tab open.</p>}
+            {resized && !busy && <p className="text-xs text-sg-muted">Large image reduced to {MAX_SIDE} pixels for processing.</p>}
           </div>
 
-          {/* Remove button */}
-          {file && (
-            <div className="flex flex-col items-center mb-8 gap-2">
-              <button
-                onClick={handleRemove}
-                disabled={loading}
-                className="flex items-center gap-2 px-8 py-3 bg-sg-teal hover:bg-sg-teal-dark disabled:bg-gray-300 text-white font-semibold rounded-xl transition shadow-md"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    Processing… (first run loads model)
-                  </>
-                ) : (
-                  <>
-                    <Scissors className="w-5 h-5" />
-                    Remove Background
-                  </>
-                )}
-              </button>
-              {loading && (
-                <p className="text-xs text-gray-400">Model runs in your browser — first use may take ~10s to load</p>
-              )}
-            </div>
-          )}
+          <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <figure className="overflow-hidden rounded-mod border border-sg-line bg-white">
+              <figcaption className="flex min-h-[48px] items-center justify-between border-b border-sg-line px-4 text-sm font-semibold text-sg-muted">
+                <span className="truncate">Original · {fileName}</span>
+                <button onClick={reset} disabled={busy} className="ml-3 inline-flex flex-none items-center gap-1 text-sm font-medium text-sg-teal hover:text-sg-teal-dark disabled:opacity-40">
+                  <ImagePlus className="h-4 w-4" aria-hidden="true" /> New image
+                </button>
+              </figcaption>
+              <div className="flex min-h-[250px] items-center justify-center bg-sg-soft p-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={preview} alt="Original" className="max-h-80 max-w-full rounded object-contain" />
+              </div>
+            </figure>
 
-          {/* Error */}
-          {error && (
-            <div className="mb-6 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
-              {error}
-            </div>
-          )}
-
-          {/* Before / After preview */}
-          {(preview || result) && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {preview && (
-                <div className="bg-white rounded-2xl border border-sg-line shadow-sm overflow-hidden">
-                  <div className="px-4 py-2 border-b border-sg-line text-sm font-semibold text-sg-muted">Original</div>
-                  <div className="p-4 flex items-center justify-center bg-sg-soft min-h-[250px]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={preview} alt="Original" className="max-h-64 max-w-full object-contain rounded" />
-                  </div>
-                </div>
-              )}
-
-              {result && (
-                <div className="bg-white rounded-2xl border border-sg-line shadow-sm overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2 border-b border-sg-line">
-                    <span className="text-sm font-semibold text-sg-muted">Background Removed</span>
-                    <button
-                      onClick={handleDownload}
-                      className="flex items-center gap-1 text-xs font-medium text-sg-teal hover:text-sg-teal-dark transition"
-                    >
-                      <Download className="w-4 h-4" />
-                      Download PNG
-                    </button>
-                  </div>
-                  <div
-                    className="p-4 flex items-center justify-center min-h-[250px]"
-                    style={{
-                      backgroundImage: 'linear-gradient(45deg, #e0e0e0 25%, transparent 25%), linear-gradient(-45deg, #e0e0e0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e0e0e0 75%), linear-gradient(-45deg, transparent 75%, #e0e0e0 75%)',
-                      backgroundSize: '20px 20px',
-                      backgroundPosition: '0 0, 0 10px, 10px -10px, -10px 0',
-                    }}
+            <figure className="overflow-hidden rounded-mod border border-sg-line bg-white">
+              <figcaption className="flex min-h-[48px] items-center justify-between border-b border-sg-line px-4 text-sm font-semibold text-sg-muted">
+                Background removed
+                {result && (
+                  <button
+                    onClick={() => downloadBlob(result.blob, `${baseName(fileName)}-no-bg.png`)}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-sg-teal hover:text-sg-teal-dark"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={result} alt="Background removed" className="max-h-64 max-w-full object-contain rounded" />
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </main>
+                    <Download className="h-4 w-4" aria-hidden="true" /> Download PNG
+                  </button>
+                )}
+              </figcaption>
+              <div className="flex min-h-[250px] items-center justify-center p-4" style={result ? CHECKER : undefined}>
+                {result ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={result.url} alt="Background removed" className="max-h-80 max-w-full rounded object-contain" />
+                ) : (
+                  <p className="text-sm text-sg-muted">{busy ? status : 'The result appears here.'}</p>
+                )}
+              </div>
+            </figure>
+          </div>
+        </>
+      )}
+    </BrowserToolShell>
+  )
+}
 
-      <ToolContent
-        schemaId="bgremover-faq"
-        sections={[
-          {
-            h2: "How AI Background Removal Works",
-            content: "Our Background Remover uses a specialized AI segmentation model. Unlike earlier background removal approaches that relied on semantic segmentation (classifying each pixel as foreground or background based on object categories), the model uses an architecture combining salient object detection with high-resolution detail preservation — enabling it to accurately separate fine details like hair strands, semi-transparent objects, and intricate edges from complex backgrounds.\n\nThe model runs entirely in your browser using ONNX Runtime Web, a WebAssembly-based inference engine. When you click 'Remove Background', the ONNX model weights are downloaded once (~80 MB) and cached in your browser — subsequent uses are instant. The image is processed locally on your device using your CPU and available GPU acceleration: no image data is ever sent to our servers, making this tool completely private.\n\nProcessing generates an alpha matte — a greyscale mask indicating pixel-by-pixel transparency — which is applied to the original image to produce a transparent PNG. The output preserves full original resolution and color accuracy.",
-          },
-          {
-            h2: "Best Practices for Background Removal",
-            content: "Background removal quality depends significantly on the input image characteristics. For optimal results: use images with clear contrast between the subject and background; ensure the subject is well-lit without harsh shadows blending into the background; use images of at least 500×500 pixels (higher resolution produces better edge detail); and prefer subjects with defined, non-transparent boundaries.\n\nThe model excels with product photography (items on plain backgrounds), portrait photography (person against any background), and food/object shots. It performs well with complex subjects including hair, fur, and fine clothing details. Images where the subject and background have similar colors, or images with very low contrast, may produce less accurate results.\n\nAfter removal, review the edges of your exported PNG. For professional use cases, zoom in to 100% to check for fringing (color contamination from the original background appearing at the edges) or missed areas in complex regions like hair. Most results are ready to use without further editing, particularly for common photography subjects.",
-          },
-          {
-            h2: "Output Format and Usage",
-            content: "Processed images are exported as PNG (Portable Network Graphics) with an alpha channel for transparency. PNG is the correct format for images requiring transparency — JPEG does not support alpha channels and would replace transparent areas with white. The exported file uses lossless compression, preserving every detail of the original image without encoding artifacts.\n\nThe transparent PNG can be used in any graphics application (Photoshop, Figma, Canva, GIMP), placed on any background in presentation software (PowerPoint, Keynote), used directly on websites with CSS backgrounds, or composited in video editing software. Transparent PNGs are the standard input format for most AI image generation and editing tools when you want to place a subject on a new background.\n\nAll processing happens locally in your browser — the model runs on your device using WebAssembly, and no image data leaves your computer. This means your images remain completely private, there are no usage limits, and processing speed depends only on your device's processing capability.",
-          },
-        ]}
-        faqs={[
-          {
-            q: "Does background removal happen on my device or on a server?",
-            a: "Entirely on your device. The AI model runs in your browser using ONNX Runtime Web (WebAssembly). Your images are never uploaded to any server — processing happens locally on your CPU/GPU. The first use downloads the model weights (~80 MB) which are then cached in your browser for instant future use.",
-          },
-          {
-            q: "What image formats are supported?",
-            a: "JPEG, PNG, and WebP images up to 5 MB are supported. For best results, use images with at least 500×500 pixel resolution. The output is always a transparent PNG regardless of the input format, since PNG is the only common web format that supports transparency.",
-          },
-          {
-            q: "Why does the first use take longer?",
-            a: "The first time you use the tool, the browser downloads and caches the AI model weights (~80 MB). This download happens once — subsequent uses load the cached model instantly. Processing time after loading depends on your device's CPU speed and image resolution, typically taking 2–10 seconds.",
-          },
-          {
-            q: "What types of images work best?",
-            a: "The tool works best on product photos (items on plain or studio backgrounds), portrait photos, food photography, and any subject with reasonably clear separation from the background. It handles fine details like hair and fur well. Images with very similar foreground and background colors, or subjects that blend into backgrounds, may produce less accurate results.",
-          },
-          {
-            q: "Can I use the processed images commercially?",
-            a: "Yes — the background removal processing itself adds no restrictions to your images. Your original image's copyright and licensing terms remain unchanged. The tool simply removes the background; you retain all rights to the resulting image that you had to the original.",
-          },
-        ]}
-      />
-
-      <Footer />
-    </div>
+function Content() {
+  return (
+    <ToolContent
+      schemaId="bgremover-faq"
+      sections={[
+        {
+          h2: 'How AI background removal works',
+          content: "The Background Remover uses an open-source segmentation model (ormbg, Apache 2.0 licence, based on the IS-Net research on dichotomous image segmentation). The model looks at your whole photo and decides, pixel by pixel, what belongs to the main subject and what belongs to the background.\n\nThe result is a soft mask: a greyscale map where white is the subject and black is the background, with smooth values on the edges. The mask is applied to your original photo to produce a PNG with a transparent background, at the original resolution.\n\nEverything runs in your browser with ONNX Runtime Web. The first use downloads the model (about 44 MB), which your browser then keeps for later visits.",
+        },
+        {
+          h2: 'Best practices for background removal',
+          content: 'Results are best when the subject is clearly separated from the background: good light, a subject that is not cut by the edge of the frame, and enough contrast between subject and background. Photos of people, animals and products usually work well.\n\nImages where the subject and the background have similar colours, very busy scenes with many objects, or transparent objects such as glass are harder. After removal, zoom in on the edges of your PNG, especially around hair, before using it in a professional design.',
+        },
+        {
+          h2: 'Output format and usage',
+          content: 'The result is a PNG file with an alpha channel. PNG is the right format for transparency: JPEG cannot store transparent areas and would fill them with white.\n\nYou can place the transparent PNG on any background in Canva, Figma, Photoshop, GIMP, PowerPoint or Keynote, use it on a website, or add it to an online shop listing.',
+        },
+      ]}
+      faqs={[
+        {
+          q: 'Does background removal happen on my device or on a server?',
+          a: 'On your device. The AI model runs in your browser, and your photo is never uploaded to a server. The first use downloads the model (about 44 MB); your browser keeps it, so later uses start faster.',
+        },
+        {
+          q: 'What image formats are supported?',
+          a: 'JPG, PNG and WebP images up to 20 MB. Very large images are reduced to 4,096 pixels on the longest side. The result is always a transparent PNG.',
+        },
+        {
+          q: 'Why does it take longer the first time?',
+          a: 'The first time, your browser downloads the AI model (about 44 MB). After that, only the processing remains. It usually takes a few seconds to a minute, depending on your device.',
+        },
+        {
+          q: 'What types of images work best?',
+          a: 'Portraits, people, animals and products with a clear subject. Images where the subject blends into the background, or with many overlapping objects, may give less precise edges.',
+        },
+        {
+          q: 'Is it free? Can I use the result commercially?',
+          a: 'Yes. The tool is free, needs no account and adds no watermark. Removing the background does not change the rights to your image: you can use the result in the same way you can use the original photo.',
+        },
+      ]}
+    />
   )
 }
