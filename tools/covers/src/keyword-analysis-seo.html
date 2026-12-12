@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: keyword-analysis-seo — a stack of index cards lying slightly fanned on the workbench,
+     three cards highlighted in orange sticking out of the stack, and a large magnifying glass
+     resting on top of the stack. Accent: orange. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .stack-contact { left: 470px; top: 640px; width: 640px; height: 60px; }
+  .card { position: absolute; width: 440px; height: 270px; border-radius: 10px; background: var(--paper);
+    box-shadow: 0 14px 20px -14px rgba(20,22,26,.35); }
+  .card::after { content: ""; position: absolute; left: 30px; right: 60px; top: 40px; height: 170px;
+    background: repeating-linear-gradient(180deg, rgba(15,118,110,.20) 0 5px, transparent 5px 30px); }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; border-radius: 10px 10px 0 0; background: var(--teal-soft); }
+  .hl { background: var(--accent); }
+  .hl::before { background: #FDBA74; }
+  .hl::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.45) 0 5px, transparent 5px 30px); }
+
+  .stack { left: 520px; top: 360px; width: 600px; height: 320px;
+    transform: perspective(1400px) rotateX(46deg); transform-origin: 50% 100%; }
+
+  /* magnifier */
+  .lens-ring { left: 700px; top: 360px; width: 250px; height: 250px; border-radius: 50%;
+    border: 22px solid var(--ink); box-shadow: 0 30px 40px -20px rgba(20,22,26,.45);
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.75), rgba(205,234,230,.45) 60%, rgba(205,234,230,.25)); }
+  .lens-shine { left: 750px; top: 410px; width: 50px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.55); transform: rotate(30deg); }
+  .handle { left: 910px; top: 580px; width: 210px; height: 40px; border-radius: 20px;
+    background: linear-gradient(180deg, #2A2F36, var(--ink)); transform: rotate(38deg); transform-origin: 0 50%; box-shadow: var(--shadow-soft); }
+  .collar { left: 900px; top: 566px; width: 50px; height: 56px; border-radius: 10px; background: #3A3F45; transform: rotate(38deg); }
+</style>
+</head>
+<body class="accent-orange">
+  <div class="bench"></div>
+  <div class="contact stack-contact"></div>
+
+  <div class="abs stack">
+    <div class="card" style="left:70px; top:40px; transform: rotate(-3deg)"></div>
+    <div class="card hl" style="left:140px; top:0px; transform: rotate(4deg)"></div>
+    <div class="card" style="left:60px; top:30px; transform: rotate(1deg)"></div>
+    <div class="card hl" style="left:-10px; top:20px; transform: rotate(-9deg)"></div>
+    <div class="card" style="left:80px; top:50px; transform: rotate(-1deg)"></div>
+    <div class="card hl" style="left:170px; top:70px; transform: rotate(10deg)"></div>
+    <div class="card" style="left:90px; top:60px; transform: rotate(2deg)"></div>
+  </div>
+
+  <div class="abs handle"></div>
+  <div class="abs collar"></div>
+  <div class="abs lens-ring"></div>
+  <div class="abs lens-shine"></div>
+</body>
+</html>

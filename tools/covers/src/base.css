@@ -1,0 +1,42 @@
+/* Sugesto "Workbench" cover style — shared by every cover (1600x900, no text, no logos).
+   Each cover picks ONE accent: .accent-orange, .accent-violet or .accent-green on <body>. */
+:root {
+  --bg: #F3F4F1;
+  --bench: #E7E9E4;
+  --bench-edge: #DADDD6;
+  --paper: #FFFFFF;
+  --paper-warm: #FBFAF6;
+  --ink: #14161A;
+  --teal: #0F766E;
+  --teal-dark: #0B5A54;
+  --teal-soft: #CDEAE6;
+  --line: #DADDD6;
+  --shadow: 0 40px 60px -30px rgba(20, 22, 26, .35), 0 12px 20px -12px rgba(20, 22, 26, .18);
+  --shadow-soft: 0 18px 30px -18px rgba(20, 22, 26, .30);
+}
+.accent-orange { --accent: #F97316; }
+.accent-violet { --accent: #7C3AED; }
+.accent-green  { --accent: #16A34A; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
+body { background: var(--bg); position: relative; }
+
+/* The workbench: a surface in perspective across the lower part of the frame */
+.bench {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 330px;
+  background: linear-gradient(180deg, var(--bench) 0%, #ECEEE9 100%);
+  border-top: 2px solid var(--bench-edge);
+}
+.bench::after { /* faint wood-like grain lines */
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 38px, rgba(20,22,26,.012) 38px 40px);
+}
+
+/* Soft contact shadow placed under an object resting on the bench */
+.contact {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20,22,26,.22), rgba(20,22,26,0));
+}
+
+.abs { position: absolute; }

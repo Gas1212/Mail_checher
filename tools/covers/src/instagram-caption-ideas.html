@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: instagram-caption-ideas — blank square photo frame on the workbench, an empty paper
+     tag tied to it by a string (a caption waiting to be written), a pencil. Accent: orange. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .frame-wrap { left: 560px; top: 150px; width: 460px; height: 460px; perspective: 1400px; }
+  .frame {
+    width: 100%; height: 100%; background: var(--paper); border-radius: 10px;
+    padding: 30px; box-shadow: var(--shadow); transform: rotateY(-16deg) rotateX(2deg);
+    transform-origin: 50% 100%;
+  }
+  .photo {
+    position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 4px;
+    background: linear-gradient(180deg, #E4F3F0 0%, var(--teal-soft) 100%);
+  }
+  .sun { left: 250px; top: 70px; width: 92px; height: 92px; border-radius: 50%; background: var(--accent); }
+  .hill-back { left: -120px; top: 230px; width: 520px; height: 420px; border-radius: 50%; background: #5FA9A1; }
+  .hill-front { left: 120px; top: 270px; width: 560px; height: 460px; border-radius: 50%; background: var(--teal); }
+  .hill-shade { left: -60px; top: 330px; width: 380px; height: 300px; border-radius: 50%; background: var(--teal-dark); }
+
+  .frame-contact { left: 520px; top: 585px; width: 560px; height: 48px; }
+
+  .tag-contact { left: 1040px; top: 742px; width: 300px; height: 40px; }
+  .tag {
+    left: 1050px; top: 640px; width: 270px; height: 128px; background: var(--paper-warm);
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+    transform: rotate(-9deg); box-shadow: var(--shadow-soft);
+    filter: drop-shadow(0 14px 14px rgba(20,22,26,.18));
+  }
+  .tag-hole {
+    left: 1082px; top: 690px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--bench); border: 5px solid var(--teal); transform: rotate(-9deg);
+  }
+  .string { left: 0; top: 0; width: 1600px; height: 900px; }
+
+  .pencil-contact { left: 250px; top: 760px; width: 440px; height: 34px; }
+  .pencil { left: 270px; top: 712px; width: 400px; height: 30px; transform: rotate(-11deg); display: flex; }
+  .pencil .end { width: 26px; background: var(--ink); border-radius: 6px 0 0 6px; }
+  .pencil .band { width: 22px; background: #B9BDB5; }
+  .pencil .body {
+    flex: 1; background: linear-gradient(180deg, #14968C 0%, var(--teal) 50%, var(--teal-dark) 100%);
+  }
+  .pencil .cone {
+    width: 70px; background: #EAD9BE;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    position: relative;
+  }
+  .pencil .tip {
+    position: absolute; right: 0; top: 0; width: 22px; height: 100%; background: var(--ink);
+    clip-path: polygon(0 34%, 100% 50%, 0 66%);
+  }
+</style>
+</head>
+<body class="accent-orange">
+  <div class="bench"></div>
+
+  <div class="contact frame-contact"></div>
+  <div class="abs frame-wrap">
+    <div class="frame">
+      <div class="photo">
+        <div class="abs sun"></div>
+        <div class="abs hill-back"></div>
+        <div class="abs hill-front"></div>
+        <div class="abs hill-shade"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact tag-contact"></div>
+  <div class="abs tag"></div>
+  <div class="abs tag-hole"></div>
+  <svg class="abs string" viewBox="0 0 1600 900">
+    <path d="M 968 596 C 1000 640, 1050 650, 1095 703" fill="none" stroke="#14161A" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <div class="contact pencil-contact"></div>
+  <div class="abs pencil">
+    <div class="end"></div><div class="band"></div><div class="body"></div>
+    <div class="cone"><div class="tip"></div></div>
+  </div>
+</body>
+</html>

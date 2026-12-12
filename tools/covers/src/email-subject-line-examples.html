@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: email-subject-line-examples — an open envelope standing on the workbench, paper strips
+     sticking out of it like bookmarks (candidate subject lines), the tallest one marked with a
+     green check (the chosen line). Small stack of index cards beside it. Accent: green. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .env-contact { left: 500px; top: 588px; width: 620px; height: 50px; }
+
+  /* Open flap behind the strips */
+  .flap {
+    left: 540px; top: 236px; width: 520px; height: 150px; background: #DCE0D8;
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
+
+  .strip {
+    position: absolute; width: 78px; border-radius: 10px 10px 0 0;
+    box-shadow: 0 10px 18px -12px rgba(20,22,26,.35);
+  }
+  .s1 { left: 610px; top: 250px; height: 200px; background: var(--teal-soft); transform: rotate(-7deg); }
+  .s2 { left: 705px; top: 190px; height: 260px; background: var(--teal); transform: rotate(-2deg); }
+  .s3 { left: 800px; top: 120px; height: 330px; background: var(--paper); transform: rotate(2deg); }
+  .s4 { left: 895px; top: 215px; height: 235px; background: #7FBFB7; transform: rotate(6deg); }
+
+  /* faint ruled lines on the strips: blank lines waiting for a subject */
+  .strip::after {
+    content: ""; position: absolute; left: 16px; right: 16px; top: 30px; height: 90px;
+    background: repeating-linear-gradient(180deg, rgba(20,22,26,.10) 0 4px, transparent 4px 22px);
+    border-radius: 2px;
+  }
+  .s2::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.28) 0 4px, transparent 4px 22px); }
+  .s3::after { top: 96px; }
+
+  .check {
+    left: 810px; top: 136px; width: 58px; height: 58px; border-radius: 50%;
+    background: var(--accent); transform: rotate(2deg);
+    box-shadow: 0 8px 14px -8px rgba(20,22,26,.4);
+  }
+  .check svg { width: 58px; height: 58px; }
+
+  /* Envelope pocket in front */
+  .pocket {
+    left: 540px; top: 380px; width: 520px; height: 230px; background: var(--paper);
+    border-radius: 0 0 12px 12px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .pocket .left {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #F6F7F4;
+    clip-path: polygon(0 0, 50% 62%, 0 100%);
+  }
+  .pocket .right {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #EFF1EC;
+    clip-path: polygon(100% 0, 50% 62%, 100% 100%);
+  }
+  .pocket .rim { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #E3E6DF; }
+
+  /* Small stack of index cards lying on the bench */
+  .cards-contact { left: 1090px; top: 676px; width: 300px; height: 40px; }
+  .card {
+    position: absolute; width: 230px; height: 120px; background: var(--paper);
+    border-radius: 6px; transform: rotate(-8deg) skewX(-18deg);
+    box-shadow: 0 10px 14px -10px rgba(20,22,26,.35);
+  }
+  .c1 { left: 1120px; top: 600px; background: #EFF1EC; }
+  .c2 { left: 1112px; top: 590px; }
+  .c2::after {
+    content: ""; position: absolute; left: 22px; right: 30px; top: 28px; height: 60px;
+    background: repeating-linear-gradient(180deg, rgba(15,118,110,.35) 0 4px, transparent 4px 20px);
+  }
+</style>
+</head>
+<body class="accent-green">
+  <div class="bench"></div>
+
+  <div class="contact env-contact"></div>
+  <div class="abs flap"></div>
+  <div class="strip s1"></div>
+  <div class="strip s2"></div>
+  <div class="strip s3"></div>
+  <div class="strip s4"></div>
+  <div class="abs check">
+    <svg viewBox="0 0 58 58"><path d="M 17 30 L 25 38 L 42 21" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="abs pocket"><div class="left"></div><div class="right"></div><div class="rim"></div></div>
+
+  <div class="contact cards-contact"></div>
+  <div class="card c1"></div>
+  <div class="card c2"></div>
+</body>
+</html>

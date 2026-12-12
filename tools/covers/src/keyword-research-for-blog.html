@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: keyword-research-for-blog — an open wooden card box on the workbench, index cards standing
+     in it; above the box, a few cards pinned in the air are linked by threads into two small
+     groups (clusters); one thread and its card tab are green. Accent: green. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .box-contact { left: 520px; top: 650px; width: 560px; height: 54px; }
+  .box-back { left: 560px; top: 470px; width: 480px; height: 70px; background: #CDBF9F; border-radius: 8px 8px 0 0; }
+  .box-front { left: 540px; top: 520px; width: 520px; height: 150px; border-radius: 8px;
+    background: linear-gradient(180deg, #E6D7B6, #D6C49C); box-shadow: var(--shadow); }
+  .box-front::after { content: ""; position: absolute; left: 200px; top: 50px; width: 120px; height: 26px; border-radius: 13px;
+    background: rgba(20,22,26,.12); }
+  .icard { position: absolute; width: 120px; height: 150px; background: var(--paper); border-radius: 6px;
+    box-shadow: 0 8px 12px -8px rgba(20,22,26,.35); }
+  .icard::after { content: ""; position: absolute; left: 14px; right: 14px; top: 40px; height: 80px;
+    background: repeating-linear-gradient(180deg, rgba(20,22,26,.14) 0 4px, transparent 4px 18px); }
+  .tab { position: absolute; top: -16px; width: 46px; height: 20px; border-radius: 6px 6px 0 0; background: var(--teal-soft); }
+
+  .threads { left: 0; top: 0; width: 1600px; height: 900px; }
+  .float { position: absolute; width: 110px; height: 76px; background: var(--paper); border-radius: 6px; box-shadow: var(--shadow-soft); }
+  .float::after { content: ""; position: absolute; left: 14px; right: 14px; top: 20px; height: 40px;
+    background: repeating-linear-gradient(180deg, rgba(20,22,26,.14) 0 4px, transparent 4px 14px); }
+  .pin { position: absolute; left: 49px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+  .g .pin { background: var(--accent); }
+  .g { border-top: 8px solid var(--accent); }
+</style>
+</head>
+<body class="accent-green">
+  <div class="bench"></div>
+  <div class="contact box-contact"></div>
+
+  <svg class="abs threads" viewBox="0 0 1600 900">
+    <!-- cluster 1 (teal) -->
+    <g stroke="#0F766E" stroke-width="3" fill="none" opacity=".8">
+      <line x1="505" y1="200" x2="625" y2="140"/>
+      <line x1="625" y1="140" x2="705" y2="250"/>
+      <line x1="505" y1="200" x2="705" y2="250"/>
+    </g>
+    <!-- cluster 2 (green accent) -->
+    <g stroke="#16A34A" stroke-width="4" fill="none">
+      <line x1="905" y1="160" x2="1035" y2="230"/>
+      <line x1="1035" y1="230" x2="1135" y2="140"/>
+      <line x1="905" y1="160" x2="1135" y2="140"/>
+    </g>
+    <!-- threads down into the box -->
+    <g stroke="#14161A" stroke-width="2" fill="none" opacity=".35" stroke-dasharray="6 8">
+      <line x1="705" y1="250" x2="700" y2="430"/>
+      <line x1="1035" y1="230" x2="900" y2="430"/>
+    </g>
+  </svg>
+
+  <div class="float" style="left:450px; top:194px"><div class="pin"></div></div>
+  <div class="float" style="left:570px; top:134px"><div class="pin"></div></div>
+  <div class="float" style="left:650px; top:244px"><div class="pin"></div></div>
+  <div class="float g" style="left:850px; top:154px"><div class="pin"></div></div>
+  <div class="float g" style="left:980px; top:224px"><div class="pin"></div></div>
+  <div class="float g" style="left:1080px; top:134px"><div class="pin"></div></div>
+
+  <div class="abs box-back"></div>
+  <div class="icard" style="left:600px; top:410px"><div class="tab" style="left:12px"></div></div>
+  <div class="icard" style="left:700px; top:420px"><div class="tab" style="left:40px"></div></div>
+  <div class="icard" style="left:800px; top:404px"><div class="tab" style="left:62px; background: var(--accent)"></div></div>
+  <div class="icard" style="left:900px; top:418px"><div class="tab" style="left:22px"></div></div>
+  <div class="abs box-front"></div>
+</body>
+</html>

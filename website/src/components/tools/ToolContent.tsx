@@ -7,6 +7,7 @@ import { JsonLd, ORGANIZATION_ID, WEBSITE_ID } from '@/components/seo/Structured
 import { TOOL_SEO } from '@/lib/toolSeo'
 import { toolIcon } from '@/lib/toolIcons'
 import { isFreeTool, type CatalogTool, type ToolCategory } from '@/lib/toolsCatalog'
+import { useToolGuides, GuideList, GuideCards } from '@/components/blog/ToolGuides'
 
 interface FAQ {
   q: string
@@ -119,6 +120,7 @@ function RelatedList({ tools }: { tools: CatalogTool[] }) {
 export default function ToolContent({ sections, faqs, schemaId = 'tool-schema' }: ToolContentProps) {
   const { tool, category } = useCurrentTool()
   const related = (category?.tools || []).filter((t) => t.href !== tool?.href).slice(0, 5)
+  const guides = useToolGuides()
   const items = sections.map((s) => ({ ...s, id: slugify(s.h2) }))
   const toc = [...items.map((s) => ({ id: s.id, label: s.h2 })), ...(faqs.length ? [{ id: 'faq', label: 'FAQ' }] : [])]
 
@@ -150,6 +152,12 @@ export default function ToolContent({ sections, faqs, schemaId = 'tool-schema' }
                 <div>
                   <p className="mb-2 px-2 font-mono text-[11px] font-medium uppercase tracking-wide text-sg-muted">Related tools</p>
                   <RelatedList tools={related} />
+                </div>
+              )}
+              {guides.length > 0 && (
+                <div>
+                  <p className="mb-2 px-2 font-mono text-[11px] font-medium uppercase tracking-wide text-sg-muted">From the blog</p>
+                  <GuideList guides={guides} />
                 </div>
               )}
             </div>
@@ -206,6 +214,8 @@ export default function ToolContent({ sections, faqs, schemaId = 'tool-schema' }
                 </div>
               </div>
             )}
+
+            {guides.length > 0 && <GuideCards guides={guides} heading={tool ? `Guides that use ${tool.name}` : 'Guides from the blog'} />}
 
             {related.length > 0 && (
               <div className="rounded-mod border border-sg-line bg-white p-4 lg:hidden">

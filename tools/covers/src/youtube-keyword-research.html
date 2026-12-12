@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: youtube-keyword-research — a film reel standing on the workbench, its strip of film
+     unrolling to the right and turning into a row of small hanging tags (keywords), one green.
+     Accent: green. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .reel-contact { left: 300px; top: 650px; width: 420px; height: 50px; }
+  .reel {
+    left: 330px; top: 250px; width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, var(--teal-dark) 0 28px, var(--teal) 29px 100%);
+    box-shadow: var(--shadow);
+  }
+  .reel .hole {
+    position: absolute; width: 92px; height: 92px; border-radius: 50%; background: var(--bg);
+    box-shadow: inset 0 6px 10px rgba(20,22,26,.18);
+  }
+  .h1 { left: 144px; top: 40px; }
+  .h2 { left: 248px; top: 116px; }
+  .h3 { left: 208px; top: 238px; }
+  .h4 { left: 80px;  top: 238px; }
+  .h5 { left: 40px;  top: 116px; }
+  .reel .rim {
+    position: absolute; inset: 12px; border-radius: 50%; border: 6px solid rgba(255,255,255,.14);
+  }
+
+  /* the film strip leaving the reel and running along a thin line */
+  .film {
+    left: 640px; top: 300px; width: 330px; height: 64px; background: var(--ink);
+    border-radius: 4px; transform: rotate(4deg); transform-origin: left center;
+    box-shadow: var(--shadow-soft);
+  }
+  .film::before, .film::after {
+    content: ""; position: absolute; left: 8px; right: 8px; height: 8px;
+    background: repeating-linear-gradient(90deg, #E7E9E4 0 12px, transparent 12px 24px);
+  }
+  .film::before { top: 6px; }
+  .film::after { bottom: 6px; }
+  .frame {
+    position: absolute; top: 18px; width: 48px; height: 28px; border-radius: 2px; background: #3A3F45;
+  }
+  .f1 { left: 30px; } .f2 { left: 98px; } .f3 { left: 166px; } .f4 { left: 234px; }
+
+  /* the string the tags hang from */
+  .line { left: 0; top: 0; width: 1600px; height: 900px; }
+
+  .tag {
+    position: absolute; width: 96px; height: 132px; background: var(--paper);
+    border-radius: 10px 10px 14px 14px; box-shadow: var(--shadow-soft);
+    transform-origin: 50% -30px;
+  }
+  .tag::before { /* eyelet */
+    content: ""; position: absolute; left: 38px; top: 12px; width: 20px; height: 20px;
+    border-radius: 50%; background: var(--bg); box-shadow: inset 0 2px 4px rgba(20,22,26,.2);
+  }
+  .tag::after { /* blank lines */
+    content: ""; position: absolute; left: 18px; right: 18px; top: 54px; height: 56px;
+    background: repeating-linear-gradient(180deg, rgba(20,22,26,.12) 0 4px, transparent 4px 18px);
+  }
+  .t1 { left: 1000px; top: 380px; transform: rotate(-4deg); }
+  .t2 { left: 1120px; top: 392px; transform: rotate(3deg); background: var(--teal-soft); }
+  .t3 { left: 1240px; top: 398px; transform: rotate(-2deg); background: var(--accent); }
+  .t3::after { background: repeating-linear-gradient(180deg, rgba(255,255,255,.5) 0 4px, transparent 4px 18px); }
+  .t3::before { background: #E9F7EE; }
+  .t4 { left: 1240px; top: 398px; display: none; }
+
+  .tag-contact { top: 640px; height: 26px; }
+  .tc1 { left: 990px; width: 120px; }
+  .tc2 { left: 1110px; width: 120px; }
+  .tc3 { left: 1230px; width: 120px; }
+</style>
+</head>
+<body class="accent-green">
+  <div class="bench"></div>
+
+  <div class="contact reel-contact"></div>
+  <div class="contact tag-contact tc1"></div>
+  <div class="contact tag-contact tc2"></div>
+  <div class="contact tag-contact tc3"></div>
+
+  <!-- string from the end of the film over the tags -->
+  <svg class="abs line" viewBox="0 0 1600 900">
+    <path d="M960 352 C 1010 350, 1040 352, 1048 362 M1048 362 C 1090 360, 1130 362, 1168 374 M1168 374 C 1210 374, 1250 378, 1288 380 M1288 380 C 1320 380, 1350 372, 1380 360"
+          fill="none" stroke="#14161A" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    <line x1="1048" y1="362" x2="1048" y2="392" stroke="#14161A" stroke-width="3" opacity=".75"/>
+    <line x1="1168" y1="374" x2="1168" y2="404" stroke="#14161A" stroke-width="3" opacity=".75"/>
+    <line x1="1288" y1="380" x2="1288" y2="410" stroke="#14161A" stroke-width="3" opacity=".75"/>
+  </svg>
+
+  <div class="abs film">
+    <div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div><div class="frame f4"></div>
+  </div>
+
+  <div class="abs reel">
+    <div class="rim"></div>
+    <div class="hole h1"></div><div class="hole h2"></div><div class="hole h3"></div>
+    <div class="hole h4"></div><div class="hole h5"></div>
+  </div>
+
+  <div class="tag t1"></div>
+  <div class="tag t2"></div>
+  <div class="tag t3"></div>
+</body>
+</html>

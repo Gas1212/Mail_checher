@@ -1,0 +1,13 @@
+{
+  "name": "sugesto-blog-covers",
+  "private": true,
+  "type": "module",
+  "description": "Renders blog cover pages (src/<slug>.html) to website/public/covers/<slug>.webp",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.1.0",
+    "sharp": "^0.35.6"
+  }
+}

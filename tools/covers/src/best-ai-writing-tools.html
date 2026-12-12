@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: best-ai-writing-tools — a workshop pegboard standing on the workbench with writing tools
+     hung in a grid: a pen, a fountain pen nib, a keyboard key, a pencil, a marker and a brush;
+     one tool (the fountain pen) is violet. Accent: violet. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .board-contact { left: 440px; top: 640px; width: 720px; height: 50px; }
+  .board { left: 480px; top: 150px; width: 640px; height: 500px; border-radius: 16px;
+    background-color: #E4DCCB;
+    background-image: radial-gradient(circle, rgba(20,22,26,.30) 0 5px, transparent 6px);
+    background-size: 40px 40px; background-position: 20px 20px; box-shadow: var(--shadow); }
+  .hook { position: absolute; width: 10px; height: 26px; border-radius: 5px; background: #8E949B; }
+
+  .tool { position: absolute; box-shadow: var(--shadow-soft); }
+  /* ballpoint pen */
+  .pen { left: 590px; top: 220px; width: 26px; height: 180px; border-radius: 13px 13px 4px 4px; background: var(--teal); }
+  .pen::after { content: ""; position: absolute; left: 3px; bottom: -26px; border-top: 26px solid #C9CDC6; border-left: 10px solid transparent; border-right: 10px solid transparent; }
+  .pen::before { content: ""; position: absolute; right: -8px; top: 14px; width: 6px; height: 60px; border-radius: 3px; background: var(--teal-dark); }
+  /* fountain pen (accent) */
+  .fp { left: 770px; top: 210px; width: 34px; height: 170px; border-radius: 17px 17px 6px 6px; background: var(--accent); }
+  .fp-nib { left: 773px; top: 378px; width: 28px; height: 48px; background: #E7E9E4;
+    clip-path: polygon(0 0, 100% 0, 50% 100%); box-shadow: none; }
+  .fp-nib::after { content: ""; position: absolute; left: 13px; top: 8px; width: 2px; height: 34px; background: rgba(20,22,26,.4); }
+  /* keyboard key */
+  .key { left: 930px; top: 230px; width: 110px; height: 104px; border-radius: 18px; background: var(--paper);
+    border-bottom: 12px solid #DADDD6; }
+  /* pencil */
+  .pencil { left: 600px; top: 470px; width: 220px; height: 24px; border-radius: 3px;
+    background: linear-gradient(180deg, #3A3F45 0 50%, var(--ink) 50%); }
+  .pencil::after { content: ""; position: absolute; right: -32px; top: 0; border-left: 32px solid #E7E9E4; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+  /* marker */
+  .marker { left: 880px; top: 440px; width: 48px; height: 150px; border-radius: 10px; background: var(--teal-soft); }
+  .marker::after { content: ""; position: absolute; left: 8px; top: -26px; width: 32px; height: 30px; border-radius: 8px 8px 0 0; background: var(--teal); }
+  /* brush */
+  .brush { left: 990px; top: 420px; width: 16px; height: 170px; border-radius: 8px; background: #C9CDC6; }
+  .brush::before { content: ""; position: absolute; left: -6px; top: -50px; width: 28px; height: 56px; border-radius: 14px 14px 4px 4px; background: var(--ink); }
+</style>
+</head>
+<body class="accent-violet">
+  <div class="bench"></div>
+  <div class="contact board-contact"></div>
+  <div class="abs board"></div>
+
+  <div class="hook" style="left:598px; top:196px"></div>
+  <div class="hook" style="left:782px; top:186px"></div>
+  <div class="hook" style="left:980px; top:206px"></div>
+  <div class="hook" style="left:705px; top:446px"></div>
+  <div class="hook" style="left:899px; top:404px"></div>
+  <div class="hook" style="left:993px; top:356px"></div>
+
+  <div class="tool pen"></div>
+  <div class="tool fp"></div>
+  <div class="tool fp-nib"></div>
+  <div class="tool key"></div>
+  <div class="tool pencil"></div>
+  <div class="tool marker"></div>
+  <div class="tool brush"></div>
+</body>
+</html>

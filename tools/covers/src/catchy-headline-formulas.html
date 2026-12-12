@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: catchy-headline-formulas — a folded newspaper front page lying on the workbench; its
+     headline block is empty (a blank band), with small green paper sparks bursting around it.
+     Accent: green. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .paper-contact { left: 420px; top: 650px; width: 780px; height: 60px; }
+  .paper { left: 470px; top: 210px; width: 660px; height: 460px;
+    transform: perspective(1400px) rotateX(38deg) rotateZ(-4deg); transform-origin: 50% 100%; }
+  .sheet { position: absolute; inset: 0; background: var(--paper-warm); border-radius: 6px; box-shadow: var(--shadow); }
+  .fold { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: rgba(20,22,26,.10); }
+  .fold::after { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 40px;
+    background: linear-gradient(180deg, rgba(20,22,26,.06), rgba(20,22,26,0)); }
+  .mast { position: absolute; left: 40px; right: 40px; top: 30px; height: 14px; border-radius: 3px; background: var(--ink); opacity: .85; }
+  .rule { position: absolute; left: 40px; right: 40px; height: 3px; background: var(--ink); opacity: .7; }
+  .ru1 { top: 58px; } .ru2 { top: 64px; height: 1px; }
+  /* empty headline block */
+  .headline { position: absolute; left: 40px; right: 40px; top: 86px; height: 92px; border-radius: 6px;
+    background: repeating-linear-gradient(135deg, rgba(15,118,110,.06) 0 10px, transparent 10px 20px);
+    border: 3px dashed var(--teal); }
+  .col { position: absolute; top: 200px; width: 180px; height: 230px;
+    background: repeating-linear-gradient(180deg, rgba(20,22,26,.22) 0 5px, transparent 5px 16px); }
+  .c1 { left: 40px; } .c2 { left: 240px; } .c3 { left: 440px; }
+  .photo { position: absolute; left: 440px; top: 200px; width: 180px; height: 110px; border-radius: 4px; background: var(--teal-soft); }
+
+  .spark { position: absolute; background: var(--accent); border-radius: 3px; }
+  .dot { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+</style>
+</head>
+<body class="accent-green">
+  <div class="bench"></div>
+  <div class="contact paper-contact"></div>
+
+  <div class="abs paper">
+    <div class="sheet"></div>
+    <div class="mast"></div>
+    <div class="rule ru1"></div><div class="rule ru2"></div>
+    <div class="headline"></div>
+    <div class="col c1"></div><div class="col c2"></div><div class="col c3"></div>
+    <div class="photo"></div>
+    <div class="fold"></div>
+  </div>
+
+  <!-- sparks around the headline block -->
+  <div class="abs" style="left:0; top:0; width:1600px; height:900px; transform: translate(0, 110px) scale(.9); transform-origin: 790px 300px;">
+  <div class="spark" style="left:440px; top:250px; width:60px; height:12px; transform: rotate(-30deg)"></div>
+  <div class="spark" style="left:520px; top:170px; width:12px; height:44px; transform: rotate(-40deg)"></div>
+  <div class="spark" style="left:1110px; top:240px; width:60px; height:12px; transform: rotate(28deg)"></div>
+  <div class="spark" style="left:1050px; top:170px; width:12px; height:44px; transform: rotate(40deg)"></div>
+  <div class="spark" style="left:780px; top:150px; width:12px; height:56px;"></div>
+  <div class="spark" style="left:700px; top:165px; width:12px; height:44px; transform: rotate(-25deg)"></div>
+  <div class="spark" style="left:870px; top:165px; width:12px; height:44px; transform: rotate(25deg)"></div>
+  <div class="dot" style="left:600px; top:180px"></div>
+  <div class="dot" style="left:980px; top:172px"></div>
+  <div class="dot" style="left:420px; top:310px; width:10px; height:10px"></div>
+  <div class="dot" style="left:1170px; top:300px; width:10px; height:10px"></div>
+</div>
+</body>
+</html>
