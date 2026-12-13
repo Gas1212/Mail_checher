@@ -12,6 +12,7 @@ import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText, toDomain } from '@/lib/handoff'
 
 interface BlacklistResult {
   target: string;
@@ -23,6 +24,7 @@ interface BlacklistResult {
 
 export default function BlacklistCheckerPage() {
   const [target, setTarget] = useState('');
+  useHandoffText((t) => setTarget(toDomain(t)));
   const [targetType, setTargetType] = useState<'domain' | 'ip'>('domain');
   const [result, setResult] = useState<BlacklistResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);

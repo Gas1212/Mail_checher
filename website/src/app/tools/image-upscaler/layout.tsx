@@ -1,12 +1,9 @@
-import type { Metadata } from 'next'
+import { toolMetadata } from '@/lib/toolSeo'
+import { getGuidesForTool } from '@/lib/blogLinks'
+import { ToolGuidesProvider } from '@/components/blog/ToolGuides'
 
-export const metadata: Metadata = {
-  title: 'Image Upscaler – Free 4x AI Image Enhancer | Sugesto',
-  description:
-    'Upscale and enhance images 4x for free. Upload any photo and download a high-resolution version instantly — no registration, no watermark.',
-  keywords: ['image upscaler', '4x upscale', 'super resolution', 'enhance image', 'free image upscaler', 'image enlarger'],
-}
+export const metadata = toolMetadata('image-upscaler')
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+  return <ToolGuidesProvider guides={getGuidesForTool('image-upscaler')}>{children}</ToolGuidesProvider>
 }

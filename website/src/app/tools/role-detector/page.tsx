@@ -12,6 +12,7 @@ import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 interface DetectionResult {
   email: string;
@@ -23,6 +24,7 @@ interface DetectionResult {
 
 export default function RoleDetectorPage() {
   const [email, setEmail] = useState('');
+  useHandoffText((t) => setEmail(t.trim()));
   const [result, setResult] = useState<DetectionResult | null>(null);
   const [isDetecting, setIsDetecting] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);

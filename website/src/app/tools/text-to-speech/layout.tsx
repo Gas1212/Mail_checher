@@ -1,12 +1,9 @@
-import type { Metadata } from 'next'
+import { toolMetadata } from '@/lib/toolSeo'
+import { getGuidesForTool } from '@/lib/blogLinks'
+import { ToolGuidesProvider } from '@/components/blog/ToolGuides'
 
-export const metadata: Metadata = {
-  title: 'Text to Speech – Arabic, English, French, German | Sugesto',
-  description:
-    'Free AI text-to-speech tool supporting Arabic, English, French and German. Powered by Microsoft neural voices. Generate audio instantly and download as MP3.',
-  keywords: ['text to speech', 'TTS', 'Arabic TTS', 'French TTS', 'German TTS', 'free TTS online'],
-}
+export const metadata = toolMetadata('text-to-speech')
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children
+  return <ToolGuidesProvider guides={getGuidesForTool('text-to-speech')}>{children}</ToolGuidesProvider>
 }

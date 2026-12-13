@@ -12,6 +12,7 @@ import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText, toDomain } from '@/lib/handoff'
 
 interface SitemapInfo {
   url: string;
@@ -29,6 +30,7 @@ interface FinderResult {
 
 export default function SitemapFinderPage() {
   const [domain, setDomain] = useState('');
+  useHandoffText((t) => setDomain(toDomain(t)));
   const [result, setResult] = useState<FinderResult | null>(null);
   const [isSearching, setIsSearching] = useState(false);
   const [error, setError] = useState('');

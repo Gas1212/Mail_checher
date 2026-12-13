@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: ai-tools-for-marketing — an open toolbox on the workbench; instead of tools it holds
+     marketing objects: a megaphone, an envelope, a small bar chart and an orange four-point spark
+     (AI). Accent: orange. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .tb-contact { left: 440px; top: 660px; width: 720px; height: 60px; }
+  .tb-back { left: 500px; top: 420px; width: 600px; height: 70px; background: var(--teal-dark); border-radius: 10px 10px 0 0; }
+  .tb-front { left: 470px; top: 480px; width: 660px; height: 200px; border-radius: 14px;
+    background: linear-gradient(180deg, var(--teal), var(--teal-dark)); box-shadow: var(--shadow); }
+  .tb-front::after { content: ""; position: absolute; left: 290px; top: 40px; width: 80px; height: 30px; border-radius: 6px; background: #C9CDC6; }
+  .lid { left: 540px; top: 330px; width: 520px; height: 40px; border-radius: 20px 20px 6px 6px; background: #0A4A45;
+    transform: rotate(-4deg); }
+  .handle { left: 690px; top: 300px; width: 220px; height: 44px; border: 12px solid #3A3F45; border-bottom: none; border-radius: 22px 22px 0 0; transform: rotate(-4deg); }
+
+  /* megaphone */
+  .mega { left: 540px; top: 330px; width: 200px; height: 140px; transform: rotate(-18deg); }
+  .mega-cone { position: absolute; left: 40px; top: 10px; width: 150px; height: 120px; background: var(--paper);
+    clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%); }
+  .mega-back { position: absolute; left: 10px; top: 42px; width: 40px; height: 56px; border-radius: 8px; background: #C9CDC6; }
+  .mega-rim { position: absolute; left: 180px; top: 6px; width: 18px; height: 128px; border-radius: 9px; background: #E7E9E4; }
+
+  /* envelope */
+  .env { left: 760px; top: 370px; width: 170px; height: 112px; background: var(--paper); border-radius: 6px; transform: rotate(8deg);
+    box-shadow: var(--shadow-soft); overflow: hidden; }
+  .env::before { content: ""; position: absolute; inset: 0; background: #EEF0EB; clip-path: polygon(0 0, 50% 58%, 100% 0); }
+
+  /* chart */
+  .chart { left: 930px; top: 350px; width: 120px; height: 130px; background: var(--paper); border-radius: 8px; transform: rotate(-6deg);
+    box-shadow: var(--shadow-soft); }
+  .b { position: absolute; bottom: 16px; width: 20px; border-radius: 4px 4px 0 0; background: var(--teal); }
+
+  /* AI spark */
+  .spark { left: 980px; top: 210px; width: 110px; height: 110px; background: var(--accent);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+  .spark2 { left: 1080px; top: 190px; width: 40px; height: 40px; background: var(--accent); opacity: .8;
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+</style>
+</head>
+<body class="accent-orange">
+  <div class="bench"></div>
+  <div class="contact tb-contact"></div>
+
+  <div class="abs tb-back"></div>
+  <div class="abs mega"><div class="mega-back"></div><div class="mega-cone"></div><div class="mega-rim"></div></div>
+  <div class="abs env"></div>
+  <div class="abs chart">
+    <div class="b" style="left:18px; height:30px"></div>
+    <div class="b" style="left:50px; height:56px"></div>
+    <div class="b" style="left:82px; height:86px; background: var(--teal-dark)"></div>
+  </div>
+  <div class="abs spark"></div>
+  <div class="abs spark2"></div>
+  <div class="abs tb-front"></div>
+</body>
+</html>

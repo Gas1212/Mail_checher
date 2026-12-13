@@ -11,8 +11,8 @@ import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
-import RelatedTools from '@/components/tools/RelatedTools';
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 interface ValidationResult {
   email: string;
@@ -28,6 +28,7 @@ interface ValidationResult {
 
 export default function EmailCheckerPage() {
   const [email, setEmail] = useState('');
+  useHandoffText((t) => setEmail(t.trim()));
   const [result, setResult] = useState<ValidationResult | null>(null);
   const [isValidating, setIsValidating] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -287,31 +288,6 @@ export default function EmailCheckerPage() {
         </div>
       </main>
 
-      <RelatedTools
-        tools={[
-          {
-            name: 'Bulk Email Checker',
-            description: 'Validate multiple emails at once',
-            href: '/tools/bulk-checker',
-            icon: Zap,
-            color: 'from-blue-500 to-cyan-500',
-          },
-          {
-            name: 'MX Lookup',
-            description: 'Check mail exchange records',
-            href: '/tools/mx-lookup',
-            icon: Shield,
-            color: 'from-green-500 to-emerald-500',
-          },
-          {
-            name: 'All Tools',
-            description: 'Explore our complete toolset',
-            href: '/tools',
-            icon: Mail,
-            color: 'from-indigo-500 to-purple-500',
-          },
-        ]}
-      />
 
       <ToolContent
         schemaId="email-checker-faq"

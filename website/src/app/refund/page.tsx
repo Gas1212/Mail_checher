@@ -3,8 +3,9 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 
 export const metadata = {
-  title: 'Refund Policy - Sugesto',
-  description: 'Refund policy for Sugesto paid plans',
+  title: 'Refund Policy',
+  alternates: { canonical: 'https://sugesto.xyz/refund' },
+  description: 'Sugesto Pro refund policy: 30-day money-back guarantee on your first payment, how to ask for a refund, and how cancellation works.',
 };
 
 export default function RefundPage() {

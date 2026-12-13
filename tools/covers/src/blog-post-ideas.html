@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: blog-post-ideas — a garland of glass light bulbs strung above the workbench, hanging
+     from a curved wire; all bulbs are clear except one, lit in orange with a soft glow (the idea
+     worth writing). A spare bulb lies on the bench. Accent: orange. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .wire { left: 0; top: 0; width: 1600px; height: 900px; }
+  .bulb { position: absolute; width: 80px; }
+  .socket { width: 34px; height: 40px; margin: 0 auto; border-radius: 6px 6px 4px 4px;
+    background: repeating-linear-gradient(180deg, #3A3F45 0 6px, var(--ink) 6px 10px); }
+  .glass { width: 80px; height: 96px; margin-top: -4px; border-radius: 50% 50% 48% 48% / 56% 56% 44% 44%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95) 0 12%, rgba(255,255,255,.55) 40%, rgba(205,234,230,.55) 100%);
+    border: 2px solid rgba(15,118,110,.18); box-shadow: var(--shadow-soft); position: relative; }
+  .glass::after { /* filament */
+    content: ""; position: absolute; left: 30px; top: 0; width: 20px; height: 44px;
+    border-left: 3px solid rgba(20,22,26,.30); border-right: 3px solid rgba(20,22,26,.30); }
+  .lit .glass { background: radial-gradient(circle at 40% 35%, #FFE3CC 0 18%, var(--accent) 70%);
+    border-color: rgba(249,115,22,.4); box-shadow: 0 0 60px 20px rgba(249,115,22,.28), var(--shadow-soft); }
+  .lit .glass::after { border-color: rgba(255,255,255,.85); }
+  .glow { left: 670px; top: 230px; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(249,115,22,.16), rgba(249,115,22,0)); }
+
+  .spare { left: 1180px; top: 612px; transform: rotate(-80deg); }
+  .spare-contact { left: 1140px; top: 690px; width: 170px; height: 30px; }
+</style>
+</head>
+<body class="accent-orange">
+  <div class="bench"></div>
+  <div class="abs glow"></div>
+
+  <svg class="abs wire" viewBox="0 0 1600 900">
+    <path d="M150 170 Q 800 420 1450 170" fill="none" stroke="#14161A" stroke-width="4" opacity=".8"/>
+    <circle cx="150" cy="170" r="8" fill="#14161A"/>
+    <circle cx="1450" cy="170" r="8" fill="#14161A"/>
+  </svg>
+
+  <!-- bulbs hang along the curve: y on curve ≈ 170 + 250*4t(1-t) -->
+  <div class="bulb" style="left:300px; top:240px"><div class="socket"></div><div class="glass"></div></div>
+  <div class="bulb" style="left:460px; top:270px"><div class="socket"></div><div class="glass"></div></div>
+  <div class="bulb" style="left:620px; top:290px"><div class="socket"></div><div class="glass"></div></div>
+  <div class="bulb lit" style="left:780px; top:296px"><div class="socket"></div><div class="glass"></div></div>
+  <div class="bulb" style="left:940px; top:290px"><div class="socket"></div><div class="glass"></div></div>
+  <div class="bulb" style="left:1100px; top:270px"><div class="socket"></div><div class="glass"></div></div>
+  <div class="bulb" style="left:1260px; top:240px"><div class="socket"></div><div class="glass"></div></div>
+
+  <div class="contact spare-contact"></div>
+  <div class="bulb spare"><div class="socket"></div><div class="glass"></div></div>
+</body>
+</html>

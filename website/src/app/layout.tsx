@@ -10,10 +10,10 @@ const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500'], variable: 
 export const metadata: Metadata = {
   metadataBase: new URL('https://sugesto.xyz'),
   title: {
-    default: 'Sugesto - Professional Email Validation & SEO Tools',
+    default: 'Sugesto - Free Email, SEO, PDF & AI Tools',
     template: '%s - Sugesto',
   },
-  description: 'Professional email validation and SEO tools with syntax, DNS, SMTP verification, sitemap validation and more',
+  description: 'Free online tools for email validation, email marketing, SEO, PDF, images and audio. Most need no account.',
   keywords: ['email validation', 'email checker', 'SMTP verification', 'DNS lookup', 'SEO tools', 'sitemap validator'],
   authors: [{ name: 'Sugesto' }],
   creator: 'Sugesto',
@@ -26,15 +26,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://sugesto.xyz',
     siteName: 'Sugesto',
-    title: 'Sugesto - Professional Email Validation & SEO Tools',
-    description: 'Professional email validation and SEO tools with syntax, DNS, SMTP verification, sitemap validation and more',
+    title: 'Sugesto - Free Email, SEO, PDF & AI Tools',
+    description: 'Free online tools for email validation, email marketing, SEO, PDF, images and audio. Most need no account.',
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Sugesto – free email, SEO, PDF and AI tools' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sugesto - Professional Email Validation & SEO Tools',
-    description: 'Professional email validation and SEO tools',
+    title: 'Sugesto - Free Email, SEO, PDF & AI Tools',
+    description: 'Free online tools for email validation, email marketing, SEO, PDF, images and audio.',
+    images: ['/og.png'],
   },
   robots: {
     index: true,
@@ -45,12 +46,6 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
-    },
-  },
-  alternates: {
-    canonical: 'https://sugesto.xyz',
-    languages: {
-      'en-US': 'https://sugesto.xyz',
     },
   },
 }
@@ -69,8 +64,7 @@ export default function RootLayout({
       </head>
       <body className={`${plexSans.variable} ${plexMono.variable} font-sans`}>
         <GoogleTagManagerNoScript />
-        <StructuredData type="website" />
-        <StructuredData type="organization" />
+        <StructuredData />
         {children}
       </body>
     </html>

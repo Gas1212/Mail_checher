@@ -3,11 +3,20 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ToolsIndex from '@/components/tools/ToolsIndex';
 import { TOOL_COUNT } from '@/lib/toolsCatalog';
+import { OG_IMAGE } from '@/lib/toolSeo';
 
 export const metadata: Metadata = {
-  title: 'Email, SEO, PDF & AI Tools - Sugesto',
+  title: 'All Tools – Email, SEO, PDF, Image & AI',
   description:
     'All Sugesto tools in one place: email validation, email marketing, SEO, PDF, image, audio and language tools. Most tools are free and need no account.',
+  alternates: { canonical: 'https://sugesto.xyz/tools' },
+  openGraph: {
+    images: OG_IMAGE,
+    title: 'All Tools – Email, SEO, PDF, Image & AI - Sugesto',
+    description: 'Email, SEO, PDF, image and audio tools. Most are free and need no account.',
+    url: 'https://sugesto.xyz/tools',
+    type: 'website',
+  },
 };
 
 export default function ToolsPage() {

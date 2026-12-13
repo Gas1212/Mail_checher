@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { Upload, Lock } from 'lucide-react'
 import ToolHero, { ToolWorkspace } from '@/components/tools/ToolHero'
+import { useHandoffFile } from '@/lib/handoff'
 
 interface ShellProps {
   icon: ReactNode
@@ -41,6 +42,8 @@ interface DropProps {
 export function FileDrop({ accept, multiple = false, label, hint, onFiles }: DropProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
+  // A file dropped on the home page is opened here directly.
+  useHandoffFile((f) => onFiles([f]), accept)
   const pick = (list: FileList | null) => {
     const files = Array.from(list || [])
     if (files.length) onFiles(multiple ? files : files.slice(0, 1))

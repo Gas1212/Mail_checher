@@ -58,7 +58,35 @@ module.exports = {
       transitionTimingFunction: {
         'out-quad': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
       },
+      // Blog articles: class "prose prose-sugesto"
+      typography: {
+        sugesto: {
+          css: {
+            '--tw-prose-body': '#2E3238',
+            '--tw-prose-headings': '#14161A',
+            '--tw-prose-lead': '#5B6069',
+            '--tw-prose-links': '#0F766E',
+            '--tw-prose-bold': '#14161A',
+            '--tw-prose-counters': '#5B6069',
+            '--tw-prose-bullets': '#0F766E',
+            '--tw-prose-hr': '#DADDD6',
+            '--tw-prose-quotes': '#14161A',
+            '--tw-prose-quote-borders': '#0F766E',
+            '--tw-prose-captions': '#5B6069',
+            '--tw-prose-code': '#14161A',
+            '--tw-prose-pre-code': '#ECEDE9',
+            '--tw-prose-pre-bg': '#14161A',
+            '--tw-prose-th-borders': '#DADDD6',
+            '--tw-prose-td-borders': '#ECEDE9',
+            a: { textUnderlineOffset: '3px', '&:hover': { color: '#0B5A54' } },
+            blockquote: { fontStyle: 'normal', backgroundColor: '#FFFFFF', padding: '0.75em 1em' },
+            'blockquote p:first-of-type::before': { content: 'none' },
+            'blockquote p:last-of-type::after': { content: 'none' },
+            table: { display: 'block', overflowX: 'auto' },
+          },
+        },
+      },
     },
   },
-  plugins: [],
+  plugins: [require('@tailwindcss/typography')],
 }

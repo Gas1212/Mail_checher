@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ToolContent from '@/components/tools/ToolContent'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://api.sugesto.xyz/api'
 const MAX_CHARS = 500
@@ -22,6 +23,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error' | 'retry'
 export default function TextToSpeechPage() {
   const [lang, setLang] = useState(LANGUAGES[0])
   const [text, setText] = useState('')
+  useHandoffText(setText)
   const [status, setStatus] = useState<Status>('idle')
   const [audioSrc, setAudioSrc] = useState<string | null>(null)
   const [audioFormat, setAudioFormat] = useState('wav')
@@ -261,9 +263,9 @@ export default function TextToSpeechPage() {
           <div className="mt-6 bg-sg-teal-soft border border-sg-line rounded-xl p-4 flex items-start gap-3">
             <Mic className="w-5 h-5 text-sg-teal mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-sg-ink">Voice to Text coming soon</p>
+              <p className="text-sm font-medium text-sg-ink">Need the opposite?</p>
               <p className="text-xs text-sg-teal mt-0.5">
-                Speech recognition (Arabic / EN / FR / DE) powered by OpenAI Whisper — in development.
+                <a href="/tools/voice-to-text" className="underline hover:text-sg-teal-dark">Voice to Text</a> turns an audio file into text, in many languages.
               </p>
             </div>
           </div>

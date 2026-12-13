@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: ai-email-marketing — paper airplanes folded from envelopes fly in formation from a
+     stack of envelopes on the workbench toward the upper right; the lead plane is violet (AI).
+     Dashed flight trails. Accent: violet. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .plane { position: absolute; width: 200px; height: 110px; filter: drop-shadow(0 22px 18px rgba(20,22,26,.18)); }
+  .plane div { position: absolute; inset: 0; }
+  .plane .top { background: #FFFFFF; clip-path: polygon(0 0, 100% 36%, 30% 50%); }
+  .plane .low { background: #E6E9E3; clip-path: polygon(30% 50%, 100% 36%, 10% 100%); }
+  .plane .keel { background: #CBD0C8; clip-path: polygon(30% 50%, 100% 36%, 36% 70%); }
+  .plane.teal .top { background: #5FA9A1; } .plane.teal .low { background: var(--teal); } .plane.teal .keel { background: var(--teal-dark); }
+  .plane.lead .top { background: #A78BFA; } .plane.lead .low { background: var(--accent); } .plane.lead .keel { background: #5B21B6; }
+
+  .p1 { left: 980px; top: 190px; transform: rotate(-14deg) scale(1.25); }
+  .p2 { left: 790px; top: 300px; transform: rotate(-14deg) scale(1.05); }
+  .p3 { left: 1000px; top: 400px; transform: rotate(-14deg) scale(1.0); }
+  .p4 { left: 610px; top: 410px; transform: rotate(-14deg) scale(.9); }
+  .p5 { left: 820px; top: 500px; transform: rotate(-14deg) scale(.85); }
+
+  .trails { left: 0; top: 0; width: 1600px; height: 900px; }
+
+  .stack-contact { left: 300px; top: 690px; width: 380px; height: 44px; }
+  .env {
+    position: absolute; left: 330px; width: 300px; height: 150px; background: var(--paper);
+    border-radius: 8px; transform: skewX(-22deg) rotate(-6deg); overflow: hidden;
+    box-shadow: 0 10px 14px -10px rgba(20,22,26,.35);
+  }
+  .env::after {
+    content: ""; position: absolute; inset: 0; background: #ECEEE9;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+  }
+  .e1 { top: 600px; } .e2 { top: 586px; left: 336px; } .e3 { top: 572px; left: 342px; }
+</style>
+</head>
+<body class="accent-violet">
+  <div class="bench"></div>
+
+  <svg class="abs trails" viewBox="0 0 1600 900">
+    <g fill="none" stroke="#9AA39B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 18">
+      <path d="M 560 560 C 700 470, 820 330, 990 270"/>
+      <path d="M 520 600 C 640 520, 700 420, 800 372"/>
+      <path d="M 600 640 C 760 580, 880 520, 1010 470"/>
+    </g>
+  </svg>
+
+  <div class="contact stack-contact"></div>
+  <div class="env e1"></div><div class="env e2"></div><div class="env e3"></div>
+
+  <div class="plane p5"><div class="top"></div><div class="low"></div><div class="keel"></div></div>
+  <div class="plane teal p4"><div class="top"></div><div class="low"></div><div class="keel"></div></div>
+  <div class="plane p3"><div class="top"></div><div class="low"></div><div class="keel"></div></div>
+  <div class="plane teal p2"><div class="top"></div><div class="low"></div><div class="keel"></div></div>
+  <div class="plane lead p1"><div class="top"></div><div class="low"></div><div class="keel"></div></div>
+</body>
+</html>

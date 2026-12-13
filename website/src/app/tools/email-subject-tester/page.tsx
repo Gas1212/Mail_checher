@@ -9,6 +9,7 @@ import ToolContent from '@/components/tools/ToolContent'
 import { analyzeSubject } from '@/lib/emailRules'
 import CheckRow from '@/components/tools/CheckRow'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -20,6 +21,7 @@ function scoreColor(score: number) {
 
 export default function EmailSubjectTesterPage() {
   const [subject, setSubject] = useState('')
+  useHandoffText((t) => setSubject(t.trim().slice(0, 200)))
   const [preheader, setPreheader] = useState('')
   const [sender, setSender] = useState('')
   const [about, setAbout] = useState('')

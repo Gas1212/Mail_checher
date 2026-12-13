@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { Upload, Download, ImageIcon, Loader2, ZoomIn } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffFile } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -32,6 +33,8 @@ export default function ImageUpscalerPage() {
     const url = URL.createObjectURL(f)
     setPreview(url)
   }
+
+  useHandoffFile(handleFile, 'image/jpeg,image/png,image/webp')
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault()
@@ -84,7 +87,7 @@ export default function ImageUpscalerPage() {
       <main className="pt-20 pb-16 px-4">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <ToolHero bare icon={<ZoomIn />} title="Image Upscaler" subtitle={<>Enhance and upscale images 4× with AI — no watermark</>} />
+          <ToolHero bare icon={<ZoomIn />} title="Image Upscaler" subtitle={<>Enlarge images 4× and keep them sharp — free, no watermark</>} />
 
           {/* Upload zone */}
           <div

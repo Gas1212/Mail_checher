@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: rewrite-paragraph-with-ai — two sheets lying flat on the workbench. Left: the original
+     paragraph, half rubbed out by an eraser. Right: the rewritten paragraph, shorter, one line
+     highlighted in violet (the AI suggestion), a pen resting on it. A curved arrow links them.
+     Accent: violet. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .bench { height: 650px; }
+  .scene { left: 0; top: -90px; width: 1600px; height: 900px; perspective: 1500px; perspective-origin: 50% 0%; }
+  .plane {
+    position: absolute; left: 0; top: 0; width: 1600px; height: 900px;
+    transform: rotateX(46deg); transform-origin: 50% 100%;
+  }
+  .sheet {
+    position: absolute; top: 250px; width: 420px; height: 560px; background: var(--paper);
+    border-radius: 8px; box-shadow: 0 30px 40px -26px rgba(20,22,26,.35);
+    padding: 64px 52px; display: flex; flex-direction: column; gap: 26px;
+  }
+  .left-sheet { left: 300px; transform: rotate(-4deg); }
+  .right-sheet { left: 880px; transform: rotate(3deg); }
+
+  .bar { height: 16px; border-radius: 8px; background: #C9CDC5; }
+  .faded { background: #E6E8E3; }
+  .new { background: var(--teal); }
+  .hl { background: var(--accent); }
+
+  .eraser {
+    position: absolute; left: 560px; top: 520px; width: 170px; height: 74px; border-radius: 10px;
+    background: linear-gradient(90deg, #FFFFFF 0 46%, var(--teal) 46% 100%);
+    transform: rotate(-24deg); box-shadow: 0 18px 22px -12px rgba(20,22,26,.45);
+  }
+  .crumbs { position: absolute; left: 520px; top: 610px; width: 120px; height: 30px; }
+  .crumbs i { position: absolute; width: 10px; height: 6px; border-radius: 3px; background: #D9DCD5; }
+
+  .pen {
+    position: absolute; left: 1120px; top: 640px; width: 330px; height: 30px; display: flex;
+    transform: rotate(-32deg); filter: drop-shadow(0 16px 12px rgba(20,22,26,.30));
+  }
+  .pen .cap { width: 90px; background: var(--ink); border-radius: 15px 0 0 15px; }
+  .pen .body { flex: 1; background: linear-gradient(180deg, #2B2F36 0%, var(--ink) 100%); }
+  .pen .grip { width: 46px; background: #8D929A; }
+  .pen .nib { width: 40px; background: #8D929A; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+  .arrow { left: 0; top: 0; width: 1600px; height: 900px; }
+</style>
+</head>
+<body class="accent-violet">
+  <div class="bench"></div>
+
+  <div class="abs scene">
+    <div class="plane">
+      <div class="sheet left-sheet">
+        <div class="bar" style="width: 100%"></div>
+        <div class="bar" style="width: 92%"></div>
+        <div class="bar faded" style="width: 100%"></div>
+        <div class="bar faded" style="width: 84%"></div>
+        <div class="bar faded" style="width: 96%"></div>
+        <div class="bar" style="width: 88%"></div>
+        <div class="bar" style="width: 100%"></div>
+        <div class="bar" style="width: 70%"></div>
+        <div class="bar" style="width: 94%"></div>
+        <div class="bar" style="width: 52%"></div>
+      </div>
+      <div class="eraser"></div>
+      <div class="crumbs">
+        <i style="left: 0; top: 10px"></i><i style="left: 26px; top: 0"></i>
+        <i style="left: 48px; top: 18px"></i><i style="left: 80px; top: 6px"></i>
+      </div>
+
+      <div class="sheet right-sheet">
+        <div class="bar new" style="width: 100%"></div>
+        <div class="bar new" style="width: 86%"></div>
+        <div class="bar hl" style="width: 94%"></div>
+        <div class="bar new" style="width: 78%"></div>
+        <div class="bar new" style="width: 60%"></div>
+      </div>
+      <div class="pen"><div class="cap"></div><div class="body"></div><div class="grip"></div><div class="nib"></div></div>
+    </div>
+  </div>
+
+  <svg class="abs arrow" viewBox="0 90 1600 900">
+    <path d="M 735 330 C 775 270, 845 270, 880 318" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 862 312 L 882 322 L 884 299" fill="none" stroke="#0F766E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</body>
+</html>

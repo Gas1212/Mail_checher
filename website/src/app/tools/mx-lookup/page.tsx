@@ -12,6 +12,7 @@ import Badge from '@/components/ui/Badge';
 import UpgradeModal from '@/components/ui/UpgradeModal';
 import { useFreeTrial } from '@/hooks/useFreeTrial';
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffText, toDomain } from '@/lib/handoff'
 
 interface MXRecord {
   priority: number;
@@ -28,6 +29,7 @@ interface LookupResult {
 
 export default function MXLookupPage() {
   const [domain, setDomain] = useState('');
+  useHandoffText((t) => setDomain(toDomain(t)));
   const [result, setResult] = useState<LookupResult | null>(null);
   const [isChecking, setIsChecking] = useState(false);
   const [error, setError] = useState('');

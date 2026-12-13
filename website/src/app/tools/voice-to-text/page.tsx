@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { Mic, Upload, Copy, Check, FileAudio, Loader2 } from 'lucide-react'
 import ToolContent from '@/components/tools/ToolContent'
 import ToolHero from '@/components/tools/ToolHero'
+import { useHandoffFile } from '@/lib/handoff'
 
 const API = process.env.NEXT_PUBLIC_API_URL
 
@@ -30,6 +31,8 @@ export default function VoiceToTextPage() {
     setError('')
     setTranscript('')
   }
+
+  useHandoffFile(handleFile, 'audio/*,.mp3,.wav,.m4a,.ogg,.webm,.flac')
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault()

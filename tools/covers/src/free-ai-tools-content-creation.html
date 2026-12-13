@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: free-ai-tools-content-creation — an open sample tray seen from above at an angle,
+     with miniature tools in compartments: a microphone, a photo frame, a sheet of paper, a
+     magic wand (green tip). Accent: green. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .tray-contact { left: 360px; top: 660px; width: 880px; height: 60px; }
+  .tray { left: 380px; top: 190px; width: 840px; height: 480px;
+    transform: perspective(1500px) rotateX(26deg); transform-origin: 50% 100%; }
+  .frame { position: absolute; inset: 0; border-radius: 22px; background: var(--teal); box-shadow: var(--shadow); padding: 22px;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; }
+  .cell { position: relative; border-radius: 12px; background: #E9F4F2;
+    box-shadow: inset 0 8px 16px -6px rgba(11,90,84,.45); }
+
+  /* microphone */
+  .mic-head { position: absolute; left: 150px; top: 30px; width: 70px; height: 96px; border-radius: 35px;
+    background: repeating-linear-gradient(180deg, #3A3F45 0 6px, var(--ink) 6px 12px); box-shadow: var(--shadow-soft); }
+  .mic-arc { position: absolute; left: 136px; top: 80px; width: 98px; height: 70px; border: 7px solid #C9CDC6; border-top: none;
+    border-radius: 0 0 50px 50px; }
+  .mic-stem { position: absolute; left: 181px; top: 148px; width: 8px; height: 26px; background: #C9CDC6; }
+
+  /* photo frame */
+  .pf { position: absolute; left: 110px; top: 30px; width: 150px; height: 140px; border-radius: 8px; background: var(--paper);
+    box-shadow: var(--shadow-soft); padding: 14px; }
+  .pf-in { width: 100%; height: 100%; border-radius: 4px; background: linear-gradient(180deg, var(--teal-soft) 0 60%, #7FBFB7 60%); position: relative; overflow: hidden; }
+  .pf-in::after { content: ""; position: absolute; left: 20px; bottom: 0; width: 0; height: 0;
+    border-left: 40px solid transparent; border-right: 40px solid transparent; border-bottom: 50px solid var(--teal); }
+
+  /* sheet */
+  .sheet { position: absolute; left: 120px; top: 18px; width: 130px; height: 160px; background: var(--paper); border-radius: 6px;
+    transform: rotate(-6deg); box-shadow: var(--shadow-soft); }
+  .sheet::after { content: ""; position: absolute; left: 18px; right: 18px; top: 24px; height: 110px;
+    background: repeating-linear-gradient(180deg, rgba(20,22,26,.18) 0 5px, transparent 5px 20px); }
+
+  /* wand */
+  .wand { position: absolute; left: 70px; top: 90px; width: 230px; height: 16px; border-radius: 8px; background: var(--ink);
+    transform: rotate(-24deg); box-shadow: var(--shadow-soft); }
+  .wand::after { content: ""; position: absolute; right: 0; top: 0; width: 46px; height: 16px; border-radius: 0 8px 8px 0; background: var(--accent); }
+  .star { position: absolute; background: var(--accent); border-radius: 3px; }
+</style>
+</head>
+<body class="accent-green">
+  <div class="bench"></div>
+  <div class="contact tray-contact"></div>
+
+  <div class="abs tray">
+    <div class="frame">
+      <div class="cell"><div class="mic-arc"></div><div class="mic-stem"></div><div class="mic-head"></div></div>
+      <div class="cell"><div class="pf"><div class="pf-in"></div></div></div>
+      <div class="cell"><div class="sheet"></div></div>
+      <div class="cell">
+        <div class="wand"></div>
+        <div class="star" style="left:300px; top:20px; width:8px; height:30px"></div>
+        <div class="star" style="left:290px; top:31px; width:30px; height:8px"></div>
+        <div class="star" style="left:250px; top:10px; width:6px; height:18px; transform: rotate(30deg)"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

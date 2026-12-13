@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Cover: seo-content-writing — a typewriter on the workbench; the sheet rising from its roller
+     turns into an abstract list of search results (title bar + two lines each), the top result
+     highlighted in violet. Accent: violet. -->
+<link rel="stylesheet" href="base.css">
+<style>
+  .tw-contact { left: 470px; top: 650px; width: 660px; height: 60px; }
+  .tw-body { left: 520px; top: 470px; width: 560px; height: 190px; border-radius: 30px 30px 18px 18px;
+    background: linear-gradient(180deg, var(--teal), var(--teal-dark)); box-shadow: var(--shadow); }
+  .tw-keys { left: 560px; top: 560px; width: 480px; height: 80px; border-radius: 12px; background: #0A4A45;
+    background-image: radial-gradient(circle, #E7E9E4 0 9px, transparent 10px);
+    background-size: 40px 30px; background-position: 4px 2px; }
+  .roller { left: 490px; top: 440px; width: 620px; height: 44px; border-radius: 22px;
+    background: linear-gradient(180deg, #3A3F45, var(--ink)); box-shadow: var(--shadow-soft); }
+  .knob { position: absolute; top: 432px; width: 36px; height: 60px; border-radius: 12px; background: var(--ink); }
+  .k1 { left: 462px; } .k2 { left: 1102px; }
+
+  .sheet { left: 600px; top: 140px; width: 400px; height: 320px; background: var(--paper); border-radius: 6px 6px 0 0;
+    box-shadow: var(--shadow-soft); padding: 26px 34px 0; }
+  .res { margin-bottom: 20px; }
+  .res .t { height: 16px; width: 70%; border-radius: 4px; background: var(--teal); opacity: .75; }
+  .res .l { height: 8px; border-radius: 4px; background: rgba(20,22,26,.14); margin-top: 10px; }
+  .res .l2 { width: 85%; }
+  .top .t { background: var(--accent); opacity: 1; width: 78%; }
+  .top { border-left: 6px solid var(--accent); padding-left: 14px; margin-left: -20px; }
+</style>
+</head>
+<body class="accent-violet">
+  <div class="bench"></div>
+  <div class="contact tw-contact"></div>
+
+  <div class="abs sheet">
+    <div class="res top"><div class="t"></div><div class="l"></div><div class="l l2"></div></div>
+    <div class="res"><div class="t"></div><div class="l"></div><div class="l l2"></div></div>
+    <div class="res"><div class="t" style="width:60%"></div><div class="l"></div><div class="l l2"></div></div>
+    <div class="res"><div class="t" style="width:66%"></div><div class="l"></div></div>
+  </div>
+
+  <div class="abs tw-body"></div>
+  <div class="abs tw-keys"></div>
+  <div class="abs roller"></div>
+  <div class="knob k1"></div><div class="knob k2"></div>
+</body>
+</html>

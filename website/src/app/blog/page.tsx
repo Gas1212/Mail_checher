@@ -4,14 +4,19 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import { getArticles } from '@/lib/blog'
 
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Tips, guides and news about email validation, SEO tools and productivity.',
-  alternates: { canonical: 'https://sugesto.xyz/blog' },
+// While the blog has no article, the page is kept out of search results (an empty page hurts SEO).
+export function generateMetadata(): Metadata {
+  const articles = getArticles()
+  return {
+    title: 'Blog',
+    description: 'Guides about email validation, deliverability, SEO and the free tools on Sugesto.',
+    alternates: { canonical: 'https://sugesto.xyz/blog' },
+    ...(articles.length === 0 ? { robots: { index: false, follow: true } } : {}),
+  }
 }
 
-export default async function BlogPage() {
-  const articles = await getArticles()
+export default function BlogPage() {
+  const articles = getArticles()
 
   return (
     <>
@@ -38,14 +43,17 @@ export default async function BlogPage() {
                   href={`/blog/${article.slug}`}
                   className="group bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow overflow-hidden border border-sg-line"
                 >
-                  {article.image && (
-                    <div className="aspect-video overflow-hidden">
-                      <img
-                        src={article.image}
-                        alt={article.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
+                  {article.cover && (
+                  <div className="aspect-video overflow-hidden">
+                    <img
+                      src={article.cover}
+                      alt={article.coverAlt}
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
                   )}
                   <div className="p-6">
                     <span className={`inline-block text-xs font-semibold px-3 py-1 rounded-full mb-3 ${article.categoryColor}`}>
@@ -55,7 +63,7 @@ export default async function BlogPage() {
                       {article.title}
                     </h2>
                     <p className="text-sg-muted text-sm line-clamp-3 mb-4">
-                      {article.excerpt}
+                      {article.description}
                     </p>
                     <div className="flex items-center justify-between text-xs text-gray-400">
                       <span>{article.author}</span>
